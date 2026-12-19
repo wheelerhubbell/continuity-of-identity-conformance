@@ -65,3 +65,13 @@ Every proposed transition (record a statement, interpret it, issue a warrant, im
 ## Scope
 
 This is a reference model of the architecture in V4.6. It is not a model of any real institution's system. It is not legal advice. The source document's Compliance Firewall (Section 9) applies.
+
+## Standing Mark layer and strict intake schema
+
+The package also contains the V4.6 strict intake schema, the Standing Mark v1.0 schema, and the Decision Integrity & Standing Mark Engine (`schemas/`, `standing_mark/`), along with their own test battery:
+
+```bash
+python3 standing_mark/run_standing_mark_tests.py --check
+```
+
+Results: schemas 32/32, gate and engine 17/17, attack probes 3/13 hold. The probe gaps are listed in [`standing_mark/REPORT.md`](standing_mark/REPORT.md). `standing_mark/continuity_protocol_runtime.py` is a stand-in because the engine's original runtime module wasn't supplied.
