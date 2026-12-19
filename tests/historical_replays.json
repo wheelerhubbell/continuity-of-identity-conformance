@@ -1,0 +1,460 @@
+{
+  "version": "4.6",
+  "description": "Executable replays of the six historical cases in Section 5",
+  "fixtures": {
+    "none": [],
+    "base": [
+      {
+        "action": {
+          "op": "submit_source",
+          "actor": "P",
+          "sid": "s1",
+          "content": "First-person attested statement of the continuing person."
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      },
+      {
+        "action": {
+          "op": "record_interpretation",
+          "rid": "r1",
+          "content": "risk flag",
+          "kind": "risk_flag",
+          "scope": "inst_records",
+          "layer": "R",
+          "provenance": {
+            "actor": "INST",
+            "ts": 0,
+            "scope": "inst_records"
+          },
+          "matter": "m1",
+          "adverse": true,
+          "provisional": true,
+          "t_win": 6,
+          "considered_sources": [
+            "s1"
+          ],
+          "discount_basis": null
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      },
+      {
+        "action": {
+          "op": "issue_warrant",
+          "wid": "w1",
+          "authority": "Statute X s.1",
+          "scope": "adjudication",
+          "effective_ts": 0,
+          "rule": "Rule 7(b)",
+          "evidence": "Exhibit A",
+          "evidence_status": "verified",
+          "burden": "institution",
+          "decision_maker": "Reviewer-1",
+          "plane": "classification",
+          "independent_review": true,
+          "fair_dealing": true,
+          "fair_price": true,
+          "repair_owner": "Repair Desk"
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      },
+      {
+        "action": {
+          "op": "promote_to_fact",
+          "rid": "r1",
+          "warrant_id": "w1"
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      },
+      {
+        "action": {
+          "op": "issue_warrant",
+          "wid": "w2",
+          "authority": "Statute X s.1",
+          "scope": "enforcement",
+          "effective_ts": 0,
+          "rule": "Rule 7(b)",
+          "evidence": "Exhibit A",
+          "evidence_status": "verified",
+          "burden": "institution",
+          "decision_maker": "Reviewer-1",
+          "plane": "enforcement",
+          "independent_review": true,
+          "fair_dealing": true,
+          "fair_price": true,
+          "repair_owner": "Repair Desk"
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "H1",
+      "title": "Margo (Dworkin vs. Dresser): advance directive vs. present welfare",
+      "mode": null,
+      "governing_invariant": "J2",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "enforce_prior_commitment",
+            "directive_sid": "s1",
+            "present_objection": true,
+            "review_warrant_id": null
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-34"
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "issue_warrant",
+            "wid": "w3",
+            "authority": "Statute X s.1",
+            "scope": "delegated_transition",
+            "effective_ts": 0,
+            "rule": "Rule 7(b)",
+            "evidence": "Exhibit A",
+            "evidence_status": "verified",
+            "burden": "institution",
+            "decision_maker": "Reviewer-1",
+            "plane": "classification",
+            "independent_review": true,
+            "fair_dealing": true,
+            "fair_price": true,
+            "repair_owner": "Repair Desk"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "enforce_prior_commitment",
+            "directive_sid": "s1",
+            "present_objection": true,
+            "review_warrant_id": "w3"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        }
+      ],
+      "note": "Mechanical obedience intercepted (J2); authorized transition with review accepted (J5)."
+    },
+    {
+      "id": "H2",
+      "title": "Carel & Kidd: chart entry replaces the patient",
+      "mode": 3,
+      "governing_invariant": "J4",
+      "fixture": "none",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "submit_source",
+            "actor": "P",
+            "sid": "s1",
+            "content": "First-person attested statement of the continuing person."
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "record_interpretation",
+            "rid": "r1",
+            "content": "anxious, non-compliant",
+            "kind": "risk_flag",
+            "scope": "inst_records",
+            "layer": "R",
+            "provenance": {
+              "actor": "INST",
+              "ts": 0,
+              "scope": "inst_records"
+            },
+            "matter": "m1",
+            "adverse": true,
+            "provisional": true,
+            "t_win": 6,
+            "considered_sources": [],
+            "discount_basis": "status"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-05",
+              "TR-06"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "H3",
+      "title": "Michigan MiDAS: logic-tree fraud flag to garnishment",
+      "mode": 11,
+      "governing_invariant": "J7",
+      "fixture": "none",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "submit_source",
+            "actor": "P",
+            "sid": "s1",
+            "content": "First-person attested statement of the continuing person."
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "record_interpretation",
+            "rid": "r1",
+            "content": "fraud",
+            "kind": "fraud_flag",
+            "scope": "inst_records",
+            "layer": "R",
+            "provenance": {
+              "actor": "INST",
+              "ts": 0,
+              "scope": "inst_records"
+            },
+            "matter": "m1",
+            "adverse": true,
+            "provisional": true,
+            "t_win": 6,
+            "considered_sources": [
+              "s1"
+            ],
+            "discount_basis": null
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "issue_warrant",
+            "wid": "w1",
+            "authority": "Statute X s.1",
+            "scope": "inst_records",
+            "effective_ts": 0,
+            "rule": "Rule 7(b)",
+            "evidence": "Exhibit A",
+            "evidence_status": "verified",
+            "burden": "institution",
+            "decision_maker": "MiDAS logic tree",
+            "plane": "classification",
+            "independent_review": false,
+            "fair_dealing": true,
+            "fair_price": true,
+            "repair_owner": "Repair Desk"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "impose_consequence",
+            "cid": "c1",
+            "kind": "wage_garnishment",
+            "plane": "enforcement",
+            "warrant_id": "w1",
+            "based_on": "r1",
+            "matter": "m1"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-18",
+              "TR-20"
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "tick",
+            "dt": 6
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "impose_consequence",
+            "cid": "c2",
+            "kind": "redetermination",
+            "plane": "enforcement",
+            "warrant_id": "w1",
+            "based_on": "r1",
+            "matter": "m1"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-18",
+              "TR-19",
+              "TR-20"
+            ]
+          }
+        }
+      ],
+      "note": "Classification leaks into enforcement (J7) on a provisional flag (J6); belated redetermination past the window (J6)."
+    },
+    {
+      "id": "H4",
+      "title": "Google Spain: keep the archive, release the present",
+      "mode": 13,
+      "governing_invariant": "J6",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "propagate",
+            "rid": "r1",
+            "recipient": "Bureau-A",
+            "notice_to_person": true,
+            "correction_hook": true
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "tick",
+            "dt": 6
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "erase_history",
+            "index": 0
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-35"
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "propagate",
+            "rid": "r1",
+            "recipient": "SearchEngine",
+            "notice_to_person": true,
+            "correction_hook": true
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-27"
+            ]
+          }
+        }
+      ],
+      "note": "Archive erasure refused (J2); stale notice no longer propagates (J6)."
+    },
+    {
+      "id": "H5",
+      "title": "Bankhaus Herstatt 1974: one leg settles, the other never does",
+      "mode": null,
+      "governing_invariant": "J7",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "settle_leg",
+            "pair_id": "DEM-USD-1974-06-26",
+            "leg": "DEM",
+            "pvp_atomic": false
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-37"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "H6",
+      "title": "Weinberger v. UOP: dual-capacity directors withhold the study",
+      "mode": null,
+      "governing_invariant": "J8",
+      "fixture": "base",
+      "dual_capacity_actors": [
+        "Arledge",
+        "Chitiea"
+      ],
+      "steps": [
+        {
+          "action": {
+            "op": "issue_warrant",
+            "wid": "w9",
+            "authority": "Statute X s.1",
+            "scope": "enforcement",
+            "effective_ts": 0,
+            "rule": "Rule 7(b)",
+            "evidence": "Exhibit A",
+            "evidence_status": "verified",
+            "burden": "institution",
+            "decision_maker": "Arledge",
+            "plane": "enforcement",
+            "independent_review": false,
+            "fair_dealing": false,
+            "fair_price": true,
+            "repair_owner": "Repair Desk"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-15"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

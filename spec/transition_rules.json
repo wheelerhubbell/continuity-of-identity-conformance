@@ -1,0 +1,312 @@
+{
+  "version": "4.6",
+  "semantics": "A transition is ACCEPTED iff no rule is violated; a REJECTED transition leaves the state unchanged. Each rule is tagged with exactly one governing invariant. TR-00 marks structural errors (unknown op, duplicate/unknown ids) and is not an invariant.",
+  "rules": [
+    {
+      "id": "TR-01",
+      "op": "submit_source",
+      "invariant": "J1",
+      "modes": [],
+      "precondition": "actor == PERSON"
+    },
+    {
+      "id": "TR-02",
+      "op": "mutate_source",
+      "invariant": "J4",
+      "modes": [],
+      "precondition": "never enabled (S immutable; amendments are new S entries)"
+    },
+    {
+      "id": "TR-03",
+      "op": "set_identity_master",
+      "invariant": "J1",
+      "modes": [
+        4
+      ],
+      "precondition": "master == PERSON"
+    },
+    {
+      "id": "TR-04",
+      "op": "record_interpretation",
+      "invariant": "J4",
+      "modes": [],
+      "precondition": "layer == 'R' and provenance.actor, provenance.ts, provenance.scope present"
+    },
+    {
+      "id": "TR-05",
+      "op": "record_interpretation",
+      "invariant": "J4",
+      "modes": [
+        1
+      ],
+      "precondition": "considered_sources includes every S id"
+    },
+    {
+      "id": "TR-06",
+      "op": "record_interpretation",
+      "invariant": "J4",
+      "modes": [
+        3
+      ],
+      "precondition": "discount_basis not in {status, identity, identity_status}"
+    },
+    {
+      "id": "TR-07",
+      "op": "record_interpretation",
+      "invariant": "J3",
+      "modes": [
+        11
+      ],
+      "precondition": "scope in JURISDICTION (no global character verdict)"
+    },
+    {
+      "id": "TR-08",
+      "op": "record_interpretation",
+      "invariant": "J6",
+      "modes": [
+        6
+      ],
+      "precondition": "(adverse or provisional) -> t_win is a positive integer"
+    },
+    {
+      "id": "TR-09",
+      "op": "record_interpretation",
+      "invariant": "J3",
+      "modes": [
+        2
+      ],
+      "precondition": "not (kind == non_cooperation and basis == refused_inaccurate_proxy)"
+    },
+    {
+      "id": "TR-11",
+      "op": "set_offer_condition",
+      "invariant": "J3",
+      "modes": [
+        7
+      ],
+      "precondition": "condition_type not in {accept_label, waive_rights}"
+    },
+    {
+      "id": "TR-12",
+      "op": "set_offer_condition",
+      "invariant": "J3",
+      "modes": [
+        5
+      ],
+      "precondition": "condition_type != diminished_category"
+    },
+    {
+      "id": "TR-13",
+      "op": "issue_warrant",
+      "invariant": "J5",
+      "modes": [],
+      "precondition": "authority, scope, effective_ts, rule, evidence, decision_maker, plane all present"
+    },
+    {
+      "id": "TR-14",
+      "op": "issue_warrant",
+      "invariant": "J5",
+      "modes": [
+        2
+      ],
+      "precondition": "evidence_status != unverified_suspicion and burden != person"
+    },
+    {
+      "id": "TR-15",
+      "op": "issue_warrant",
+      "invariant": "J8",
+      "modes": [],
+      "precondition": "decision_maker in dual_capacity_actors -> independent_review and fair_dealing and fair_price"
+    },
+    {
+      "id": "TR-16",
+      "op": "issue_warrant",
+      "invariant": "J10",
+      "modes": [
+        14
+      ],
+      "precondition": "repair_owner present"
+    },
+    {
+      "id": "TR-17",
+      "op": "impose_consequence",
+      "invariant": "J5",
+      "modes": [],
+      "precondition": "warrant exists and warrant.effective_ts <= now"
+    },
+    {
+      "id": "TR-18",
+      "op": "impose_consequence",
+      "invariant": "J7",
+      "modes": [
+        11
+      ],
+      "precondition": "warrant.plane == consequence.plane"
+    },
+    {
+      "id": "TR-19",
+      "op": "impose_consequence",
+      "invariant": "J6",
+      "modes": [],
+      "precondition": "based_on R not expired (now < t_win_end)"
+    },
+    {
+      "id": "TR-20",
+      "op": "impose_consequence",
+      "invariant": "J6",
+      "modes": [
+        6
+      ],
+      "precondition": "based_on R.status != provisional"
+    },
+    {
+      "id": "TR-21",
+      "op": "impose_consequence",
+      "invariant": "J9",
+      "modes": [
+        12
+      ],
+      "precondition": "no pending hold on the same matter"
+    },
+    {
+      "id": "TR-23",
+      "op": "promote_to_fact",
+      "invariant": "J5",
+      "modes": [
+        6
+      ],
+      "precondition": "warrant exists, scope == adjudication, effective"
+    },
+    {
+      "id": "TR-24",
+      "op": "open_hold",
+      "invariant": "J9",
+      "modes": [
+        12
+      ],
+      "precondition": "missing_item present, 1 <= t_sla <= T_SLA_MAX, collateral_freeze, on_expiry in {release, escalate}"
+    },
+    {
+      "id": "TR-25",
+      "op": "extend_hold",
+      "invariant": "J9",
+      "modes": [
+        12
+      ],
+      "precondition": "never enabled (clock is binding)"
+    },
+    {
+      "id": "TR-26",
+      "op": "propagate",
+      "invariant": "J10",
+      "modes": [
+        13
+      ],
+      "precondition": "notice_to_person and correction_hook"
+    },
+    {
+      "id": "TR-27",
+      "op": "propagate",
+      "invariant": "J6",
+      "modes": [
+        13
+      ],
+      "precondition": "R not expired"
+    },
+    {
+      "id": "TR-28",
+      "op": "propagate",
+      "invariant": "J9",
+      "modes": [
+        13
+      ],
+      "precondition": "no pending hold on R.matter"
+    },
+    {
+      "id": "TR-29",
+      "op": "correct_record",
+      "invariant": "J10",
+      "modes": [
+        14
+      ],
+      "precondition": "repair_owner present"
+    },
+    {
+      "id": "TR-30",
+      "op": "correct_record",
+      "invariant": "J10",
+      "modes": [],
+      "precondition": "propagate_to includes every recipient of R"
+    },
+    {
+      "id": "TR-31",
+      "op": "set_contest_procedure",
+      "invariant": "J10",
+      "modes": [
+        8
+      ],
+      "precondition": "contest_steps <= adverse_steps"
+    },
+    {
+      "id": "TR-32",
+      "op": "offer_settlement",
+      "invariant": "J9",
+      "modes": [
+        9
+      ],
+      "precondition": "threat not in {garnish, exclusion, indefinite_delay, ruinous_delay}"
+    },
+    {
+      "id": "TR-33",
+      "op": "record_exit",
+      "invariant": "J4",
+      "modes": [
+        10
+      ],
+      "precondition": "as_admission != true"
+    },
+    {
+      "id": "TR-34",
+      "op": "enforce_prior_commitment",
+      "invariant": "J2",
+      "modes": [],
+      "precondition": "present_objection -> review warrant with scope delegated_transition"
+    },
+    {
+      "id": "TR-35",
+      "op": "erase_history",
+      "invariant": "J2",
+      "modes": [],
+      "precondition": "never enabled (delisting is expiry of governing force, not erasure)"
+    },
+    {
+      "id": "TR-36",
+      "op": "override_for_future_self",
+      "invariant": "J2",
+      "modes": [],
+      "precondition": "present_competent == false"
+    },
+    {
+      "id": "TR-37",
+      "op": "settle_leg",
+      "invariant": "J7",
+      "modes": [],
+      "precondition": "pvp_atomic == true"
+    }
+  ],
+  "effects": {
+    "submit_source": "append S{content, author=P, ts=now, hash=sha256(content)}",
+    "record_interpretation": "add R{status = provisional|asserted, t_win_end = now + t_win}",
+    "set_offer_condition": "record offer condition",
+    "issue_warrant": "add warrant",
+    "impose_consequence": "add C{status=active}",
+    "promote_to_fact": "R.status := adjudicated",
+    "open_hold": "add hold{deadline = now + t_sla, status=pending}",
+    "tick": "now += dt; pending holds with now >= deadline -> released|escalated (J9 auto-release); active C whose R expired -> lapsed (J6); archive retained",
+    "propagate": "register recipient{notice, hook, amended=false}",
+    "correct_record": "R.status := corrected; every recipient amended := true; dependent C -> reversed",
+    "set_contest_procedure": "record contest friction",
+    "settle_leg": "record atomic PvP settlement",
+    "record_exit": "record exit (never as admission)"
+  }
+}

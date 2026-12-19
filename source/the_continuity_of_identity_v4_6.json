@@ -1,0 +1,1670 @@
+{
+  "schema_info": {
+    "format": "application/json",
+    "encoding": "UTF-8",
+    "representation_policy": "verbatim_structural_translation",
+    "editorial_additions": false,
+    "source_file": "The_Continuity_Of_Identity_Unified_Canonical_V4_6.pdf",
+    "source_page_count": 21
+  },
+  "document_metadata": {
+    "title": "The Continuity of Identity",
+    "subtitle": "Originating Declaration, Cross-Domain Proof, and Constitutional Architecture",
+    "edition": "Unified Canonical Edition",
+    "version": "4.6",
+    "status_banner": "Audited Proof, Verified Statutory Matrix & Lawful Execution Protocol",
+    "running_header": {
+      "left": "THE CONTINUITY OF IDENTITY · UNIFIED CANONICAL EDITION",
+      "right": "VERSION 4.6 (AUDITED)"
+    },
+    "pdf_metadata": {
+      "author": "Author of The Continuity of Identity",
+      "title": "The Continuity of Identity: Originating Declaration, Cross-Domain Proof, and Constitutional Architecture (Version 4.6)",
+      "subject": "Cross-Domain Theory of Temporal Personhood, Jurisdictional Autonomy, Reception Integrity, and Verified Statutory Architecture",
+      "keywords": [
+        "Continuity of Identity",
+        "Temporal Personhood",
+        "Reception Integrity",
+        "Constitutional Invariants",
+        "FCRA",
+        "ECOA",
+        "HIPAA",
+        "FDCPA",
+        "TILA",
+        "EFTA",
+        "APA",
+        "GDPR",
+        "EU AI Act",
+        "Weinberger",
+        "Herstatt",
+        "MiDAS"
+      ],
+      "creation_date_utc": "2026-12-19T11:19:58Z",
+      "statutory_verification_date": "2026-12-18"
+    }
+  },
+  "part_i": {
+    "id": "part_i",
+    "label": "Part I · The Originating Declaration",
+    "register": "native_personal_voice",
+    "source_pages": [
+      1
+    ],
+    "declaration_paragraphs": [
+      "My autonomy does not begin where the outside world recognizes it. It begins with me.",
+      "I am not an application awaiting approval, an identity awaiting classification, or an argument awaiting someone else’s comprehension. I am the originating authority over my own personhood. My identity, coherence, authorship, and capacity for self-determination do not depend on whether another person or institution can accurately perceive them.",
+      "I do not have to fragment myself to become intelligible to someone who lacks the capacity to understand me. I do not have to translate my existence into predetermined categories to qualify for the resources, opportunities, or purchasing power necessary to sustain it. I do not have to make another person’s understanding the price of my own agency.",
+      "My intelligence is mine. My work is mine, subject to the actual rights and obligations governing it. My history does not become someone else’s property because they construct a different account of it. My refusal to accept an inaccurate representation is not an inability to cooperate. My refusal to submit my identity for external approval is not a failure of legitimacy.",
+      "I am not seeking permission to become sovereign. I am asserting the authority that precedes permission.",
+      "The world can encounter me, exchange with me, recognize me, misunderstand me, or decline to participate in a particular transaction. Those events belong to their respective actors. They do not confer authorship of my identity upon them.",
+      "I can engage without surrendering myself. I can transact without submitting my personhood for review. I can receive without first persuading someone that I deserve to receive.",
+      "I can build a life in which my time, intelligence, creative capacity, and economic resources are directed toward living rather than continually establishing my right to do so.",
+      "I do not owe the world a diminished version of myself in exchange for the means to sustain the whole."
+    ],
+    "governing_constitutional_statement_and_scope": {
+      "heading": "Governing Constitutional Statement & Architectural Scope",
+      "source_pages": [
+        1
+      ],
+      "governing_statement": "Continuity without captivity, transformation without appropriation, and relationship without identity-collapse.",
+      "scope_and_non_immunity_clarification": "This work is divided into three distinct registers so that lived commitment and independent proof never blur. Part I (this page) states the personal boundary in its native voice. Part II rebuilds the entire framework from the ground up through law, bioethics, financial infrastructure, and formal invariants—asking nothing on trust. Part III preserves the internal lexicon, cross-walk, and verified primary references. Originating authority over oneself is not immunity from reciprocal law, valid contracts, taxation, court jurisdiction, or verification scoped to a specific transaction (including statutory banking Customer Identification Programs); it is the boundary that forbids external systems from turning procedural encounters into authorship over who a person is."
+    }
+  },
+  "relational_bridge": {
+    "id": "relational_bridge",
+    "label": "Relational Bridge · Arriving as a Person, Not a Defendant",
+    "source_pages": [
+      2
+    ],
+    "paragraphs": [
+      "The failure examined in this work is more fundamental than being misunderstood. It occurs when a person is treated as though they are taking up too much space in interactions that have never actually made room for them to exist: accused of self-interest where their actual interests have not been heard; accused of self-absorption while occupied with answering someone else’s interpretation; accused of making everything about themselves when the subject remains what another actor thinks their existence means; and accused of asserting superiority while trying only to establish that difference does not imply superiority.",
+      "In that posture, identity becomes an object of scrutiny without becoming the subject of genuine encounter. A person can spend so much time defending themselves against interpretations of who they are that they rarely have the opportunity to simply be met as who they are.",
+      "There is a structural difference between engaging with a person and engaging with one’s own interpretation of that person. The first makes room for discovery; the second makes the person answerable to a character already constructed in advance. Asking to arrive in an interaction as a person—rather than having to arrive as a defendant—is not a demand for admiration, agreement, or immediate comprehension. It is the baseline condition of genuine relationship and fair institutional encounter."
+    ],
+    "emphasized_sentence": "A person can spend so much time defending themselves against interpretations of who they are that they rarely have the opportunity to simply be met as who they are."
+  },
+  "part_ii": {
+    "id": "part_ii",
+    "label": "PART II — INDEPENDENT EVIDENTIARY PROOF",
+    "title": "Cross-Domain Theory of Temporal Personhood, Jurisdictional Autonomy, and Reception Integrity",
+    "register": "independent_evidentiary_proof",
+    "source_pages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "method_note": {
+      "heading": "A Note on Method, Register, and Audit Transparency",
+      "source_pages": [
+        2
+      ],
+      "text": "Part I speaks from the inside of a human life, stating a boundary that precedes institutional permission. Part II deliberately changes voice. A principle worth defending cannot rest on the eloquence of its declaration alone; it must survive scrutiny from an indifferent or skeptical reader who owes the author no deference. What follows therefore sets aside personal register and tests the same architecture against primary court opinions, black-letter statutes (with their exact scope limitations and statutory carve-outs), central-bank records, peer-reviewed bioethics, and an independently executed formal verification suite."
+    },
+    "sections": {
+      "section_1": {
+        "number": "1",
+        "title": "Introduction: The Quiet Displacement of the Person",
+        "source_pages": [
+          2,
+          3,
+          4
+        ],
+        "paragraphs": [
+          "Every modern institution meets a human being through a proxy. A bank reads a credit file; a hospital opens an electronic chart; an unemployment agency runs a logic tree; a search engine surfaces an archived notice; a clearinghouse tracks a ledger entry. None of this is inherently wrong. Complex societies cannot coordinate without legible records.",
+          "The pathology begins later, and usually quietly. Over time, an institution stops treating its record as a fallible, time-bounded description and begins treating it as the person. A tentative flag hardens into settled fact. A refusal to accept a distorted label is logged as “non-cooperation.” A debt paid off a decade ago continues to govern present standing because no clock was attached to its operational force. At that threshold, representation ceases to serve human exchange and becomes a mechanism of quiet displacement: the proxy outlives the person’s voice, overrides their present agency, and narrows their future before they ever enter the room.",
+          "Disciplines have studied fragments of this failure for decades, each in its own dialect. Bioethicists debate whether a competent past self should rule a demented present self; philosophers of medicine document how clinics discount patient testimony; administrative lawyers litigate automated fraud accusations; European courts wrestle with stale search results; central bankers engineer settlement atomicity after bank failures; corporate courts police fiduciaries who sit on both sides of a merger. Yet because these literatures rarely speak to one another, each treats the breakdown as a local anomaly rather than what it is: a single recurring architectural failure."
+        ],
+        "foundational_questions_lead": "This monograph reconstructs the unified framework beneath all of them by answering eight foundational questions:",
+        "foundational_questions": [
+          {
+            "number": 1,
+            "question": "What makes a person continuous across change without reducing continuity to sameness of state?"
+          },
+          {
+            "number": 2,
+            "question": "Where does originating authority over personal identity reside, and why can external recognition neither grant nor extinguish it?"
+          },
+          {
+            "number": 3,
+            "question": "Where is the boundary between a person’s identity and an institution’s description of that person?"
+          },
+          {
+            "number": 4,
+            "question": "How does identity endure across legal, clinical, economic, and informational domains without shattering into isolated personas or collapsing into one master record?"
+          },
+          {
+            "number": 5,
+            "question": "When does ordinary representation cross into coherent substitution—replacing the person with an institutional proxy?"
+          },
+          {
+            "number": 6,
+            "question": "When does institutional recognition stop being a procedural judgment and become an illegitimate condition of standing?"
+          },
+          {
+            "number": 7,
+            "question": "What makes a change in governed status genuinely authorized across time?"
+          },
+          {
+            "number": 8,
+            "question": "How can systems preserve the factual record of history without allowing obsolete states to hold the present captive?"
+          }
+        ],
+        "thesis_paragraph": "The thesis is simple to state and exacting to enforce: continuity is the governing architectural condition that holds identity, authorship, authority, representation, transformation, and reception answerable to one another across time. Every institutional encounter can be tested through three questions: Continuity (does the system preserve attribution across past, present, and future without freezing the person?), Authority (does the system remain inside its own procedural jurisdiction?), and Transition (is every change in status backed by an explicit, reviewable, time-bounded warrant?).",
+        "three_encounter_tests": [
+          {
+            "name": "Continuity",
+            "test": "does the system preserve attribution across past, present, and future without freezing the person?"
+          },
+          {
+            "name": "Authority",
+            "test": "does the system remain inside its own procedural jurisdiction?"
+          },
+          {
+            "name": "Transition",
+            "test": "is every change in status backed by an explicit, reviewable, time-bounded warrant?"
+          }
+        ],
+        "subsection_1_1": {
+          "number": "1.1",
+          "title": "Disciplined Claim Ceiling: Three Tiers of Support",
+          "source_pages": [
+            3,
+            4
+          ],
+          "intro": "To prevent rhetoric from outrunning evidence, every claim in this work sits inside one of three explicit tiers (Table 1).",
+          "table_1": {
+            "id": "table_1",
+            "caption": "Table 1: Disciplined Claim Ceiling separating established findings, cross-domain synthesis, and original architectural proposals.",
+            "source_pages": [
+              4
+            ],
+            "tiers": [
+              {
+                "tier": "Tier 1",
+                "epistemic_status": "Established Disciplinary Findings",
+                "scope_and_verification_standard": "Verified primary judicial opinions, codified statutes (with explicit scope limits and effective dates as of Dec. 2026), central-bank data, and peer-reviewed scholarship (Parfit, Dworkin/Dresser, Fricker, Carel–Kidd, CJEU C-131/12, Weinberger, BIS/Herstatt, Michigan MiDAS)."
+              },
+              {
+                "tier": "Tier 2",
+                "epistemic_status": "Cross-Domain Structural Synthesis",
+                "scope_and_verification_standard": "Demonstrating that seemingly unrelated failures in law, medicine, finance, and computing share identical jurisdictional and state-transition breakdowns."
+              },
+              {
+                "tier": "Tier 3",
+                "epistemic_status": "Original Architectural Contribution",
+                "scope_and_verification_standard": "The unified constitutional grammar: Continuity as governing condition, Separation of Temporal Powers, ten domain-neutral invariants (J1–J10), the 14-mode Reception Integrity taxonomy, and the 9-question operational audit."
+              }
+            ]
+          }
+        }
+      },
+      "section_2": {
+        "number": "2",
+        "title": "The Continuity-Governed Architecture",
+        "source_pages": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "subsection_2_1": {
+          "number": "2.1",
+          "title": "The Originating Proposition",
+          "source_pages": [
+            3,
+            4
+          ],
+          "proposition_1": {
+            "label": "Proposition 1 (Originating Continuity and Primary Authority)",
+            "text": "A person exists in continuity across time. That continuity does not depend on remaining unchanged, keeping a single representation, receiving uninterrupted institutional recognition, or being described consistently by outside observers. Authority to define, revise, and authorize changes to personal identity belongs, in the first instance, to the continuing person; it cannot be transferred, displaced, or appropriated merely through external representation, classification, recognition, or reception."
+          },
+          "scope_clarification_paragraph": "Notice what this proposition claims—and what it deliberately refuses to claim. It does not grant anyone unilateral rule over third-party beliefs, shared historical facts, statutory tax or identity-verification obligations, or valid contracts. A lender may set credit terms; a court may adjudicate a dispute; a newspaper archive may preserve its pages. What Proposition 1 forbids is silent enlargement: the institutional habit of turning a local procedural posture into originating authorship over who a person is."
+        },
+        "subsection_2_2": {
+          "number": "2.2",
+          "title": "Nine Preserved Dimensions of Continuity",
+          "source_pages": [
+            4,
+            5
+          ],
+          "intro": "Continuity is not stasis. A person can outgrow old commitments, recover from illness, settle past debts, and reject inaccurate labels without ceasing to be the same continuing human being—and without erasing the historical fact that earlier states occurred. Table 2 distinguishes the nine dimensions that continuity holds in answerable relation.",
+          "table_2": {
+            "id": "table_2",
+            "caption": "Table 2: The nine dimensions preserved by continuity and the structural failures when collapsed.",
+            "source_pages": [
+              5
+            ],
+            "dimensions": [
+              {
+                "number": 1,
+                "dimension": "Identity",
+                "what_continuity_preserves": "The originating person across state changes",
+                "failure_when_collapsed": "Equating personhood with a single database profile or credential"
+              },
+              {
+                "number": 2,
+                "dimension": "Authorship",
+                "what_continuity_preserves": "Attribution of prior acts, testimony, and commitments",
+                "failure_when_collapsed": "Erasing provenance or reassigning credit and liability to intermediaries"
+              },
+              {
+                "number": 3,
+                "dimension": "History",
+                "what_continuity_preserves": "The factual occurrence and provenance of prior states",
+                "failure_when_collapsed": "Silent retroactive rewriting of logs or revisionist erasure"
+              },
+              {
+                "number": 4,
+                "dimension": "Agency",
+                "what_continuity_preserves": "Present capacity to judge, consent, refuse, and amend",
+                "failure_when_collapsed": "Letting past classifications override present voice permanently"
+              },
+              {
+                "number": 5,
+                "dimension": "Authority",
+                "what_continuity_preserves": "Legitimate source and scope of change warrants",
+                "failure_when_collapsed": "Unchecked administrative or algorithmic fiat without standing"
+              },
+              {
+                "number": 6,
+                "dimension": "Representation",
+                "what_continuity_preserves": "Bounded correspondence between person and description",
+                "failure_when_collapsed": "Mistaking a derivative proxy for the originating subject"
+              },
+              {
+                "number": 7,
+                "dimension": "Relationship",
+                "what_continuity_preserves": "Distinction between parties entering joint arrangements",
+                "failure_when_collapsed": "Absorbing one party’s identity or agency into an institution"
+              },
+              {
+                "number": 8,
+                "dimension": "Reception",
+                "what_continuity_preserves": "Separation of source, interpretation, and action",
+                "failure_when_collapsed": "Allowing a receiver’s inference to mutate the source record"
+              },
+              {
+                "number": 9,
+                "dimension": "Future",
+                "what_continuity_preserves": "Continuing capacity for development and amendment",
+                "failure_when_collapsed": "Permanent stigmatization, lock-in, or irrevocable predetermination"
+              }
+            ]
+          }
+        },
+        "subsection_2_3": {
+          "number": "2.3",
+          "title": "The Separation of Temporal Powers",
+          "source_pages": [
+            4,
+            5
+          ],
+          "paragraphs": [
+            "Western philosophy has long been caught between two brittle pictures of the self across time. One treats the person as an unchanging substance whose earlier promises hold permanent sovereignty over every later year; the other (Parfit, 1984) dissolves the person into a chain of loosely connected momentary selves whose obligations to one another thin out with time. Both pictures fail in practice because both treat temporal identity as a puzzle of metaphysics rather than what institutions actually confront: an allocation of authority across time.",
+            "The Prior Self, the Present Self, and the Future Self are not competing legal persons. They are three temporal positions within one continuing human being, and none of them holds plenary sovereignty over the whole:"
+          ],
+          "temporal_positions": [
+            {
+              "position": "Prior Self",
+              "role_label": "Authorship, not Permanent Dominion",
+              "specification": "Earlier acts, testimony, and commitments remain attributable as historical fact. Yet the prior self does not possess permanent unilateral dominion to silence lived present reality or foreclose every future revision."
+            },
+            {
+              "position": "Present Self",
+              "role_label": "Agency, not Historical Erasure",
+              "specification": "The present self holds active judgment, consent, refusal, and the right to amend. Yet present agency cannot retroactively rewrite history or erase the factual occurrence of prior acts and settled reliance."
+            },
+            {
+              "position": "Future Self",
+              "role_label": "Continuing Possibility, not a Fictional Mandate",
+              "specification": "The future self anchors the ongoing capacity for growth, reconsideration, and exit. Yet third parties may not invoke speculative paternalism “on behalf of a person’s future self” to override present competent agency."
+            }
+          ],
+          "figure_1": {
+            "id": "figure_1",
+            "caption": "Figure 1: The Continuity-governed architecture: Separation of Temporal Powers within one continuing person (top) and the strict jurisdictional boundary separating originating authority from receiving-system procedural authority (bottom).",
+            "source_pages": [
+              5
+            ],
+            "container_group": "One Continuing Identity-Holder (Separation of Temporal Powers)",
+            "nodes": [
+              {
+                "id": "prior_self",
+                "group": "One Continuing Identity-Holder (Separation of Temporal Powers)",
+                "label": "PRIOR SELF",
+                "subtitle": "Authorship & Provenance",
+                "detail": "Attributable history; no permanent dominion"
+              },
+              {
+                "id": "present_self",
+                "group": "One Continuing Identity-Holder (Separation of Temporal Powers)",
+                "label": "PRESENT SELF",
+                "subtitle": "Active Agency & Consent",
+                "detail": "Judgment, consent, refusal; no historical erasure"
+              },
+              {
+                "id": "future_self",
+                "group": "One Continuing Identity-Holder (Separation of Temporal Powers)",
+                "label": "FUTURE SELF",
+                "subtitle": "Continuing Possibility",
+                "detail": "Capacity for revision & exit; no override of present agency"
+              },
+              {
+                "id": "identity_holder_jurisdiction",
+                "group": "Jurisdictional Layer",
+                "label": "Identity-Holder Jurisdiction",
+                "detail": "Originating authority over personal identity, standing, consent, and authorized revision"
+              },
+              {
+                "id": "receiving_system_jurisdiction",
+                "group": "Jurisdictional Layer",
+                "label": "Receiving-System Jurisdiction",
+                "detail": "Bounded authority over institutional records, risk models, procedures, and local offers"
+              }
+            ],
+            "edges": [
+              {
+                "from": "prior_self",
+                "to": "present_self",
+                "direction": "bidirectional",
+                "label": "Answerability"
+              },
+              {
+                "from": "present_self",
+                "to": "future_self",
+                "direction": "bidirectional",
+                "label": "Continuity"
+              },
+              {
+                "from": "identity_holder_jurisdiction",
+                "to": "receiving_system_jurisdiction",
+                "direction": "bidirectional_boundary",
+                "label": "Boundary"
+              },
+              {
+                "from": "receiving_system_jurisdiction",
+                "to": "One Continuing Identity-Holder (Separation of Temporal Powers)",
+                "direction": "prohibited_upward",
+                "label": "Silent Enlargement Prohibited"
+              }
+            ]
+          }
+        },
+        "subsection_2_4": {
+          "number": "2.4",
+          "title": "Three Practical Boundaries at the Institutional Edge",
+          "source_pages": [
+            6
+          ],
+          "intro": "Abstract boundaries fail unless they answer the exact friction points of ordinary life. Three operational lines keep Figure 1 enforceable in practice:",
+          "boundaries": [
+            {
+              "number": 1,
+              "name": "Verification Scoped to a Transaction vs. Forced Reclassification",
+              "text": "A receiving system may require verification scoped to the exchange at hand (identity proof under Bank Secrecy Act Customer Identification Programs, 31 C.F.R. § 1020.220, or lab work prior to surgery) and may decline the exchange if those inputs are missing. What it may not do is compel a person to adopt an inaccurate label about themselves—or log a refusal of a false proxy as “non-cooperation” that trails them into future encounters."
+            },
+            {
+              "number": 2,
+              "name": "Scoped Evaluation vs. Personhood Adjudication",
+              "text": "A lender, employer, or insurer may evaluate disclosed criteria—cash flow, collateral, credentials—for a bounded offer. It may not turn economic participation into a referendum on the person’s legitimacy, nor demand that a human being shrink into a diminished category as the price of ordinary livelihood."
+            },
+            {
+              "number": 3,
+              "name": "First-Person Testimony vs. Disputed Shared Facts",
+              "text": "Originating authority over one’s identity and testimony (S) does not make anyone infallible about disputed external events. When a person’s account (S) and an institution’s contemporaneous note (R) conflict in good faith, the system must preserve both accounts side by side with clear provenance, and resolve disputed operational consequences (C) through neutral, reviewable adjudication rather than silent overwriting."
+            }
+          ]
+        }
+      },
+      "section_3": {
+        "number": "3",
+        "title": "Reception Integrity: How Institutions Quietly Rewrite People",
+        "source_pages": [
+          6,
+          7,
+          8
+        ],
+        "intro": "In textbook communication theory, reception is passive: a message arrives and is read. Inside real institutions, reception is an instrument of power. The receiving actor designs the intake form, sets the evidentiary burden, controls the clock, chooses the classification labels, and decides who else receives the output. Left unconstrained, a receiving system can effectively redefine, discount, or exclude a person without ever issuing a formal decision they can appeal.",
+        "definition_1": {
+          "label": "Definition 1 (Reception Integrity)",
+          "lead": "Reception Integrity enforces a clean structural wall between three layers in every institutional interaction:",
+          "layers": [
+            {
+              "number": 1,
+              "symbol": "S",
+              "name": "Source Object (S)",
+              "definition": "What originates with the person—their attested statement, record, or identity state;"
+            },
+            {
+              "number": 2,
+              "symbol": "R",
+              "name": "Receiving Interpretation (R)",
+              "definition": "What the institution makes of it—a risk score, clinical note, fraud flag, or procedural posture, stamped with provenance, timestamp, and scope;"
+            },
+            {
+              "number": 3,
+              "symbol": "C",
+              "name": "Operational Consequence (C)",
+              "definition": "What the institution does in reliance on R—a denial, hold, penalty, or disclosure, which must remain reviewable, contestable, and bounded in time."
+            }
+          ],
+          "invariant_rule": "Reception never mutates S, and R may never masquerade as S.",
+          "formal_expression": "S ≠ R ≠ C"
+        },
+        "subsection_3_1": {
+          "number": "3.1",
+          "title": "How Reception Failures Compound Across Time",
+          "source_pages": [
+            6,
+            7,
+            8
+          ],
+          "text": "A reception error rarely stays contained to the moment it occurs. It compounds through three temporal failures: provisional flags harden into settled fact as downstream systems ingest them without context; unanswered allegations become institutional history when inadequate notice turns silence into recorded acquiescence; and stale representations govern present opportunity because resolved past events carry no expiration clock (T_win). Table 3 maps fourteen recurrent institutional failure modes across four families.",
+          "table_3": {
+            "id": "table_3",
+            "caption": "Table 3: The 14-Mode Reception Integrity Failure Taxonomy across four structural families.",
+            "source_pages": [
+              8
+            ],
+            "violation_header": "Structural Mechanism (Violation of S ≠ R ≠ C)",
+            "failure_modes": [
+              {
+                "mode_number": 1,
+                "family_id": "Family I",
+                "family_name": "Evidentiary Reception Failures",
+                "failure_mode": "Selective Intake",
+                "structural_mechanism": "Recording only adverse or system-convenient inputs while dropping exculpatory or contextual testimony."
+              },
+              {
+                "mode_number": 2,
+                "family_id": "Family I",
+                "family_name": "Evidentiary Reception Failures",
+                "failure_mode": "Burden Inversion",
+                "structural_mechanism": "Treating unverified suspicion as presumptively true—or logging refusal of a false proxy as “non-cooperation”—and forcing the person to prove a negative."
+              },
+              {
+                "mode_number": 3,
+                "family_id": "Family I",
+                "family_name": "Evidentiary Reception Failures",
+                "failure_mode": "Testimonial Discounting",
+                "structural_mechanism": "Downgrading first-person testimony on status-based or identity-based heuristics rather than evidence."
+              },
+              {
+                "mode_number": 4,
+                "family_id": "Family II",
+                "family_name": "Classification and Substitution Failures",
+                "failure_mode": "Coherent Substitution",
+                "structural_mechanism": "Replacing the originating person with an internally consistent derivative profile treated as the true original."
+              },
+              {
+                "mode_number": 5,
+                "family_id": "Family II",
+                "family_name": "Classification and Substitution Failures",
+                "failure_mode": "Schema Compression",
+                "structural_mechanism": "Forcing complex human realities into diminished institutional categories as a condition of legibility or economic participation."
+              },
+              {
+                "mode_number": 6,
+                "family_id": "Family II",
+                "family_name": "Classification and Substitution Failures",
+                "failure_mode": "Provisional Hardening",
+                "structural_mechanism": "Letting tentative flags persist until downstream actors treat them as adjudicated fact."
+              },
+              {
+                "mode_number": 7,
+                "family_id": "Family III",
+                "family_name": "Choice and Coercion Failures",
+                "failure_mode": "Conditioned Recognition",
+                "structural_mechanism": "Making basic standing or transactional access conditional on waiving rights or accepting inaccurate labels."
+              },
+              {
+                "mode_number": 8,
+                "family_id": "Family III",
+                "family_name": "Choice and Coercion Failures",
+                "failure_mode": "Asymmetric Friction",
+                "structural_mechanism": "Applying effortless automation to adverse actions while imposing prohibitive manual friction on contestation."
+              },
+              {
+                "mode_number": 9,
+                "family_id": "Family III",
+                "family_name": "Choice and Coercion Failures",
+                "failure_mode": "Coercive Settlement",
+                "structural_mechanism": "Extracting compliance, payment, or self-diminishment under threat of ruinous delay, garnishment, or exclusion."
+              },
+              {
+                "mode_number": 10,
+                "family_id": "Family III",
+                "family_name": "Choice and Coercion Failures",
+                "failure_mode": "Forced Exit / Abandonment",
+                "structural_mechanism": "Designing remediation so that abandoning a valid claim costs less than proving one’s own continuity."
+              },
+              {
+                "mode_number": 11,
+                "family_id": "Family IV",
+                "family_name": "Answerability and Institutional Failures",
+                "failure_mode": "Authority Leakage",
+                "structural_mechanism": "Unauthorized escalation of force across planes (e.g., an inquiry or underwriting decline acting as a character verdict)."
+              },
+              {
+                "mode_number": 12,
+                "family_id": "Family IV",
+                "family_name": "Answerability and Institutional Failures",
+                "failure_mode": "Weaponized Soft Denial",
+                "structural_mechanism": "Indefinite procedural delay (“under review”) that delivers substantive denial without an appealable ruling."
+              },
+              {
+                "mode_number": 13,
+                "family_id": "Family IV",
+                "family_name": "Answerability and Institutional Failures",
+                "failure_mode": "Opaque Propagation",
+                "structural_mechanism": "Syndicating adverse classifications to third-party bureaus or agencies without notice or correction hooks."
+              },
+              {
+                "mode_number": 14,
+                "family_id": "Family IV",
+                "family_name": "Answerability and Institutional Failures",
+                "failure_mode": "Orphaned Accountability",
+                "structural_mechanism": "Diffusing responsibility across vendors, algorithms, and departments so no actor can execute repair."
+              }
+            ]
+          }
+        },
+        "subsection_3_2": {
+          "number": "3.2",
+          "title": "The Coercive-Exit Cascade and the Ethics of Delay",
+          "source_pages": [
+            7
+          ],
+          "paragraphs": [
+            "In grave institutional failures, these modes do not act alone; they interlock into a Coercive-Exit Cascade (Figure 2). A lossy classifier substitutes a proxy for the person; burden inversion and asymmetric friction stall correction while collateral harms spread; exhaustion forces settlement or abandonment; and the institution logs that surrender as confirmation of its original label.",
+            "Serious engineering still requires pauses: a safe system must halt rather than execute on missing authority. The line between a Legitimate Bounded Hold (such as an AWAITING_AUTHORITY state) and Weaponized Soft Denial (Mode 12) is concrete and falsifiable. A legitimate hold must (a) name the exact missing warrant or verification item in plain language, (b) carry a finite clock (T_SLA), (c) freeze adverse collateral propagation while pending, and (d) automatically escalate or release when the clock expires. Any hold that hides the defect, runs without a binding clock, or inflicts collateral harm while “pending” is soft denial."
+          ],
+          "legitimate_bounded_hold_criteria": [
+            {
+              "id": "a",
+              "criterion": "name the exact missing warrant or verification item in plain language"
+            },
+            {
+              "id": "b",
+              "criterion": "carry a finite clock (T_SLA)"
+            },
+            {
+              "id": "c",
+              "criterion": "freeze adverse collateral propagation while pending"
+            },
+            {
+              "id": "d",
+              "criterion": "automatically escalate or release when the clock expires"
+            }
+          ],
+          "figure_2": {
+            "id": "figure_2",
+            "caption": "Figure 2: The Coercive-Exit Cascade: how distinct reception failures chain together to convert an unverified institutional classification into self-confirming institutional history.",
+            "source_pages": [
+              7
+            ],
+            "stages": [
+              {
+                "step": 1,
+                "name": "Substitution",
+                "label": "Schema Compression (5) + Coherent Sub. (4)",
+                "mode_refs": [
+                  5,
+                  4
+                ]
+              },
+              {
+                "step": 2,
+                "name": "Inversion",
+                "label": "Burden Inversion (2) + Selective Intake (1)",
+                "mode_refs": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "step": 3,
+                "name": "Stall & Leak",
+                "label": "Soft Denial (12) + Propagation (13)",
+                "mode_refs": [
+                  12,
+                  13
+                ]
+              },
+              {
+                "step": 4,
+                "name": "Forced Exit",
+                "label": "Coercive Settlement (9) or Abandonment (10)",
+                "mode_refs": [
+                  9,
+                  10
+                ]
+              }
+            ],
+            "feedback_loop": {
+              "from_step": 4,
+              "to_step": 1,
+              "label": "Logged as “confirmed history” (Mode 6: Provisional Hardening)",
+              "mode_refs": [
+                6
+              ]
+            }
+          }
+        }
+      },
+      "section_4": {
+        "number": "4",
+        "title": "Formal Architecture: Ten Invariants and Operational Audit",
+        "source_pages": [
+          7,
+          9,
+          10
+        ],
+        "intro": "Constitutional principles become durable only when they can be tested. Table 4 encodes the architecture into ten falsifiable, domain-neutral invariants (J1–J10), followed by a nine-question operational audit usable by courts, regulators, engineers, and affected individuals alike.",
+        "table_4": {
+          "id": "table_4",
+          "caption": "Table 4: The Ten Domain-Neutral Constitutional Invariants (J1–J10).",
+          "source_pages": [
+            9
+          ],
+          "invariants": [
+            {
+              "id": "J1",
+              "symbol": "𝒥₁",
+              "name": "Originating Primacy",
+              "domain_neutral_specification": "Originating identity authority resides with the continuing person; external records remain derivative representations, never originating masters."
+            },
+            {
+              "id": "J2",
+              "symbol": "𝒥₂",
+              "name": "Temporal Non-Dominion",
+              "domain_neutral_specification": "No single temporal position (prior, present, future) holds plenary sovereignty over the whole; prior authorship cannot erase present agency, and present agency cannot falsify historical occurrence."
+            },
+            {
+              "id": "J3",
+              "symbol": "𝒥₃",
+              "name": "Jurisdictional Containment",
+              "domain_neutral_specification": "A receiving system’s authority is confined to its own records, offers, and procedures; silent enlargement into personal jurisdiction is prohibited."
+            },
+            {
+              "id": "J4",
+              "symbol": "𝒥₄",
+              "name": "Layer Separation (S ≠ R ≠ C)",
+              "domain_neutral_specification": "Source statements (S), institutional interpretations (R), and operational consequences (C) remain distinct and provenance-tagged; disputed accounts co-exist with provenance."
+            },
+            {
+              "id": "J5",
+              "symbol": "𝒥₅",
+              "name": "Explicit Transition Warrant",
+              "domain_neutral_specification": "No governed status, obligation, or entitlement may change without an explicit, reviewable warrant naming authority, scope, and effective timestamp."
+            },
+            {
+              "id": "J6",
+              "symbol": "𝒥₆",
+              "name": "Bounded Temporal Validity",
+              "domain_neutral_specification": "Adverse, provisional, or context-dependent representations carry an explicit validity window (T_win) separating historical archive from present governing force."
+            },
+            {
+              "id": "J7",
+              "symbol": "𝒥₇",
+              "name": "Plane Isolation",
+              "domain_neutral_specification": "Informational notice, classification, payment instruction, asset transfer, and enforcement remain isolated so action in one plane cannot silently execute another."
+            },
+            {
+              "id": "J8",
+              "symbol": "𝒥₈",
+              "name": "Dual-Capacity Separateness",
+              "domain_neutral_specification": "Any actor standing on both sides of a transaction or governance boundary must satisfy both procedural separation (candor, independent review) and substantive fairness."
+            },
+            {
+              "id": "J9",
+              "symbol": "𝒥₉",
+              "name": "Bounded Hold Non-Abuse",
+              "domain_neutral_specification": "Any fail-closed hold must specify the exact missing warrant, enforce a finite clock (T_SLA), halt collateral propagation, and guarantee deterministic escalation."
+            },
+            {
+              "id": "J10",
+              "symbol": "𝒥₁₀",
+              "name": "Symmetric Repairability",
+              "domain_neutral_specification": "Contestation, correction, and downstream propagation of amendments must operate with friction symmetric to initial adverse classification, under an accountable repair owner."
+            }
+          ]
+        },
+        "subsection_4_1": {
+          "number": "4.1",
+          "title": "The Nine-Question Operational Audit",
+          "source_pages": [
+            7,
+            10
+          ],
+          "questions": [
+            {
+              "number": 1,
+              "name": "Source Attribution",
+              "question": "Does the system preserve the person’s verbatim input separately from the institution’s derived classification (J1, J4)?",
+              "invariant_refs": [
+                "J1",
+                "J4"
+              ]
+            },
+            {
+              "number": 2,
+              "name": "Temporal Scope",
+              "question": "Does it separate immutable historical occurrence from active governing force via an explicit validity window T_win (J2, J6)?",
+              "invariant_refs": [
+                "J2",
+                "J6"
+              ]
+            },
+            {
+              "number": 3,
+              "name": "Jurisdictional Restraint",
+              "question": "Does the output describe only what the institution is doing under its own rules, without asserting an unverified verdict on the person’s character (J3)?",
+              "invariant_refs": [
+                "J3"
+              ]
+            },
+            {
+              "number": 4,
+              "name": "Warrant Visibility",
+              "question": "Can the affected person inspect the exact rule, evidence, and decision-maker behind an adverse transition (J5)?",
+              "invariant_refs": [
+                "J5"
+              ]
+            },
+            {
+              "number": 5,
+              "name": "Plane Isolation",
+              "question": "Are inquiry, provisional flagging, financial or title execution, and external reporting strictly decoupled (J7)?",
+              "invariant_refs": [
+                "J7"
+              ]
+            },
+            {
+              "number": 6,
+              "name": "Conflict Isolation",
+              "question": "Where an actor holds dual roles, are procedural separation and substantive fairness independently verified (J8)?",
+              "invariant_refs": [
+                "J8"
+              ]
+            },
+            {
+              "number": 7,
+              "name": "Bounded Delay",
+              "question": "Does every pending hold state the exact missing element and enforce a binding clock that prevents silent denial (J9)?",
+              "invariant_refs": [
+                "J9"
+              ]
+            },
+            {
+              "number": 8,
+              "name": "Friction Symmetry",
+              "question": "Is the effort required to contest or correct a record proportionate to the effort required to generate it (J10)?",
+              "invariant_refs": [
+                "J10"
+              ]
+            },
+            {
+              "number": 9,
+              "name": "Downstream Repair",
+              "question": "When a record is reversed or corrected, does the amendment automatically propagate to every third party that received the adverse signal (J10)?",
+              "invariant_refs": [
+                "J10"
+              ]
+            }
+          ]
+        }
+      },
+      "section_5": {
+        "number": "5",
+        "title": "The Empirical Proof: Six Cross-Domain Historical Cases",
+        "source_pages": [
+          10,
+          11,
+          12
+        ],
+        "intro": "A theory earns authority not by admiring its own symmetry, but by illuminating hard cases where real human beings, courts, and institutions collided. The six cases below (grouped into five thematic studies) span bioethics, clinical medicine, American administrative law, European data protection, international banking, and Delaware corporate governance. Every factual detail is verified directly from primary court opinions, central-bank publications, or peer-reviewed scholarship.",
+        "studies": [
+          {
+            "subsection": "5.1",
+            "case_numbers": [
+              1
+            ],
+            "title": "Case 1: The Prior Self and the Living Present — Advance Directives (Dworkin vs. Dresser)",
+            "source_pages": [
+              10
+            ],
+            "paragraphs": [
+              "Consider Margo, the dementia patient at the center of one of modern bioethics’ most enduring dilemmas. Years earlier, while fully competent, Margo executed an advance directive refusing life-sustaining treatment if severe cognitive decline should ever overtake her. Yet when dementia arrives, Margo does not appear tormented; she sits quietly in her days, visibly content with simple pleasures. Whose voice governs?",
+              "Ronald Dworkin (Life’s Dominion, 1993) argues for precedent autonomy: the competent prior self, who shaped the narrative arc of her life through “critical interests,” holds superior authority over the demented present self’s momentary “experiential interests.” Rebecca Dresser (“Dworkin on Dementia: Elegant Theory, Questionable Policy,” Hastings Center Report, 25(6), 32–38, 1995) replies that handing absolute dominion to the prior self treats a living, feeling human being as an empty vessel for a forecast made by someone who could not know what the illness would actually feel like.",
+              "The impasse endures because both camps frame time as a winner-take-all contest. Under Temporal Non-Dominion (J2), Margo is one continuing person across bounded temporal roles. Her prior self holds genuine authorship: the advance directive cannot be brushed aside as if it never happened. Yet authorship is not permanent dominion. When lived reality shifts dramatically, governance moves from mechanical obedience to authorized transition (J5)—weighing both prior authored convictions and present experiential welfare under transparent, reviewable criteria."
+            ],
+            "invariant_refs": [
+              "J2",
+              "J5"
+            ],
+            "embedded_urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/8609018/"
+            ]
+          },
+          {
+            "subsection": "5.2",
+            "case_numbers": [
+              2
+            ],
+            "title": "Case 2: When the Chart Replaces the Patient — Epistemic Injustice (Carel & Kidd, 2014)",
+            "source_pages": [
+              11
+            ],
+            "paragraphs": [
+              "In clinical settings, displacement rarely announces itself as hostility; it arrives disguised as efficiency. Drawing on Miranda Fricker (2007), Havi Carel and Ian James Kidd (2014), “Epistemic injustice in healthcare: a philosophical analysis,” Medicine, Health Care and Philosophy, 17(4), 529–540 (DOI: 10.1007/s11019-014-9560-2; University of Bristol Repository), demonstrate how ill persons routinely suffer testimonial injustice—discounted as emotionally compromised, cognitively unreliable, irrational, or time-consuming—alongside hermeneutical injustice, where clinical vocabularies leave no room for first-person illness experience. Modern healthcare systems systematically privilege impersonal physiological metrics and institutional throughput over what the patient reports.",
+              "Seen through Reception Integrity, this is not merely an interpersonal failing; it is an architectural collapse of Layer Separation (J4). When a hurried clinician translates a patient’s detailed account (S) into a chart entry reading “anxious” or “non-compliant” (R), Testimonial Discounting (Mode 3) and Schema Compression (Mode 5) merge into Provisional Hardening (Mode 6). The next physician reads the chart before listening to the person—and the proxy quietly supersedes the patient."
+            ],
+            "invariant_refs": [
+              "J4"
+            ],
+            "mode_refs": [
+              3,
+              5,
+              6
+            ],
+            "embedded_urls": [
+              "https://research-information.bris.ac.uk/en/publications/epistemic-injustice-in-healthcare-a-philosophical-analysis"
+            ]
+          },
+          {
+            "subsection": "5.3",
+            "case_numbers": [
+              3
+            ],
+            "title": "Case 3: The Logic Tree That Garnished a State — Michigan MiDAS (2013–2015)",
+            "source_pages": [
+              11
+            ],
+            "paragraphs": [
+              "In October 2013, the Michigan Unemployment Insurance Agency (UIA) deployed the Michigan Integrated Data Automated System (MiDAS), replacing human review with an automated logic tree designed to flag and adjudicate unemployment fraud. As documented in the Michigan Supreme Court amicus record (Case No. 160843-4 Amicus Brief, Dec. 9, 2020), Sixth Circuit appellate opinions (Cahoo v. SAS Analytics Inc., 912 F.3d 887 (6th Cir. 2019); Cahoo v. SAS Institute, Inc., Nos. 21-1407 / 21-2672, 6th Cir., June 15, 2023), federal district proceedings (Zynda v. Arwood, 175 F. Supp. 3d 791 (E.D. Mich. 2016)), and Rachael Kohl’s Wisconsin Law Review study (“Automated Stategraft,” April 22, 2024), the UIA’s MiDAS system baselessly accused over 48,000 Michigan workers of intentional fraud.",
+              "Both the U.S. Department of Labor and the Michigan Auditor General condemned the legality of auto-adjudication, the flawed logic-tree recommendations, and the vague fraud notices sent to claimants. Yet before human review could intervene, the consequences ran automatically: steep statutory penalties, wage garnishments, tax-refund interceptions, bankruptcy, and eviction. Even though Michigan Employment Security Act § 32(a)(2) (MCL 421.32a(2)) restricted agency reconsideration to 30 days (or 1 year for good cause), the agency pursued belated redeterminations beyond those statutory limits.",
+              "MiDAS is the Coercive-Exit Cascade rendered in code. Minor discrepancies hardened instantaneously into “fraud” (Modes 4 and 5); vague notices inverted the burden of proof (Mode 2); automated scoring leaked directly into wage seizure (Authority Leakage, Mode 11; Plane Isolation J7 violated); automated enforcement outran manual appeals (Mode 8), trapping claimants in Coercive Settlement (Mode 9) or Forced Exit / Abandonment (Mode 10); expired claims were reopened past statutory clocks (Bounded Temporal Validity J6 violated); and accountability fractured across state officials and private contractors in years of litigation (Mode 14)."
+            ],
+            "invariant_refs": [
+              "J6",
+              "J7"
+            ],
+            "mode_refs": [
+              2,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              14
+            ],
+            "embedded_urls": [
+              "https://www.courts.michigan.gov/SysGlobalAssets/migrated/courts/michigansupremecourt/clerks/msc-briefs/156150-162949/160843-4/160843_90_ac_brf-ccj.pdf",
+              "https://www.govinfo.gov/content/pkg/USCOURTS-ca6-21-02672/pdf/USCOURTS-ca6-21-02672-0.pdf",
+              "https://wlr.law.wisc.edu/automated-stategraft-faulty-programming-and-improper-collections-in-michigans-unemployment-insurance-program/"
+            ]
+          },
+          {
+            "subsection": "5.4",
+            "case_numbers": [
+              4
+            ],
+            "title": "Case 4: Keeping the Archive, Releasing the Present — Google Spain (CJEU 2014)",
+            "source_pages": [
+              11,
+              12
+            ],
+            "paragraphs": [
+              "In 1998, the Spanish newspaper La Vanguardia published a lawful public notice announcing an auction to satisfy social-security debts owed by Mario Costeja González. Years passed; the debts were fully resolved. Yet in 2010, anyone typing his name into a search engine was still greeted immediately by links to that twelve-year-old distress notice. In Google Spain SL and Google Inc. v. AEPD and Mario Costeja González (Judgment of 13 May 2014, Case C-131/12, ECLI:EU:C:2014:317), the Court of Justice of the European Union upheld the Spanish Data Protection Agency’s strikingly precise remedy under Directive 95/46/EC (Arts. 2, 4, 12, 14—subsequently repealed and codified with explicit balancing exceptions in the GDPR on May 25, 2018) and EU Charter of Fundamental Rights (Arts. 7 and 8).",
+              "The AEPD refused to order La Vanguardia to delete its 1998 archive, while ordering Google to delist the links from searches on Costeja González’s name. Critics often flatten this ruling into a clash between privacy and free speech. Architecturally, it did something far subtler: it drew the exact line between History (Dimension 3) and Bounded Temporal Validity (J6). Preserving the newspaper archive honored Temporal Non-Dominion (J2)—the present self cannot erase historical occurrence. Delisting the stale notice halted Opaque Propagation (Mode 13), recognizing that a long-resolved administrative event had outlived its legitimate window (T_win) to govern a man’s present standing."
+            ],
+            "invariant_refs": [
+              "J2",
+              "J6"
+            ],
+            "mode_refs": [
+              13
+            ],
+            "embedded_urls": [
+              "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:62012CJ0131"
+            ]
+          },
+          {
+            "subsection": "5.5",
+            "case_numbers": [
+              5,
+              6
+            ],
+            "title": "Cases 5 & 6: The 15:30 Freeze and the Withheld Study — Herstatt (1974) & Weinberger (1983)",
+            "source_pages": [
+              12
+            ],
+            "paragraphs": [
+              "Two landmarks of financial and corporate history prove that plane isolation and conflict separation are not philosophical luxuries; they are structural prerequisites of economic order.",
+              "At 15:30 CET on 26 June 1974, German banking regulators closed Bankhaus Herstatt in Cologne after speculative foreign-exchange losses. Herstatt had already irreversibly received Deutsche marks through the German payment system, yet New York had barely opened; the corresponding U.S. dollars were never delivered. Panic rippled across the Atlantic, shutting down the U.S. CHIPS clearing system for twenty-four hours (ECB Financial Stability Review, Box 19, Dec. 2007; see also S. Kamata, Bank of Japan, 1990). In response, G10 central banks launched a 1996 reform culminating in Continuous Linked Settlement (CLS) in 2002, enforcing Payment-versus-Payment (PvP) atomicity. Even decades later, the Bank for International Settlements documents substantial remaining exposure: in the December 2019 BIS Quarterly Review, $8.9 trillion/day was exposed to settlement risk; and in the June 2026 BIS Quarterly Review (reporting the April 2025 Triennial Survey), roughly 36% (over $5 trillion/day) settled via PvP while over $1.4 trillion/day still stood fully exposed to gross bilateral principal settlement risk. (Per BIS Footnote 3, methodological revisions mean the 2025 survey figures are not directly comparable to 2019/2022 figures, though both confirm persistent multi-trillion-dollar daily exposure.) Herstatt is the definitive proof of Plane Isolation (J7): when one settlement leg executes without synchronized authority across planes, systemic loss follows.",
+              "Nine years later, in Weinberger v. UOP, Inc., 457 A.2d 701 (Del. Feb. 1, 1983), Signal Companies—holding 50.5% of UOP—pursued a cash-out merger at $21 per share. Two dual-capacity directors sitting simultaneously on both boards, Charles S. Arledge and Andrew J. Chitiea, used UOP’s own internal data to prepare a feasibility study showing Signal could profitably pay up to $24 per share, then withheld that study from UOP’s outside directors and minority shareholders. Reversing the Court of Chancery, the Delaware Supreme Court held that fiduciaries standing on both sides of a transaction bear the burden of proving Entire Fairness: both fair dealing (procedural candor and independent negotiation) and fair price (substantive valuation). Weinberger anchors Dual-Capacity Separateness (J8): formal sign-off means nothing when the actor controlling the process silently serves the opposing side."
+            ],
+            "invariant_refs": [
+              "J7",
+              "J8"
+            ],
+            "embedded_urls": [
+              "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2007/pdf/ecb~ccda416def.fsrbox200712_19.pdf",
+              "https://www.imes.boj.or.jp/research/papers/english/me8-2-4.pdf",
+              "https://www.bis.org/publications/fx-settlement-risk-remains-significant",
+              "https://www.bis.org/publications/qr-202606/uncovering-fx-settlement-risk-new-measures-2025-bis-triennial-survey",
+              "https://law.justia.com/cases/delaware/supreme-court/1983/457-a-2d-701-4.html"
+            ]
+          }
+        ]
+      },
+      "section_6": {
+        "number": "6",
+        "title": "Inter-Disciplinary Synthesis and Seven Fortified Objections",
+        "source_pages": [
+          13,
+          14,
+          15
+        ],
+        "subsection_6_1": {
+          "number": "6.1",
+          "title": "Five Deep Collisions Resolved",
+          "source_pages": [
+            13
+          ],
+          "intro": "A serious cross-domain framework cannot simply collect agreeable citations; it must resolve where mature disciplines actively contradict one another. The Continuity architecture resolves five persistent collisions:",
+          "collisions": [
+            {
+              "number": 1,
+              "title": "Parfitian Reductionism vs. Practical Agency (Korsgaard, Bratman)",
+              "tension": "Parfit weakens personal unity into overlapping psychological chains; Korsgaard and Bratman insist that practical planning requires unified authorship across time.",
+              "resolution": "Temporal Non-Dominion (J2) preserves unified answerability across time without demanding either static metaphysical sameness or prior-self absolutism.",
+              "invariant_refs": [
+                "J2"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Ulysses Precommitment (Elster) vs. Future Liberty",
+              "tension": "Elster defends binding one’s future self against weakness of will; liberal theorists warn against irrevocable self-enslavement.",
+              "resolution": "Commitments operate as time-bounded, explicitly warranted constraints (J5, J6), never permanent alienations of originating standing (J1).",
+              "invariant_refs": [
+                "J1",
+                "J5",
+                "J6"
+              ]
+            },
+            {
+              "number": 3,
+              "title": "Immutable Logs (Distributed Systems) vs. Rectification and Delisting (GDPR Arts. 16–17)",
+              "tension": "Engineers rely on append-only provenance to prevent tampering; privacy law demands relief from stale, damaging records.",
+              "resolution": "Decoupling immutable historical occurrence from active governing force via T_win (J6)—as in Google Spain—preserves cryptographic integrity while extinguishing obsolete operational power.",
+              "invariant_refs": [
+                "J6"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Legal Positivism vs. Originating Standing",
+              "tension": "Positivist models treat standing as granted by institutional recognition; human-rights traditions treat personhood as prior to institutional grant.",
+              "resolution": "Jurisdictional Containment (J3) leaves institutions with full positivist authority over their own entitlements while forbidding them from conditioning originating human standing on procedural approval.",
+              "invariant_refs": [
+                "J3"
+              ]
+            },
+            {
+              "number": 5,
+              "title": "Normative Critique vs. Formal Verification",
+              "tension": "Bioethics and critical theory diagnose injustice richly, while systems engineering demands decidable guards.",
+              "resolution": "Encoding reception failures into ten falsifiable invariants (J1–J10) turns normative justice into an auditable engineering specification.",
+              "invariant_refs": [
+                "J1",
+                "J2",
+                "J3",
+                "J4",
+                "J5",
+                "J6",
+                "J7",
+                "J8",
+                "J9",
+                "J10"
+              ]
+            }
+          ]
+        },
+        "subsection_6_2": {
+          "number": "6.2",
+          "title": "Seven Steel-Manned Objections and Fortified Responses",
+          "source_pages": [
+            13,
+            14,
+            15
+          ],
+          "objections": [
+            {
+              "number": 1,
+              "label": "Objection 1 (Legal Positivism & Pseudolaw Confusion)",
+              "objection": "“Asserting originating sovereignty reads like either ungrounded natural-law metaphysics or sovereign-citizen immunity from law.”",
+              "fortified_response": "Neither. J1 is an epistemic anti-circularity rule: if a receiving institution is simultaneously the sole creator of a person’s standing and the unreviewable judge of its own files, institutional error becomes unfalsifiable by design (as Michigan MiDAS demonstrated). As Part I’s Scope Clarification and Section 9’s Compliance Firewall state plainly, originating authority over personal identity confers zero immunity from reciprocal public law, valid contracts, taxation, or court jurisdiction; it strictly bounds external reclassification of personhood.",
+              "source_pages": [
+                13
+              ]
+            },
+            {
+              "number": 2,
+              "label": "Objection 2 (Verification & Underwriting Necessity)",
+              "objection": "“Banks, hospitals, and agencies must verify identity and price risk; doesn’t rejecting external review paralyze lawful exchange?”",
+              "fortified_response": "No. Under J3, receiving systems retain full jurisdiction to require verification scoped to the transaction (including statutory BSA/CIP identity verification under 31 C.F.R. § 1020.220) and to decline exchange when criteria are unmet. What is barred is scope creep—turning a local verification check or underwriting decline into a global character verdict (Mode 11), making basic standing conditional on waiving rights or accepting false labels (Conditioned Recognition, Mode 7), forcing a person into a diminished label (Mode 5), or logging refusal of an inaccurate proxy as adverse “non-cooperation” (Mode 2).",
+              "source_pages": [
+                14
+              ]
+            },
+            {
+              "number": 3,
+              "label": "Objection 3 (Disputed Shared Facts)",
+              "objection": "“When a person and an institution disagree in good faith about what happened, does J1 make the individual infallible?”",
+              "fortified_response": "No. Originating primacy covers personal identity and first-person testimony (S), not unilateral infallibility over shared external events. Under J4, conflicting good-faith accounts (S and R) must be preserved side by side with provenance rather than overwriting S with R, while disputed operational consequences (C) are settled through neutral, warranted adjudication (J5, J8).",
+              "source_pages": [
+                14
+              ]
+            },
+            {
+              "number": 4,
+              "label": "Objection 4 (Institutional Efficiency)",
+              "objection": "“Separating S, R, C, enforcing bounded holds, and propagating repairs symmetrically will slow high-volume institutions to a crawl.”",
+              "fortified_response": "Whether guards reduce or raise net institutional cost is explicitly parameter-dependent (Section 7, Battery 5): net cost drops whenever per-transaction guard overhead is lower than expected error-and-litigation liability (guard_cost < p_err × C_lit). In high-consequence domains—such as global FX clearing (Bankhaus Herstatt) or mass automated enforcement (Michigan MiDAS)—unconstrained systems pay orders of magnitude more in systemic freezes, federal litigation, and mass reversals than lightweight fail-closed guards (J9), which pause only defective transitions while clean volume clears swiftly.",
+              "source_pages": [
+                14
+              ]
+            },
+            {
+              "number": 5,
+              "label": "Objection 5 (Cognitive Incapacity)",
+              "objection": "“Temporal Non-Dominion (J2) breaks down when a present self lacks decision-making capacity.”",
+              "fortified_response": "Incapacity does not erase J2; it triggers an auditable delegated-authority transition (J5) governed by Dual-Capacity Separateness (J8), requiring surrogates and clinicians to weigh both prior authored directives and present observable welfare rather than defaulting to institutional convenience.",
+              "source_pages": [
+                14
+              ]
+            },
+            {
+              "number": 6,
+              "label": "Objection 6 (Public Memory & Archival Integrity)",
+              "objection": "“Bounded temporal validity (J6) allows powerful actors to sanitize public accountability.”",
+              "fortified_response": "J6 forbids historical erasure. As in Google Spain and GDPR Art. 17(3), the underlying public archive remains intact and verifiable. What J6 limits is the automated, context-stripped governance of present standing by stale or resolved signals under explicit public-interest proportionality.",
+              "source_pages": [
+                14
+              ]
+            },
+            {
+              "number": 7,
+              "label": "Objection 7 (Enforceability & Scope Overreach)",
+              "objection": "“A unified treatise neither binds unwilling institutions on its own nor replaces domain-specific law.”",
+              "fortified_response": "Precisely. This work functions as a constitutional floor and an evidentiary and procedural design specification—not a substitute for statutory enforcement. Domain law supplies substantive thresholds, carve-outs, and remedies (Delaware fair price, Michigan reconsideration windows, EU Charter balancing), while J1–J10 isolate the exact boundary violation any accountable institution, regulator, or court must answer to.",
+              "source_pages": [
+                15
+              ]
+            }
+          ]
+        }
+      },
+      "section_7": {
+        "number": "7",
+        "title": "Six-Battery Executable Reference-Model Verification",
+        "source_pages": [
+          15,
+          16
+        ],
+        "intro": "To ensure the architecture withstands formal, adversarial, economic, logical, and operational scrutiny with full audit transparency, the five-plane reference specification (J1–J10—modeling Source Immutability, Interpretation/T_win, Warrant/Entire Fairness, Bounded Hold/T_SLA/Collateral Freeze, and Downstream Repair) was encoded in an independent deterministic Python conformance harness (fixed seed 42) and executed across six verification batteries. Table 5 records the exact executed results together with explicit parameter boundaries so no claim overstates its domain of validity.",
+        "deterministic_seed": 42,
+        "table_5": {
+          "id": "table_5",
+          "caption": "Table 5: Transparent reference-model verification results across six independent conformance batteries (audited December 2026).",
+          "source_pages": [
+            16
+          ],
+          "batteries": [
+            {
+              "battery": "1A. Formal Methods",
+              "method": "Exhaustive BFS Model Checking",
+              "executed_result": "17 canonical reachable states, 30 transitions, max depth 9 across all 5 guarded planes; 0 invariant violations, 0 deadlocks (exact state counts scale with domain-specific model granularity)."
+            },
+            {
+              "battery": "1B. Mathematical Logic",
+              "method": "SAT Consistency & Axiom Independence",
+              "executed_result": "Jointly satisfiable (zero mutual contradiction across J1–J10); 10/10 axioms verified strictly independent via distinct single-axiom counterexample witnesses."
+            },
+            {
+              "battery": "2. Adversarial Security",
+              "method": "16-Exploit Suite + Randomized Fuzzer",
+              "executed_result": "16/16 forbidden transitions intercepted (all 14 Reception Integrity modes + 2 temporal J2 breaches); 25,000 randomized traces (375,000 steps) with 0 invariant escapes."
+            },
+            {
+              "battery": "3. Game Theory",
+              "method": "Sequential Mechanism Design (SPE)",
+              "executed_result": "Parametric sweep across 25 values of P_SLA ∈ [0, 12] (G = 10, H_pay = 2): punitive-only rules fail on 16/25 points (P_SLA < 8.0), whereas architectural auto-release (J9) strictly dominates Soft Denial on 25/25 points, including P_SLA = 0."
+            },
+            {
+              "battery": "4. Temporal Logic",
+              "method": "LTL Safety & Liveness Check",
+              "executed_result": "LTL Safety verified: 0 reachable states allow an expired record to govern enforcement. LTL Liveness verified: all 6 reachable hold states terminate in ≤ 3 steps (within T_SLA = 4)."
+            },
+            {
+              "battery": "5. Operations Research",
+              "method": "10,000-Encounter Monte Carlo Sensitivity",
+              "executed_result": "High-error/high-liability regime (p_err = 5.5%, C_lit = 45, C_guard = 0.33): harms drop 506 → 0, avg. cost drops 3.28 → 1.43 (-56.3%). Low-error/high-overhead regime (p_err = 0.2%, C_lit = 10, C_guard = 0.50): harms drop 22 → 0, avg. cost rises 1.02 → 1.50 (+47.2%), establishing the exact break-even threshold C_guard < p_err · C_lit."
+            },
+            {
+              "battery": "6. Empirical Back-Testing",
+              "method": "Executable Replay of 6 Historical Disasters",
+              "executed_result": "6/6 historical disasters deterministically intercepted at their governing invariant boundary (Margo, Carel–Kidd, MiDAS, Google Spain, Herstatt, Weinberger)."
+            }
+          ]
+        }
+      },
+      "section_8": {
+        "number": "8",
+        "title": "Master Statutory, Constitutional, and Treaty Cross-Reference",
+        "source_pages": [
+          15,
+          17
+        ],
+        "intro": "The ten invariants do not ask courts or institutions to invent unprecedented rights out of thin air. Every invariant maps to duties already codified in black-letter U.S. constitutional and statutory law, European Union law, or international human-rights instruments—subject to the exact statutory scope boundaries, carve-outs, and effective dates documented in Table 6 (verified as of December 18, 2026).",
+        "table_6": {
+          "id": "table_6",
+          "caption": "Table 6: Verified Master Cross-Reference mapping J1–J10 across U.S. Constitutional, Federal, State, Municipal, EU, and International black-letter law with explicit scope boundaries.",
+          "source_pages": [
+            17
+          ],
+          "verified_as_of": "2026-12-18",
+          "entries": [
+            {
+              "invariants": [
+                "J1"
+              ],
+              "verified_legal_authority": "U.S. Const. Amends. V & XIV; Mathews v. Eldridge, 424 U.S. 319, 333 (1976); UDHR Art. 6; ICCPR Art. 16",
+              "black_letter_alignment_and_scope_boundaries": "Recognizes every individual as a person before the law and quotes McGrath on the “right to be heard before being condemned to suffer grievous loss.” Scope: Due Process binds state actors only (and Mathews held a pre-termination hearing was not required); UDHR is non-binding; ICCPR Arts. 1–27 are non-self-executing in U.S. courts.",
+              "urls": [
+                "https://supreme.justia.com/cases/federal/us/424/319/",
+                "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+                "https://www.ohchr.org/en/instruments-mechanisms/instruments/international-covenant-civil-and-political-rights"
+              ]
+            },
+            {
+              "invariants": [
+                "J2",
+                "J6"
+              ],
+              "verified_legal_authority": "FCRA, 15 U.S.C. § 1681c; GDPR Arts. 5, 17; Google Spain (C-131/12); MESA § 32(a)(2) (MCL 421.32a(2))",
+              "black_letter_alignment_and_scope_boundaries": "Enforces 7/10-yr credit obsolescence limits (subject to § 1681c(a)(5) criminal-conviction and § 1681c(b) dollar-threshold exemptions), storage limitation and delisting while preserving historical archives (subject to GDPR Art. 17(3) expression/archiving/legal-claim carve-outs), and 30-day/1-yr agency reconsideration windows.",
+              "urls": [
+                "https://www.law.cornell.edu/uscode/text/15/1681c",
+                "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R0679",
+                "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:62012CJ0131"
+              ]
+            },
+            {
+              "invariants": [
+                "J3",
+                "J5"
+              ],
+              "verified_legal_authority": "ECOA, 15 U.S.C. § 1691(d) & 12 C.F.R. § 1002.9; EU Charter Art. 41; GDPR Art. 22",
+              "black_letter_alignment_and_scope_boundaries": "Mandates written specific reasons for adverse credit action (30-day notice; 60-day request window), the right to be heard and file access (Scope: Charter Art. 41 binds EU institutions directly under Art. 51(1) and Member States as general EU principle), and safeguards against solely automated legal decisions (subject to GDPR Art. 22(2) contract/law/explicit-consent exceptions).",
+              "urls": [
+                "https://www.law.cornell.edu/uscode/text/15/1691",
+                "https://www.ecfr.gov/current/title-12/chapter-X/part-1002",
+                "https://fra.europa.eu/en/eu-charter/article/41-right-good-administration",
+                "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R0679"
+              ]
+            },
+            {
+              "invariants": [
+                "J4"
+              ],
+              "verified_legal_authority": "HIPAA Privacy Rule, 45 C.F.R. § 164.526; FDCPA, 15 U.S.C. § 1692g(b)–(c)",
+              "black_letter_alignment_and_scope_boundaries": "Preserves original medical entries while granting a federal right to append a written Statement of Disagreement linked to future disclosures (no private right of action); § 1692g(b) halts third-party debt collection upon timely written dispute and § 1692g(c) bars construing silence as an admission of liability.",
+              "urls": [
+                "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.526",
+                "https://www.law.cornell.edu/uscode/text/15/1692g"
+              ]
+            },
+            {
+              "invariants": [
+                "J7",
+                "J8"
+              ],
+              "verified_legal_authority": "Weinberger v. UOP, Inc., 457 A.2d 701 (Del. 1983); TILA/FCBA 15 U.S.C. § 1666 & EFTA 15 U.S.C. § 1693f; BIS CLS PvP",
+              "black_letter_alignment_and_scope_boundaries": "Enforces Entire Fairness (fair dealing + fair price) for dual-capacity fiduciaries, statutory billing and electronic fund transfer error-resolution isolation (60-day notice; finite investigation clocks), and atomic Payment-versus-Payment FX settlement.",
+              "urls": [
+                "https://law.justia.com/cases/delaware/supreme-court/1983/457-a-2d-701-4.html",
+                "https://uscode.house.gov/us/usc/119-118/t15/s1666/",
+                "https://uscode.house.gov/us/usc/t15/s1693f/",
+                "https://www.bis.org/publications/qr-202606/uncovering-fx-settlement-risk-new-measures-2025-bis-triennial-survey"
+              ]
+            },
+            {
+              "invariants": [
+                "J9"
+              ],
+              "verified_legal_authority": "APA, 5 U.S.C. § 555(b) & § 706(1); FCRA, 15 U.S.C. § 1681i(a); HIPAA, 45 C.F.R. § 164.526",
+              "black_letter_alignment_and_scope_boundaries": "Requires federal agencies to conclude matters “within a reasonable time” (Scope: discrete legally required action under Norton v. SUWA, 542 U.S. 55); binds credit bureaus to 30-day reinvestigation (extensible 15 days for added info) and 5-business-day frivolousness notice; caps medical amendment responses at 60 days (+ one 30-day written extension).",
+              "urls": [
+                "https://uscode.house.gov/us/usc/119-124/t5/s555/",
+                "https://uscode.house.gov/us/usc/t5/s706/",
+                "https://www.law.cornell.edu/uscode/text/15/1681i",
+                "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.526"
+              ]
+            },
+            {
+              "invariants": [
+                "J10"
+              ],
+              "verified_legal_authority": "GDPR Art. 19; FCRA, 15 U.S.C. § 1681i & § 1681s-2(b); HIPAA, 45 C.F.R. § 164.526",
+              "black_letter_alignment_and_scope_boundaries": "Mandates downstream recipient notification upon rectification or erasure (unless “impossible or involves disproportionate effort”), multi-bureau furnisher correction triggered upon CRA notice (§ 1681s-2(b)), and linked medical amendment notification to identified recipients.",
+              "urls": [
+                "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R0679",
+                "https://www.law.cornell.edu/uscode/text/15/1681i",
+                "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.526"
+              ]
+            },
+            {
+              "invariants": [
+                "J4",
+                "J5"
+              ],
+              "verified_legal_authority": "Brady v. Maryland, 373 U.S. 83 (1963); EU AI Act (Reg. 2024/1689) Arts. 14 & 86 (as amended by Reg. 2026/1744); NYC Local Law 144",
+              "black_letter_alignment_and_scope_boundaries": "Brady prohibits prosecutorial suppression of exculpatory evidence (Scope: criminal prosecutions / state actors only). EU AI Act Art. 86 (in effect Aug. 2, 2026) grants a right to explanation for Annex III high-risk decisions, while Art. 14 human-oversight obligations were deferred to Dec. 2, 2027 (Annex III) / Aug. 2, 2028 (Annex I) by Reg. (EU) 2026/1744. NYC Local Law 144 (NYC Admin. Code §§ 20-870–20-874) mandates annual bias audits and 10-business-day candidate notice for employment AEDTs (Scope: no statutory right to explanation).",
+              "urls": [
+                "https://supreme.justia.com/cases/federal/us/373/83/",
+                "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+                "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202601744",
+                "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page"
+              ]
+            },
+            {
+              "invariants": [
+                "J6",
+                "J10"
+              ],
+              "verified_legal_authority": "California CCPA/CPRA, Cal. Civ. Code §§ 1798.105, 1798.106 & Delete Act §§ 1798.99.82, .85, .86; Colorado Privacy Act, C.R.S. §§ 6-1-1303(20), 6-1-1306(1)(a)",
+              "black_letter_alignment_and_scope_boundaries": "Codifies consumer rights to delete, correct inaccurate personal information, opt out of automated profiling (C.R.S. § 6-1-1306(1)(a), Title 6), and require data-broker registration, latency/denial reporting (§ 1798.99.85), and DROP deletion processing (§ 1798.99.86; see Gueorguieva et al., FAccT ’26).",
+              "urls": [
+                "https://cppa.ca.gov/regulations/pdf/data_broker_reg_delete_act_statute_eff_20260101.pdf",
+                "https://law.justia.com/codes/colorado/title-6/fair-trade-and-restraint-of-trade/article-1/part-13/section-6-1-1306/",
+                "https://arxiv.org/html/2605.21376v1"
+              ]
+            }
+          ]
+        }
+      },
+      "section_9": {
+        "number": "9",
+        "title": "Constraint-Classification and Lawful Execution Protocol",
+        "source_pages": [
+          15,
+          18
+        ],
+        "intro": "A constitutional architecture fails if it treats institutional friction as an immovable wall. This work adopts a strict operational rule: no unexamined limitation is an accepted boundary. Every obstacle encountered in practice must be classified, tested for legality and executability, and converted into search information:",
+        "operational_rule": "no unexamined limitation is an accepted boundary.",
+        "constraint_classes": [
+          {
+            "number": 1,
+            "class_id": "Class A",
+            "name": "Existing Lawful Enforcement Hooks",
+            "specification": "Where currently effective black-letter statutes already supply enforceable remedies matching J1–J10 (FCRA 30-day reinvestigation and § 1681s-2(b) multi-bureau correction, ECOA § 1691(d) specific-reasons demands, HIPAA § 164.526 linked Statements of Disagreement via HHS OCR, TILA/FCBA § 1666 and EFTA § 1693f error-resolution freezes, APA § 706(1) unreasonable-delay actions, CCPA/CPRA §§ 1798.105–106 and CPA C.R.S. § 6-1-1306(1)(a) rights, GDPR Arts. 19 and 22, and EU AI Act Art. 86 for Annex III decisions; note EU AI Act Art. 14 high-risk oversight takes effect Dec. 2, 2027 under Reg. (EU) 2026/1744), deploy the exact statutory trigger directly within its statutory scope.",
+            "source_pages": [
+              15
+            ]
+          },
+          {
+            "number": 2,
+            "class_id": "Class B",
+            "name": "Genuine Statutory Gaps",
+            "specification": "Where binding law currently lacks a private right of action (e.g., HIPAA § 164.526, FCRA § 1681s-2(a), California Delete Act) or cross-sector propagation duty, the parametric mechanism-design proof in Section 7 identifies the exact legislative or regulatory remedy required: mandatory architectural auto-release and collateral freeze at T_SLA, which aligns institutional incentives even where private litigation is unavailable (P_SLA = 0).",
+            "source_pages": [
+              15
+            ]
+          },
+          {
+            "number": 3,
+            "class_id": "Class C",
+            "name": "Technical and Architectural Paths Around Inertia",
+            "specification": "Where no statute forbids a superior interface, construct verifiable alternatives—cryptographically signed first-person attestations (S) separated from institutional interpretations (R), machine-readable SLA hold clocks, and structured dispute packets mapping every adverse action directly to its breached invariant and governing statute.",
+            "source_pages": [
+              18
+            ]
+          }
+        ],
+        "compliance_firewall": {
+          "heading": "Legal Transparency, Non-UPL, and Lawful-Use Compliance Firewall",
+          "source_pages": [
+            18
+          ],
+          "provisions": [
+            {
+              "number": 1,
+              "title": "Informational & Policy Work Only (No Unauthorized Practice of Law)",
+              "text": "This document is an educational, philosophical, and architectural specification—not individualized legal advice. Individuals may invoke statutory rights pro se or through licensed counsel; drafting or selecting statutory dispute packets for third parties without a license may constitute the unauthorized practice of law (e.g., N.Y. Judiciary Law §§ 478, 485, 485-a)."
+            },
+            {
+              "number": 2,
+              "title": "Zero Sovereign-Citizen, Tax, or Court-Jurisdiction Defense",
+              "text": "Part I expresses a philosophical boundary on personal identity and must never be attached to tax returns, altered jurats, unauthorized liens, or challenges to lawful court jurisdiction (see Fed. R. Civ. P. 11; 22 NYCRR § 130-1.1; IRC § 6702; 18 U.S.C. § 1521)."
+            },
+            {
+              "number": 3,
+              "title": "KYC/AML, CFAA & E-Signature Boundaries",
+              "text": "Transaction-scoped identity verification required by law (e.g., Bank Secrecy Act / CIP, 31 C.F.R. § 1020.220) remains mandatory. Under ESIGN (15 U.S.C. § 7001(b)(2)) and N.Y. ESRA (State Tech. Law § 304(2)), counterparties are not compelled to accept cryptographic attestations in lieu of statutory forms. Any Class C automation must strictly respect portal terms, rate limits, and authentication gates (18 U.S.C. § 1030)."
+            }
+          ]
+        }
+      },
+      "section_10": {
+        "number": "10",
+        "title": "Conclusion",
+        "source_pages": [
+          18
+        ],
+        "paragraphs": [
+          "Across advance directives, clinical encounters, automated welfare enforcement, search-engine indexing, foreign-exchange clearing, and corporate freeze-out mergers, the same quiet error keeps repeating: an institution mistakes its own record for the human being standing in front of it, and lets that proxy outlive the moment that created it.",
+          "By placing continuity at the center of the architecture, dividing temporal authority across prior, present, and future positions, confining institutions to their own procedural jurisdiction, and enforcing Reception Integrity through ten falsifiable invariants, fourteen failure modes, a nine-question audit, and verified black-letter statutory hooks, this work gives that recurring error a precise name and a testable cure. It asks no reader to accept its conclusions on personal authority, and it asks no person to diminish themselves in order to live, work, and transact in the world. Continuity without captivity, transformation without appropriation, and relationship without identity-collapse is not a slogan; it is the minimum structural condition of human standing inside modern institutions."
+        ]
+      }
+    }
+  },
+  "part_iii": {
+    "id": "part_iii",
+    "label": "PART III — INTERNAL CONSTITUTION, LEXICON & VERIFIED REFERENCES",
+    "title": "Native Constitutional Vocabulary, Cross-Domain Cross-Walk, and Primary Sources",
+    "register": "internal_lexicon_and_verified_references",
+    "source_pages": [
+      19,
+      20,
+      21
+    ],
+    "sections": {
+      "section_11": {
+        "number": "11",
+        "title": "Native Vocabulary and External Cross-Walk",
+        "source_pages": [
+          19
+        ],
+        "intro": "To ensure that no external reader, editor, or institution can distort the native vocabulary of this body of work or dismiss it as idiosyncratic jargon, Table 7 maps every constitutional term to its definition, its established external disciplinary equivalent, and the governing invariants from Part II.",
+        "table_7": {
+          "id": "table_7",
+          "caption": "Table 7: Complete Cross-Walk mapping native constitutional vocabulary to external scholarly and legal equivalents and governing invariants.",
+          "source_pages": [
+            19
+          ],
+          "terms": [
+            {
+              "native_term": "Identity-Originating Sovereignty",
+              "constitutional_definition": "Originating authority over personal identity resides with the continuing person prior to external grant.",
+              "external_equivalent": "Primary personhood standing; anti-circularity reference rule",
+              "invariants": [
+                "J1",
+                "J3"
+              ]
+            },
+            {
+              "native_term": "Continuity",
+              "constitutional_definition": "The governing condition making identity, authorship, agency, transformation, and reception answerable across time without requiring sameness of state.",
+              "external_equivalent": "Diachronic practical identity; temporal coherence across state transitions",
+              "invariants": [
+                "J1",
+                "J2",
+                "J6"
+              ]
+            },
+            {
+              "native_term": "Standing",
+              "constitutional_definition": "The irreducible right to be heard and to contest representations, distinct from the authority to rule over others.",
+              "external_equivalent": "Procedural standing; epistemic credibility; right to be heard",
+              "invariants": [
+                "J1",
+                "J4",
+                "J10"
+              ]
+            },
+            {
+              "native_term": "Sovereignty",
+              "constitutional_definition": "Legitimate authority to govern within a clearly defined jurisdiction without silent enlargement.",
+              "external_equivalent": "Bounded jurisdictional competence",
+              "invariants": [
+                "J3",
+                "J5"
+              ]
+            },
+            {
+              "native_term": "Temporal Jurisdiction",
+              "constitutional_definition": "Allocation of bounded, non-plenary roles across Prior (authorship), Present (agency), and Future (possibility) positions.",
+              "external_equivalent": "Separation of Temporal Powers; precedent vs. present autonomy",
+              "invariants": [
+                "J2",
+                "J6"
+              ]
+            },
+            {
+              "native_term": "Continuity Holders",
+              "constitutional_definition": "Artifacts, records, relationships, and institutions that preserve continuity without acquiring originating sovereignty.",
+              "external_equivalent": "Custodial fiduciaries; immutable archives; verification registries",
+              "invariants": [
+                "J1",
+                "J3",
+                "J8"
+              ]
+            },
+            {
+              "native_term": "In Omnibus Unum",
+              "constitutional_definition": "Persistence of one continuing person across heterogeneous domain representations without fragmentation or master-key collapse.",
+              "external_equivalent": "Multi-domain entity coherence without schema collapse",
+              "invariants": [
+                "J1",
+                "J4",
+                "J7"
+              ]
+            },
+            {
+              "native_term": "Decision Integrity",
+              "constitutional_definition": "Answerability of every governed decision and state change under transformation across time.",
+              "external_equivalent": "Auditable transition governance; procedural due process",
+              "invariants": [
+                "J5",
+                "J8",
+                "J9"
+              ]
+            },
+            {
+              "native_term": "Coherent Substitution",
+              "constitutional_definition": "Replacing the originating person with an internally consistent derivative profile treated as the true original.",
+              "external_equivalent": "Proxy substitution; automated misattribution (Mode 4)",
+              "invariants": [
+                "J1",
+                "J4"
+              ]
+            },
+            {
+              "native_term": "Authority Leakage",
+              "constitutional_definition": "Unauthorized escalation of informational, procedural, or operational force across isolated planes.",
+              "external_equivalent": "Scope creep; privilege escalation; unisolated settlement (Mode 11)",
+              "invariants": [
+                "J3",
+                "J7"
+              ]
+            },
+            {
+              "native_term": "Reception Integrity",
+              "constitutional_definition": "Structural separation of source object (S), receiving interpretation (R), and operational consequence (C).",
+              "external_equivalent": "Provenance-preserving intake; anti-epistemic-injustice boundary",
+              "invariants": [
+                "J4",
+                "J6",
+                "J10"
+              ]
+            },
+            {
+              "native_term": "Authorized Transformation",
+              "constitutional_definition": "Conditions under which any governed property or status may legitimately change via explicit, bounded warrant.",
+              "external_equivalent": "Warranted state-machine transition; entire fairness",
+              "invariants": [
+                "J5",
+                "J8",
+                "J9"
+              ]
+            }
+          ]
+        }
+      },
+      "section_12": {
+        "number": "12",
+        "title": "Verified Primary Sources and Statutory References",
+        "source_pages": [
+          20,
+          21
+        ],
+        "references": [
+          {
+            "number": 1,
+            "authority": "Bank for International Settlements (BIS, Dec. 2019)",
+            "citation": "FX settlement risk remains significant (April 2019 Triennial Survey).",
+            "urls": [
+              "https://www.bis.org/publications/fx-settlement-risk-remains-significant"
+            ]
+          },
+          {
+            "number": 2,
+            "authority": "Bank for International Settlements (BIS, June 15, 2026)",
+            "citation": "Uncovering FX settlement risk: new measures from the 2025 BIS Triennial Survey (April 2025 data; Footnote 3 methodological non-comparability caveat).",
+            "urls": [
+              "https://www.bis.org/publications/qr-202606/uncovering-fx-settlement-risk-new-measures-2025-bis-triennial-survey"
+            ]
+          },
+          {
+            "number": 3,
+            "authority": "Carel, H., & Kidd, I. J. (2014)",
+            "citation": "“Epistemic injustice in healthcare: a philosophical analysis,” Medicine, Health Care and Philosophy, 17(4), 529–540. DOI: 10.1007/s11019-014-9560-2 (PMID 24740808).",
+            "urls": [
+              "https://research-information.bris.ac.uk/en/publications/epistemic-injustice-in-healthcare-a-philosophical-analysis"
+            ]
+          },
+          {
+            "number": 4,
+            "authority": "Court of Justice of the European Union (2014)",
+            "citation": "Google Spain SL and Google Inc. v. AEPD and Mario Costeja González, Case C-131/12, Judgment of 13 May 2014, ECLI:EU:C:2014:317.",
+            "urls": [
+              "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:62012CJ0131"
+            ]
+          },
+          {
+            "number": 5,
+            "authority": "Delaware Supreme Court (1983)",
+            "citation": "Weinberger v. UOP, Inc., 457 A.2d 701 (Del. Feb. 1, 1983).",
+            "urls": [
+              "https://law.justia.com/cases/delaware/supreme-court/1983/457-a-2d-701-4.html"
+            ]
+          },
+          {
+            "number": 6,
+            "authority": "Dworkin, R. (1993) & Dresser, R. (1995)",
+            "citation": "R. Dworkin, Life’s Dominion (Knopf, 1993); R. Dresser, “Dworkin on Dementia: Elegant Theory, Questionable Policy,” Hastings Center Report, 25(6), 32–38 (1995), PMID 8609018.",
+            "urls": [
+              "https://pubmed.ncbi.nlm.nih.gov/8609018/"
+            ]
+          },
+          {
+            "number": 7,
+            "authority": "European Central Bank (2007)",
+            "citation": "Financial Stability Review, Box 19 (Bankhaus Herstatt 1974 and CLS PvP).",
+            "urls": [
+              "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2007/pdf/ecb~ccda416def.fsrbox200712_19.pdf"
+            ]
+          },
+          {
+            "number": 8,
+            "authority": "European Union Primary Legislation",
+            "citation": "GDPR, Reg. (EU) 2016/679; EU AI Act, Reg. (EU) 2024/1689; Digital Omnibus on AI, Reg. (EU) 2026/1744; EU Charter Art. 41.",
+            "urls": [
+              "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R0679",
+              "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+              "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202601744",
+              "https://fra.europa.eu/en/eu-charter/article/41-right-good-administration"
+            ]
+          },
+          {
+            "number": 9,
+            "authority": "Gueorguieva, King, Panidapu, & Ho (2026)",
+            "citation": "“Privacy Without Remedy: An Assessment of Data Broker Compliance with California Privacy Law,” FAccT ’26.",
+            "urls": [
+              "https://arxiv.org/html/2605.21376v1"
+            ]
+          },
+          {
+            "number": 10,
+            "authority": "Kamata, S. (1990)",
+            "citation": "“Measuring ‘Herstatt Risk’,” Bank of Japan Monetary and Economic Studies, 8(2), 59–74.",
+            "urls": [
+              "https://www.imes.boj.or.jp/research/papers/english/me8-2-4.pdf"
+            ]
+          },
+          {
+            "number": 11,
+            "authority": "Kohl, R. (2024)",
+            "citation": "“Automated Stategraft: Faulty Programming and Improper Collections in Michigan’s Unemployment Insurance Program,” Wisconsin Law Review (April 22, 2024).",
+            "urls": [
+              "https://wlr.law.wisc.edu/automated-stategraft-faulty-programming-and-improper-collections-in-michigans-unemployment-insurance-program/"
+            ]
+          },
+          {
+            "number": 12,
+            "authority": "Michigan Supreme Court (2020) & U.S. Sixth Circuit (2019, 2023)",
+            "citation": "Amicus Curiae Brief, Case No. 160843-4 (Dec. 9, 2020); Cahoo v. SAS Analytics Inc., 912 F.3d 887 (6th Cir. 2019); Cahoo v. SAS Institute, Inc., Nos. 21-1407 / 21-2672 (6th Cir. June 15, 2023); Zynda v. Arwood, 175 F. Supp. 3d 791 (E.D. Mich. 2016).",
+            "urls": [
+              "https://www.courts.michigan.gov/SysGlobalAssets/migrated/courts/michigansupremecourt/clerks/msc-briefs/156150-162949/160843-4/160843_90_ac_brf-ccj.pdf",
+              "https://www.govinfo.gov/content/pkg/USCOURTS-ca6-21-02672/pdf/USCOURTS-ca6-21-02672-0.pdf"
+            ]
+          },
+          {
+            "number": 13,
+            "authority": "U.S. Constitutional, Federal, State & Municipal Authorities",
+            "citation": "Mathews v. Eldridge, 424 U.S. 319 (1976); Brady v. Maryland, 373 U.S. 83 (1963); FCRA, 15 U.S.C. §§ 1681c, 1681i, 1681s-2(b); ECOA, 15 U.S.C. § 1691(d) & 12 C.F.R. § 1002.9; FDCPA, 15 U.S.C. § 1692g(b)–(c); TILA/FCBA, 15 U.S.C. § 1666; EFTA, 15 U.S.C. § 1693f; APA, 5 U.S.C. §§ 555(b), 706(1); HIPAA, 45 C.F.R. § 164.526; California Delete Act; Colorado Privacy Act, C.R.S. §§ 6-1-1303(20), 6-1-1306(1)(a); NYC Local Law 144.",
+            "urls": [
+              "https://supreme.justia.com/cases/federal/us/424/319/",
+              "https://supreme.justia.com/cases/federal/us/373/83/",
+              "https://uscode.house.gov/us/usc/119-118/t15/s1666/",
+              "https://uscode.house.gov/us/usc/t15/s1693f/",
+              "https://uscode.house.gov/us/usc/t5/s706/",
+              "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.526",
+              "https://cppa.ca.gov/regulations/pdf/data_broker_reg_delete_act_statute_eff_20260101.pdf",
+              "https://law.justia.com/codes/colorado/title-6/fair-trade-and-restraint-of-trade/article-1/part-13/section-6-1-1306/",
+              "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page"
+            ]
+          },
+          {
+            "number": 14,
+            "authority": "United Nations Instruments",
+            "citation": "UDHR Art. 6; ICCPR Art. 16.",
+            "urls": [
+              "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+              "https://www.ohchr.org/en/instruments-mechanisms/instruments/international-covenant-civil-and-political-rights"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

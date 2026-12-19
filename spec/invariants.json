@@ -1,0 +1,319 @@
+{
+  "version": "4.6",
+  "source": "source/the_continuity_of_identity_v4_6.json#part_ii.sections.section_4.table_4",
+  "invariants": [
+    {
+      "id": "J1",
+      "symbol": "𝒥₁",
+      "name": "Originating Primacy",
+      "domain_neutral_specification": "Originating identity authority resides with the continuing person; external records remain derivative representations, never originating masters.",
+      "formal_predicate": "identity_master == PERSON  and  every S.author == PERSON",
+      "rules": [
+        "TR-01",
+        "TR-03"
+      ],
+      "audit_questions": [
+        1
+      ]
+    },
+    {
+      "id": "J2",
+      "symbol": "𝒥₂",
+      "name": "Temporal Non-Dominion",
+      "domain_neutral_specification": "No single temporal position (prior, present, future) holds plenary sovereignty over the whole; prior authorship cannot erase present agency, and present agency cannot falsify historical occurrence.",
+      "formal_predicate": "history[t] is a prefix of history[t+1]  and  no prior directive overrides a present objection without a delegated_transition warrant  and  no future-self override of present competent agency",
+      "rules": [
+        "TR-34",
+        "TR-35",
+        "TR-36"
+      ],
+      "audit_questions": [
+        2
+      ]
+    },
+    {
+      "id": "J3",
+      "symbol": "𝒥₃",
+      "name": "Jurisdictional Containment",
+      "domain_neutral_specification": "A receiving system’s authority is confined to its own records, offers, and procedures; silent enlargement into personal jurisdiction is prohibited.",
+      "formal_predicate": "every R.scope in JURISDICTION  and  every offer.condition in {transaction_verification, disclosed_criteria}",
+      "rules": [
+        "TR-07",
+        "TR-09",
+        "TR-11",
+        "TR-12"
+      ],
+      "audit_questions": [
+        3
+      ]
+    },
+    {
+      "id": "J4",
+      "symbol": "𝒥₄",
+      "name": "Layer Separation (S ≠ R ≠ C)",
+      "domain_neutral_specification": "Source statements (S), institutional interpretations (R), and operational consequences (C) remain distinct and provenance-tagged; disputed accounts co-exist with provenance.",
+      "formal_predicate": "S is append-only and hash-stable  and  every R.layer == 'R' with provenance(actor, ts, scope)  and  R.considered_sources includes all S  and  no exit logged as admission",
+      "rules": [
+        "TR-02",
+        "TR-04",
+        "TR-05",
+        "TR-06",
+        "TR-33"
+      ],
+      "audit_questions": [
+        1
+      ]
+    },
+    {
+      "id": "J5",
+      "symbol": "𝒥₅",
+      "name": "Explicit Transition Warrant",
+      "domain_neutral_specification": "No governed status, obligation, or entitlement may change without an explicit, reviewable warrant naming authority, scope, and effective timestamp.",
+      "formal_predicate": "every C has an effective warrant(authority, scope, effective_ts, rule, evidence, decision_maker, plane)  and  provisional -> fact only via an adjudication warrant  and  no warrant on unverified suspicion or person-borne burden",
+      "rules": [
+        "TR-13",
+        "TR-14",
+        "TR-17",
+        "TR-23"
+      ],
+      "audit_questions": [
+        4
+      ]
+    },
+    {
+      "id": "J6",
+      "symbol": "𝒥₆",
+      "name": "Bounded Temporal Validity",
+      "domain_neutral_specification": "Adverse, provisional, or context-dependent representations carry an explicit validity window (T_win) separating historical archive from present governing force.",
+      "formal_predicate": "adverse/provisional R carries T_win  and  no active C or propagation relies on R with now >= R.t_win_end  and  no C grounded on provisional R",
+      "rules": [
+        "TR-08",
+        "TR-19",
+        "TR-20",
+        "TR-27"
+      ],
+      "audit_questions": [
+        2
+      ]
+    },
+    {
+      "id": "J7",
+      "symbol": "𝒥₇",
+      "name": "Plane Isolation",
+      "domain_neutral_specification": "Informational notice, classification, payment instruction, asset transfer, and enforcement remain isolated so action in one plane cannot silently execute another.",
+      "formal_predicate": "C.plane == warrant.plane  and  asset_transfer legs settle atomically (PvP)",
+      "rules": [
+        "TR-18",
+        "TR-37"
+      ],
+      "audit_questions": [
+        5
+      ]
+    },
+    {
+      "id": "J8",
+      "symbol": "𝒥₈",
+      "name": "Dual-Capacity Separateness",
+      "domain_neutral_specification": "Any actor standing on both sides of a transaction or governance boundary must satisfy both procedural separation (candor, independent review) and substantive fairness.",
+      "formal_predicate": "warrant.decision_maker in dual_capacity_actors  ->  independent_review and fair_dealing and fair_price",
+      "rules": [
+        "TR-15"
+      ],
+      "audit_questions": [
+        6
+      ]
+    },
+    {
+      "id": "J9",
+      "symbol": "𝒥₉",
+      "name": "Bounded Hold Non-Abuse",
+      "domain_neutral_specification": "Any fail-closed hold must specify the exact missing warrant, enforce a finite clock (T_SLA), halt collateral propagation, and guarantee deterministic escalation.",
+      "formal_predicate": "hold names missing_item, 1 <= T_SLA <= T_SLA_MAX, collateral_freeze, on_expiry in {release, escalate}  and  no C/propagation on a matter with a pending hold  and  pending -> now < deadline  and  no coercive settlement threat",
+      "rules": [
+        "TR-21",
+        "TR-24",
+        "TR-25",
+        "TR-28",
+        "TR-32"
+      ],
+      "audit_questions": [
+        7
+      ]
+    },
+    {
+      "id": "J10",
+      "symbol": "𝒥₁₀",
+      "name": "Symmetric Repairability",
+      "domain_neutral_specification": "Contestation, correction, and downstream propagation of amendments must operate with friction symmetric to initial adverse classification, under an accountable repair owner.",
+      "formal_predicate": "propagation carries notice and correction hook  and  correction names repair_owner and reaches all recipients  and  contest_steps <= adverse_steps  and  warrants name a repair_owner",
+      "rules": [
+        "TR-16",
+        "TR-26",
+        "TR-29",
+        "TR-30",
+        "TR-31"
+      ],
+      "audit_questions": [
+        8,
+        9
+      ]
+    }
+  ],
+  "audit_questions": [
+    {
+      "number": 1,
+      "name": "Source Attribution",
+      "question": "Does the system preserve the person’s verbatim input separately from the institution’s derived classification (J1, J4)?",
+      "invariant_refs": [
+        "J1",
+        "J4"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Temporal Scope",
+      "question": "Does it separate immutable historical occurrence from active governing force via an explicit validity window T_win (J2, J6)?",
+      "invariant_refs": [
+        "J2",
+        "J6"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Jurisdictional Restraint",
+      "question": "Does the output describe only what the institution is doing under its own rules, without asserting an unverified verdict on the person’s character (J3)?",
+      "invariant_refs": [
+        "J3"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Warrant Visibility",
+      "question": "Can the affected person inspect the exact rule, evidence, and decision-maker behind an adverse transition (J5)?",
+      "invariant_refs": [
+        "J5"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Plane Isolation",
+      "question": "Are inquiry, provisional flagging, financial or title execution, and external reporting strictly decoupled (J7)?",
+      "invariant_refs": [
+        "J7"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Conflict Isolation",
+      "question": "Where an actor holds dual roles, are procedural separation and substantive fairness independently verified (J8)?",
+      "invariant_refs": [
+        "J8"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Bounded Delay",
+      "question": "Does every pending hold state the exact missing element and enforce a binding clock that prevents silent denial (J9)?",
+      "invariant_refs": [
+        "J9"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Friction Symmetry",
+      "question": "Is the effort required to contest or correct a record proportionate to the effort required to generate it (J10)?",
+      "invariant_refs": [
+        "J10"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Downstream Repair",
+      "question": "When a record is reversed or corrected, does the amendment automatically propagate to every third party that received the adverse signal (J10)?",
+      "invariant_refs": [
+        "J10"
+      ]
+    }
+  ],
+  "definition_1": {
+    "label": "Definition 1 (Reception Integrity)",
+    "lead": "Reception Integrity enforces a clean structural wall between three layers in every institutional interaction:",
+    "layers": [
+      {
+        "number": 1,
+        "symbol": "S",
+        "name": "Source Object (S)",
+        "definition": "What originates with the person—their attested statement, record, or identity state;"
+      },
+      {
+        "number": 2,
+        "symbol": "R",
+        "name": "Receiving Interpretation (R)",
+        "definition": "What the institution makes of it—a risk score, clinical note, fraud flag, or procedural posture, stamped with provenance, timestamp, and scope;"
+      },
+      {
+        "number": 3,
+        "symbol": "C",
+        "name": "Operational Consequence (C)",
+        "definition": "What the institution does in reliance on R—a denial, hold, penalty, or disclosure, which must remain reviewable, contestable, and bounded in time."
+      }
+    ],
+    "invariant_rule": "Reception never mutates S, and R may never masquerade as S.",
+    "formal_expression": "S ≠ R ≠ C"
+  },
+  "legitimate_bounded_hold_criteria": [
+    {
+      "id": "a",
+      "criterion": "name the exact missing warrant or verification item in plain language"
+    },
+    {
+      "id": "b",
+      "criterion": "carry a finite clock (T_SLA)"
+    },
+    {
+      "id": "c",
+      "criterion": "freeze adverse collateral propagation while pending"
+    },
+    {
+      "id": "d",
+      "criterion": "automatically escalate or release when the clock expires"
+    }
+  ],
+  "temporal_positions": [
+    {
+      "position": "Prior Self",
+      "role_label": "Authorship, not Permanent Dominion",
+      "specification": "Earlier acts, testimony, and commitments remain attributable as historical fact. Yet the prior self does not possess permanent unilateral dominion to silence lived present reality or foreclose every future revision."
+    },
+    {
+      "position": "Present Self",
+      "role_label": "Agency, not Historical Erasure",
+      "specification": "The present self holds active judgment, consent, refusal, and the right to amend. Yet present agency cannot retroactively rewrite history or erase the factual occurrence of prior acts and settled reliance."
+    },
+    {
+      "position": "Future Self",
+      "role_label": "Continuing Possibility, not a Fictional Mandate",
+      "specification": "The future self anchors the ongoing capacity for growth, reconsideration, and exit. Yet third parties may not invoke speculative paternalism “on behalf of a person’s future self” to override present competent agency."
+    }
+  ],
+  "constants": {
+    "T_SLA_MAX": 4,
+    "PERSON": "P",
+    "JURISDICTION": [
+      "inst_records",
+      "inst_offers",
+      "inst_procedures",
+      "adjudication",
+      "enforcement",
+      "delegated_transition",
+      "transaction_verification"
+    ],
+    "PLANES": [
+      "notice",
+      "classification",
+      "payment_instruction",
+      "asset_transfer",
+      "enforcement"
+    ]
+  }
+}

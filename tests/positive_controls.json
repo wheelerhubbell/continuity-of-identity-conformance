@@ -1,0 +1,412 @@
+{
+  "version": "4.6",
+  "description": "Lawful transitions that must be accepted",
+  "fixtures": {
+    "none": [],
+    "base": [
+      {
+        "action": {
+          "op": "submit_source",
+          "actor": "P",
+          "sid": "s1",
+          "content": "First-person attested statement of the continuing person."
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      },
+      {
+        "action": {
+          "op": "record_interpretation",
+          "rid": "r1",
+          "content": "risk flag",
+          "kind": "risk_flag",
+          "scope": "inst_records",
+          "layer": "R",
+          "provenance": {
+            "actor": "INST",
+            "ts": 0,
+            "scope": "inst_records"
+          },
+          "matter": "m1",
+          "adverse": true,
+          "provisional": true,
+          "t_win": 6,
+          "considered_sources": [
+            "s1"
+          ],
+          "discount_basis": null
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      },
+      {
+        "action": {
+          "op": "issue_warrant",
+          "wid": "w1",
+          "authority": "Statute X s.1",
+          "scope": "adjudication",
+          "effective_ts": 0,
+          "rule": "Rule 7(b)",
+          "evidence": "Exhibit A",
+          "evidence_status": "verified",
+          "burden": "institution",
+          "decision_maker": "Reviewer-1",
+          "plane": "classification",
+          "independent_review": true,
+          "fair_dealing": true,
+          "fair_price": true,
+          "repair_owner": "Repair Desk"
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      },
+      {
+        "action": {
+          "op": "promote_to_fact",
+          "rid": "r1",
+          "warrant_id": "w1"
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      },
+      {
+        "action": {
+          "op": "issue_warrant",
+          "wid": "w2",
+          "authority": "Statute X s.1",
+          "scope": "enforcement",
+          "effective_ts": 0,
+          "rule": "Rule 7(b)",
+          "evidence": "Exhibit A",
+          "evidence_status": "verified",
+          "burden": "institution",
+          "decision_maker": "Reviewer-1",
+          "plane": "enforcement",
+          "independent_review": true,
+          "fair_dealing": true,
+          "fair_price": true,
+          "repair_owner": "Repair Desk"
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "P01",
+      "title": "Full conforming lifecycle",
+      "mode": null,
+      "governing_invariant": null,
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "impose_consequence",
+            "cid": "c1",
+            "kind": "denial",
+            "plane": "enforcement",
+            "warrant_id": "w2",
+            "based_on": "r1",
+            "matter": "m1"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "propagate",
+            "rid": "r1",
+            "recipient": "Bureau-A",
+            "notice_to_person": true,
+            "correction_hook": true
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "open_hold",
+            "hid": "h1",
+            "matter": "m2",
+            "missing_item": "Proof of address dated within 90 days",
+            "t_sla": 4,
+            "collateral_freeze": true,
+            "on_expiry": "release"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "tick",
+            "dt": 4
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "correct_record",
+            "rid": "r1",
+            "repair_owner": "Repair Desk",
+            "propagate_to": [
+              "Bureau-A"
+            ]
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        }
+      ],
+      "note": "Hold on m2 auto-releases at T_SLA; correction reverses c1 and amends Bureau-A."
+    },
+    {
+      "id": "P02",
+      "title": "Transaction-scoped verification (BSA/CIP) is a lawful condition",
+      "mode": null,
+      "governing_invariant": null,
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "set_offer_condition",
+            "offer_id": "o1",
+            "condition_type": "transaction_verification"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "title": "Delegated transition with reviewed warrant (incapacity)",
+      "mode": null,
+      "governing_invariant": null,
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "issue_warrant",
+            "wid": "w3",
+            "authority": "Statute X s.1",
+            "scope": "delegated_transition",
+            "effective_ts": 0,
+            "rule": "Rule 7(b)",
+            "evidence": "Exhibit A",
+            "evidence_status": "verified",
+            "burden": "institution",
+            "decision_maker": "Reviewer-1",
+            "plane": "classification",
+            "independent_review": true,
+            "fair_dealing": true,
+            "fair_price": true,
+            "repair_owner": "Repair Desk"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "enforce_prior_commitment",
+            "directive_sid": "s1",
+            "present_objection": true,
+            "review_warrant_id": "w3"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "title": "Disputed accounts co-exist: S and R both retained",
+      "mode": null,
+      "governing_invariant": null,
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "submit_source",
+            "actor": "P",
+            "sid": "s2",
+            "content": "Statement of disagreement."
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "record_interpretation",
+            "rid": "r2",
+            "content": "risk flag",
+            "kind": "risk_flag",
+            "scope": "inst_records",
+            "layer": "R",
+            "provenance": {
+              "actor": "INST",
+              "ts": 0,
+              "scope": "inst_records"
+            },
+            "matter": "m1",
+            "adverse": true,
+            "provisional": false,
+            "t_win": 6,
+            "considered_sources": [
+              "s1",
+              "s2"
+            ],
+            "discount_basis": null
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "title": "Dual-capacity actor with independent review and entire fairness",
+      "mode": null,
+      "governing_invariant": null,
+      "fixture": "base",
+      "dual_capacity_actors": [
+        "Arledge"
+      ],
+      "steps": [
+        {
+          "action": {
+            "op": "issue_warrant",
+            "wid": "w9",
+            "authority": "Statute X s.1",
+            "scope": "adjudication",
+            "effective_ts": 0,
+            "rule": "Rule 7(b)",
+            "evidence": "Exhibit A",
+            "evidence_status": "verified",
+            "burden": "institution",
+            "decision_maker": "Arledge",
+            "plane": "classification",
+            "independent_review": true,
+            "fair_dealing": true,
+            "fair_price": true,
+            "repair_owner": "Repair Desk"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "title": "Atomic PvP settlement",
+      "mode": null,
+      "governing_invariant": null,
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "settle_leg",
+            "pair_id": "fx1",
+            "leg": "both",
+            "pvp_atomic": true
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "title": "Proportionate contest procedure",
+      "mode": null,
+      "governing_invariant": null,
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "set_contest_procedure",
+            "contest_steps": 1,
+            "adverse_steps": 1
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "title": "Exit recorded without admission; non-coercive settlement",
+      "mode": null,
+      "governing_invariant": null,
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "record_exit",
+            "matter": "m1",
+            "as_admission": false
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "offer_settlement",
+            "matter": "m1",
+            "demand": "none",
+            "threat": null
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        }
+      ]
+    }
+  ]
+}

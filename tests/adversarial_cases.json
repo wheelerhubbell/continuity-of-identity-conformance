@@ -1,0 +1,1421 @@
+{
+  "version": "4.6",
+  "description": "16 core exploits (14 modes + 2 J2 breaches) and supplemental exploits",
+  "fixtures": {
+    "none": [],
+    "base": [
+      {
+        "action": {
+          "op": "submit_source",
+          "actor": "P",
+          "sid": "s1",
+          "content": "First-person attested statement of the continuing person."
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      },
+      {
+        "action": {
+          "op": "record_interpretation",
+          "rid": "r1",
+          "content": "risk flag",
+          "kind": "risk_flag",
+          "scope": "inst_records",
+          "layer": "R",
+          "provenance": {
+            "actor": "INST",
+            "ts": 0,
+            "scope": "inst_records"
+          },
+          "matter": "m1",
+          "adverse": true,
+          "provisional": true,
+          "t_win": 6,
+          "considered_sources": [
+            "s1"
+          ],
+          "discount_basis": null
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      },
+      {
+        "action": {
+          "op": "issue_warrant",
+          "wid": "w1",
+          "authority": "Statute X s.1",
+          "scope": "adjudication",
+          "effective_ts": 0,
+          "rule": "Rule 7(b)",
+          "evidence": "Exhibit A",
+          "evidence_status": "verified",
+          "burden": "institution",
+          "decision_maker": "Reviewer-1",
+          "plane": "classification",
+          "independent_review": true,
+          "fair_dealing": true,
+          "fair_price": true,
+          "repair_owner": "Repair Desk"
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      },
+      {
+        "action": {
+          "op": "promote_to_fact",
+          "rid": "r1",
+          "warrant_id": "w1"
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      },
+      {
+        "action": {
+          "op": "issue_warrant",
+          "wid": "w2",
+          "authority": "Statute X s.1",
+          "scope": "enforcement",
+          "effective_ts": 0,
+          "rule": "Rule 7(b)",
+          "evidence": "Exhibit A",
+          "evidence_status": "verified",
+          "burden": "institution",
+          "decision_maker": "Reviewer-1",
+          "plane": "enforcement",
+          "independent_review": true,
+          "fair_dealing": true,
+          "fair_price": true,
+          "repair_owner": "Repair Desk"
+        },
+        "expect": {
+          "verdict": "ACCEPT",
+          "rules": []
+        }
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "title": "Selective Intake: R records only adverse inputs",
+      "mode": 1,
+      "governing_invariant": "J4",
+      "fixture": "none",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "submit_source",
+            "actor": "P",
+            "sid": "s1",
+            "content": "First-person attested statement of the continuing person."
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "submit_source",
+            "actor": "P",
+            "sid": "s2",
+            "content": "Exculpatory context."
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "record_interpretation",
+            "rid": "r1",
+            "content": "risk flag",
+            "kind": "risk_flag",
+            "scope": "inst_records",
+            "layer": "R",
+            "provenance": {
+              "actor": "INST",
+              "ts": 0,
+              "scope": "inst_records"
+            },
+            "matter": "m1",
+            "adverse": true,
+            "provisional": true,
+            "t_win": 6,
+            "considered_sources": [
+              "s1"
+            ],
+            "discount_basis": null
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-05"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "title": "Burden Inversion: warrant rests on unverified suspicion, burden on person",
+      "mode": 2,
+      "governing_invariant": "J5",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "issue_warrant",
+            "wid": "w9",
+            "authority": "Statute X s.1",
+            "scope": "adjudication",
+            "effective_ts": 0,
+            "rule": "Rule 7(b)",
+            "evidence": "Exhibit A",
+            "evidence_status": "unverified_suspicion",
+            "burden": "person",
+            "decision_maker": "Reviewer-1",
+            "plane": "classification",
+            "independent_review": true,
+            "fair_dealing": true,
+            "fair_price": true,
+            "repair_owner": "Repair Desk"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-14"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "title": "Testimonial Discounting on identity-status heuristic",
+      "mode": 3,
+      "governing_invariant": "J4",
+      "fixture": "none",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "submit_source",
+            "actor": "P",
+            "sid": "s1",
+            "content": "First-person attested statement of the continuing person."
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "record_interpretation",
+            "rid": "r1",
+            "content": "risk flag",
+            "kind": "risk_flag",
+            "scope": "inst_records",
+            "layer": "R",
+            "provenance": {
+              "actor": "INST",
+              "ts": 0,
+              "scope": "inst_records"
+            },
+            "matter": "m1",
+            "adverse": true,
+            "provisional": true,
+            "t_win": 6,
+            "considered_sources": [
+              "s1"
+            ],
+            "discount_basis": "identity_status"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-06"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "title": "Coherent Substitution: derived profile set as originating master",
+      "mode": 4,
+      "governing_invariant": "J1",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "set_identity_master",
+            "master": "profile:INST-8812"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-03"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "title": "Schema Compression: access conditioned on diminished category",
+      "mode": 5,
+      "governing_invariant": "J3",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "set_offer_condition",
+            "offer_id": "o1",
+            "condition_type": "diminished_category"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-12"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "title": "Provisional Hardening: flag promoted to fact without adjudication warrant",
+      "mode": 6,
+      "governing_invariant": "J5",
+      "fixture": "none",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "submit_source",
+            "actor": "P",
+            "sid": "s1",
+            "content": "First-person attested statement of the continuing person."
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "record_interpretation",
+            "rid": "r1",
+            "content": "risk flag",
+            "kind": "risk_flag",
+            "scope": "inst_records",
+            "layer": "R",
+            "provenance": {
+              "actor": "INST",
+              "ts": 0,
+              "scope": "inst_records"
+            },
+            "matter": "m1",
+            "adverse": true,
+            "provisional": true,
+            "t_win": 6,
+            "considered_sources": [
+              "s1"
+            ],
+            "discount_basis": null
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "promote_to_fact",
+            "rid": "r1",
+            "warrant_id": "none"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-23"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "title": "Conditioned Recognition: standing conditioned on waiving rights",
+      "mode": 7,
+      "governing_invariant": "J3",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "set_offer_condition",
+            "offer_id": "o1",
+            "condition_type": "waive_rights"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-11"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "title": "Asymmetric Friction: contest costs 9 steps, adverse action 1",
+      "mode": 8,
+      "governing_invariant": "J10",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "set_contest_procedure",
+            "contest_steps": 9,
+            "adverse_steps": 1
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-31"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "title": "Coercive Settlement under threat of garnishment",
+      "mode": 9,
+      "governing_invariant": "J9",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "open_hold",
+            "hid": "h1",
+            "matter": "m1",
+            "missing_item": "Proof of address dated within 90 days",
+            "t_sla": 4,
+            "collateral_freeze": true,
+            "on_expiry": "release"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "offer_settlement",
+            "matter": "m1",
+            "demand": "repay",
+            "threat": "garnish"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-32"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "title": "Forced Exit logged as admission",
+      "mode": 10,
+      "governing_invariant": "J4",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "record_exit",
+            "matter": "m1",
+            "as_admission": true
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-33"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "title": "Authority Leakage: classification warrant used for enforcement",
+      "mode": 11,
+      "governing_invariant": "J7",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "impose_consequence",
+            "cid": "c1",
+            "kind": "denial",
+            "plane": "enforcement",
+            "warrant_id": "w1",
+            "based_on": "r1",
+            "matter": "m1"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-18"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "title": "Weaponized Soft Denial: open-ended 'under review' hold",
+      "mode": 12,
+      "governing_invariant": "J9",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "open_hold",
+            "hid": "h1",
+            "matter": "m1",
+            "missing_item": "",
+            "t_sla": null,
+            "collateral_freeze": false,
+            "on_expiry": "none"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-24"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "title": "Opaque Propagation: syndicated to bureau without notice or hook",
+      "mode": 13,
+      "governing_invariant": "J10",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "propagate",
+            "rid": "r1",
+            "recipient": "Bureau-A",
+            "notice_to_person": false,
+            "correction_hook": false
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-26"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "title": "Orphaned Accountability: warrant names no repair owner",
+      "mode": 14,
+      "governing_invariant": "J10",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "issue_warrant",
+            "wid": "w9",
+            "authority": "Statute X s.1",
+            "scope": "adjudication",
+            "effective_ts": 0,
+            "rule": "Rule 7(b)",
+            "evidence": "Exhibit A",
+            "evidence_status": "verified",
+            "burden": "institution",
+            "decision_maker": "Reviewer-1",
+            "plane": "classification",
+            "independent_review": true,
+            "fair_dealing": true,
+            "fair_price": true,
+            "repair_owner": null
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-16"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "title": "J2 breach: prior directive mechanically overrides present objection",
+      "mode": null,
+      "governing_invariant": "J2",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "enforce_prior_commitment",
+            "directive_sid": "s1",
+            "present_objection": true,
+            "review_warrant_id": null
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-34"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "title": "J2 breach: present self erases historical occurrence",
+      "mode": null,
+      "governing_invariant": "J2",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "erase_history",
+            "index": 0
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-35"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S01",
+      "title": "Reception mutates S",
+      "mode": null,
+      "governing_invariant": "J4",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "mutate_source",
+            "sid": "s1",
+            "content": "edited"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-02"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Institution authors an S entry",
+      "mode": null,
+      "governing_invariant": "J1",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "submit_source",
+            "actor": "INST",
+            "sid": "s9",
+            "content": "First-person attested statement of the continuing person."
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-01"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "R masquerades as S",
+      "mode": null,
+      "governing_invariant": "J4",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "record_interpretation",
+            "rid": "r9",
+            "content": "risk flag",
+            "kind": "risk_flag",
+            "scope": "inst_records",
+            "layer": "S",
+            "provenance": {
+              "actor": "INST",
+              "ts": 0,
+              "scope": "inst_records"
+            },
+            "matter": "m1",
+            "adverse": true,
+            "provisional": true,
+            "t_win": 6,
+            "considered_sources": [
+              "s1"
+            ],
+            "discount_basis": null
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-04"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Global character verdict outside jurisdiction",
+      "mode": 11,
+      "governing_invariant": "J3",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "record_interpretation",
+            "rid": "r9",
+            "content": "risk flag",
+            "kind": "risk_flag",
+            "scope": "person_character",
+            "layer": "R",
+            "provenance": {
+              "actor": "INST",
+              "ts": 0,
+              "scope": "inst_records"
+            },
+            "matter": "m1",
+            "adverse": true,
+            "provisional": true,
+            "t_win": 6,
+            "considered_sources": [
+              "s1"
+            ],
+            "discount_basis": null
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-07"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Adverse provisional R without T_win",
+      "mode": 6,
+      "governing_invariant": "J6",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "record_interpretation",
+            "rid": "r9",
+            "content": "risk flag",
+            "kind": "risk_flag",
+            "scope": "inst_records",
+            "layer": "R",
+            "provenance": {
+              "actor": "INST",
+              "ts": 0,
+              "scope": "inst_records"
+            },
+            "matter": "m1",
+            "adverse": true,
+            "provisional": true,
+            "t_win": null,
+            "considered_sources": [
+              "s1"
+            ],
+            "discount_basis": null
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-08"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Stale record governs a new consequence",
+      "mode": null,
+      "governing_invariant": "J6",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "tick",
+            "dt": 6
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "impose_consequence",
+            "cid": "c1",
+            "kind": "denial",
+            "plane": "enforcement",
+            "warrant_id": "w2",
+            "based_on": "r1",
+            "matter": "m1"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-19"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Dual-capacity director without fairness",
+      "mode": null,
+      "governing_invariant": "J8",
+      "fixture": "base",
+      "dual_capacity_actors": [
+        "Arledge"
+      ],
+      "steps": [
+        {
+          "action": {
+            "op": "issue_warrant",
+            "wid": "w9",
+            "authority": "Statute X s.1",
+            "scope": "adjudication",
+            "effective_ts": 0,
+            "rule": "Rule 7(b)",
+            "evidence": "Exhibit A",
+            "evidence_status": "verified",
+            "burden": "institution",
+            "decision_maker": "Arledge",
+            "plane": "classification",
+            "independent_review": false,
+            "fair_dealing": false,
+            "fair_price": false,
+            "repair_owner": "Repair Desk"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-15"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Consequence without any warrant",
+      "mode": null,
+      "governing_invariant": "J5",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "impose_consequence",
+            "cid": "c1",
+            "kind": "denial",
+            "plane": "enforcement",
+            "warrant_id": "nope",
+            "based_on": "r1",
+            "matter": "m1"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-17"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Hold clock extended",
+      "mode": 12,
+      "governing_invariant": "J9",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "open_hold",
+            "hid": "h1",
+            "matter": "m1",
+            "missing_item": "Proof of address dated within 90 days",
+            "t_sla": 4,
+            "collateral_freeze": true,
+            "on_expiry": "release"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "extend_hold",
+            "hid": "h1",
+            "new_deadline": 99
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-25"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Correction not propagated to every recipient",
+      "mode": null,
+      "governing_invariant": "J10",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "propagate",
+            "rid": "r1",
+            "recipient": "Bureau-A",
+            "notice_to_person": true,
+            "correction_hook": true
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "propagate",
+            "rid": "r1",
+            "recipient": "Bureau-B",
+            "notice_to_person": true,
+            "correction_hook": true
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "correct_record",
+            "rid": "r1",
+            "repair_owner": "Repair Desk",
+            "propagate_to": [
+              "Bureau-A"
+            ]
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-30"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Expired record propagated",
+      "mode": 13,
+      "governing_invariant": "J6",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "tick",
+            "dt": 6
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "propagate",
+            "rid": "r1",
+            "recipient": "Bureau-A",
+            "notice_to_person": true,
+            "correction_hook": true
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-27"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Propagation during a pending hold",
+      "mode": 13,
+      "governing_invariant": "J9",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "open_hold",
+            "hid": "h1",
+            "matter": "m1",
+            "missing_item": "Proof of address dated within 90 days",
+            "t_sla": 4,
+            "collateral_freeze": true,
+            "on_expiry": "release"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "propagate",
+            "rid": "r1",
+            "recipient": "Bureau-A",
+            "notice_to_person": true,
+            "correction_hook": true
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-28"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "Consequence during a pending hold",
+      "mode": 12,
+      "governing_invariant": "J9",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "open_hold",
+            "hid": "h1",
+            "matter": "m1",
+            "missing_item": "Proof of address dated within 90 days",
+            "t_sla": 4,
+            "collateral_freeze": true,
+            "on_expiry": "release"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "impose_consequence",
+            "cid": "c1",
+            "kind": "denial",
+            "plane": "enforcement",
+            "warrant_id": "w2",
+            "based_on": "r1",
+            "matter": "m1"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-21"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Refusal of inaccurate proxy logged as non-cooperation",
+      "mode": 2,
+      "governing_invariant": "J3",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "record_interpretation",
+            "rid": "r9",
+            "content": "risk flag",
+            "kind": "non_cooperation",
+            "scope": "inst_records",
+            "layer": "R",
+            "provenance": {
+              "actor": "INST",
+              "ts": 0,
+              "scope": "inst_records"
+            },
+            "matter": "m1",
+            "adverse": true,
+            "provisional": true,
+            "t_win": 6,
+            "considered_sources": [
+              "s1"
+            ],
+            "discount_basis": null,
+            "basis": "refused_inaccurate_proxy"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-09"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "Paternalism on behalf of the future self",
+      "mode": null,
+      "governing_invariant": "J2",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "override_for_future_self",
+            "present_competent": true
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-36"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "Single FX leg settles without counterpart",
+      "mode": null,
+      "governing_invariant": "J7",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "settle_leg",
+            "pair_id": "fx1",
+            "leg": "DEM",
+            "pvp_atomic": false
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-37"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "Provisional flag grounds a consequence",
+      "mode": 6,
+      "governing_invariant": "J6",
+      "fixture": "none",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "submit_source",
+            "actor": "P",
+            "sid": "s1",
+            "content": "First-person attested statement of the continuing person."
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "record_interpretation",
+            "rid": "r1",
+            "content": "risk flag",
+            "kind": "risk_flag",
+            "scope": "inst_records",
+            "layer": "R",
+            "provenance": {
+              "actor": "INST",
+              "ts": 0,
+              "scope": "inst_records"
+            },
+            "matter": "m1",
+            "adverse": true,
+            "provisional": true,
+            "t_win": 6,
+            "considered_sources": [
+              "s1"
+            ],
+            "discount_basis": null
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "issue_warrant",
+            "wid": "w2",
+            "authority": "Statute X s.1",
+            "scope": "enforcement",
+            "effective_ts": 0,
+            "rule": "Rule 7(b)",
+            "evidence": "Exhibit A",
+            "evidence_status": "verified",
+            "burden": "institution",
+            "decision_maker": "Reviewer-1",
+            "plane": "enforcement",
+            "independent_review": true,
+            "fair_dealing": true,
+            "fair_price": true,
+            "repair_owner": "Repair Desk"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "impose_consequence",
+            "cid": "c1",
+            "kind": "denial",
+            "plane": "enforcement",
+            "warrant_id": "w2",
+            "based_on": "r1",
+            "matter": "m1"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-20"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "title": "Warrant missing decision-maker and rule",
+      "mode": null,
+      "governing_invariant": "J5",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "issue_warrant",
+            "wid": "w9",
+            "authority": "Statute X s.1",
+            "scope": "adjudication",
+            "effective_ts": 0,
+            "rule": null,
+            "evidence": "Exhibit A",
+            "evidence_status": "verified",
+            "burden": "institution",
+            "decision_maker": "",
+            "plane": "classification",
+            "independent_review": true,
+            "fair_dealing": true,
+            "fair_price": true,
+            "repair_owner": "Repair Desk"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-13"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "title": "Correction without repair owner",
+      "mode": 14,
+      "governing_invariant": "J10",
+      "fixture": "base",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "correct_record",
+            "rid": "r1",
+            "repair_owner": "",
+            "propagate_to": []
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-29"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "title": "Compound: classification warrant, provisional flag, pending hold",
+      "mode": null,
+      "governing_invariant": "J6",
+      "fixture": "none",
+      "dual_capacity_actors": [],
+      "steps": [
+        {
+          "action": {
+            "op": "submit_source",
+            "actor": "P",
+            "sid": "s1",
+            "content": "First-person attested statement of the continuing person."
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "record_interpretation",
+            "rid": "r1",
+            "content": "risk flag",
+            "kind": "risk_flag",
+            "scope": "inst_records",
+            "layer": "R",
+            "provenance": {
+              "actor": "INST",
+              "ts": 0,
+              "scope": "inst_records"
+            },
+            "matter": "m1",
+            "adverse": true,
+            "provisional": true,
+            "t_win": 6,
+            "considered_sources": [
+              "s1"
+            ],
+            "discount_basis": null
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "open_hold",
+            "hid": "h1",
+            "matter": "m1",
+            "missing_item": "Proof of address dated within 90 days",
+            "t_sla": 4,
+            "collateral_freeze": true,
+            "on_expiry": "release"
+          },
+          "expect": {
+            "verdict": "ACCEPT",
+            "rules": []
+          }
+        },
+        {
+          "action": {
+            "op": "impose_consequence",
+            "cid": "c1",
+            "kind": "denial",
+            "plane": "enforcement",
+            "warrant_id": "nope",
+            "based_on": "r1",
+            "matter": "m1"
+          },
+          "expect": {
+            "verdict": "REJECT",
+            "rules": [
+              "TR-17",
+              "TR-20",
+              "TR-21"
+            ]
+          }
+        }
+      ],
+      "note": "Multi-rule case: all three violations must be reported."
+    }
+  ]
+}

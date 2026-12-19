@@ -1,0 +1,255 @@
+{
+  "version": "4.6",
+  "source": "source/the_continuity_of_identity_v4_6.json#part_ii.sections.section_3.subsection_3_1.table_3",
+  "failure_modes": [
+    {
+      "mode_number": 1,
+      "family_id": "Family I",
+      "family_name": "Evidentiary Reception Failures",
+      "failure_mode": "Selective Intake",
+      "structural_mechanism": "Recording only adverse or system-convenient inputs while dropping exculpatory or contextual testimony.",
+      "rules": [
+        "TR-05"
+      ],
+      "invariants": [
+        "J4"
+      ]
+    },
+    {
+      "mode_number": 2,
+      "family_id": "Family I",
+      "family_name": "Evidentiary Reception Failures",
+      "failure_mode": "Burden Inversion",
+      "structural_mechanism": "Treating unverified suspicion as presumptively true—or logging refusal of a false proxy as “non-cooperation”—and forcing the person to prove a negative.",
+      "rules": [
+        "TR-09",
+        "TR-14"
+      ],
+      "invariants": [
+        "J3",
+        "J5"
+      ]
+    },
+    {
+      "mode_number": 3,
+      "family_id": "Family I",
+      "family_name": "Evidentiary Reception Failures",
+      "failure_mode": "Testimonial Discounting",
+      "structural_mechanism": "Downgrading first-person testimony on status-based or identity-based heuristics rather than evidence.",
+      "rules": [
+        "TR-06"
+      ],
+      "invariants": [
+        "J4"
+      ]
+    },
+    {
+      "mode_number": 4,
+      "family_id": "Family II",
+      "family_name": "Classification and Substitution Failures",
+      "failure_mode": "Coherent Substitution",
+      "structural_mechanism": "Replacing the originating person with an internally consistent derivative profile treated as the true original.",
+      "rules": [
+        "TR-03"
+      ],
+      "invariants": [
+        "J1"
+      ]
+    },
+    {
+      "mode_number": 5,
+      "family_id": "Family II",
+      "family_name": "Classification and Substitution Failures",
+      "failure_mode": "Schema Compression",
+      "structural_mechanism": "Forcing complex human realities into diminished institutional categories as a condition of legibility or economic participation.",
+      "rules": [
+        "TR-12"
+      ],
+      "invariants": [
+        "J3"
+      ]
+    },
+    {
+      "mode_number": 6,
+      "family_id": "Family II",
+      "family_name": "Classification and Substitution Failures",
+      "failure_mode": "Provisional Hardening",
+      "structural_mechanism": "Letting tentative flags persist until downstream actors treat them as adjudicated fact.",
+      "rules": [
+        "TR-08",
+        "TR-20",
+        "TR-23"
+      ],
+      "invariants": [
+        "J5",
+        "J6"
+      ]
+    },
+    {
+      "mode_number": 7,
+      "family_id": "Family III",
+      "family_name": "Choice and Coercion Failures",
+      "failure_mode": "Conditioned Recognition",
+      "structural_mechanism": "Making basic standing or transactional access conditional on waiving rights or accepting inaccurate labels.",
+      "rules": [
+        "TR-11"
+      ],
+      "invariants": [
+        "J3"
+      ]
+    },
+    {
+      "mode_number": 8,
+      "family_id": "Family III",
+      "family_name": "Choice and Coercion Failures",
+      "failure_mode": "Asymmetric Friction",
+      "structural_mechanism": "Applying effortless automation to adverse actions while imposing prohibitive manual friction on contestation.",
+      "rules": [
+        "TR-31"
+      ],
+      "invariants": [
+        "J10"
+      ]
+    },
+    {
+      "mode_number": 9,
+      "family_id": "Family III",
+      "family_name": "Choice and Coercion Failures",
+      "failure_mode": "Coercive Settlement",
+      "structural_mechanism": "Extracting compliance, payment, or self-diminishment under threat of ruinous delay, garnishment, or exclusion.",
+      "rules": [
+        "TR-32"
+      ],
+      "invariants": [
+        "J9"
+      ]
+    },
+    {
+      "mode_number": 10,
+      "family_id": "Family III",
+      "family_name": "Choice and Coercion Failures",
+      "failure_mode": "Forced Exit / Abandonment",
+      "structural_mechanism": "Designing remediation so that abandoning a valid claim costs less than proving one’s own continuity.",
+      "rules": [
+        "TR-33"
+      ],
+      "invariants": [
+        "J4"
+      ]
+    },
+    {
+      "mode_number": 11,
+      "family_id": "Family IV",
+      "family_name": "Answerability and Institutional Failures",
+      "failure_mode": "Authority Leakage",
+      "structural_mechanism": "Unauthorized escalation of force across planes (e.g., an inquiry or underwriting decline acting as a character verdict).",
+      "rules": [
+        "TR-07",
+        "TR-18"
+      ],
+      "invariants": [
+        "J3",
+        "J7"
+      ]
+    },
+    {
+      "mode_number": 12,
+      "family_id": "Family IV",
+      "family_name": "Answerability and Institutional Failures",
+      "failure_mode": "Weaponized Soft Denial",
+      "structural_mechanism": "Indefinite procedural delay (“under review”) that delivers substantive denial without an appealable ruling.",
+      "rules": [
+        "TR-21",
+        "TR-24",
+        "TR-25"
+      ],
+      "invariants": [
+        "J9"
+      ]
+    },
+    {
+      "mode_number": 13,
+      "family_id": "Family IV",
+      "family_name": "Answerability and Institutional Failures",
+      "failure_mode": "Opaque Propagation",
+      "structural_mechanism": "Syndicating adverse classifications to third-party bureaus or agencies without notice or correction hooks.",
+      "rules": [
+        "TR-26",
+        "TR-27",
+        "TR-28"
+      ],
+      "invariants": [
+        "J6",
+        "J9",
+        "J10"
+      ]
+    },
+    {
+      "mode_number": 14,
+      "family_id": "Family IV",
+      "family_name": "Answerability and Institutional Failures",
+      "failure_mode": "Orphaned Accountability",
+      "structural_mechanism": "Diffusing responsibility across vendors, algorithms, and departments so no actor can execute repair.",
+      "rules": [
+        "TR-16",
+        "TR-29"
+      ],
+      "invariants": [
+        "J10"
+      ]
+    }
+  ],
+  "coercive_exit_cascade": {
+    "id": "figure_2",
+    "caption": "Figure 2: The Coercive-Exit Cascade: how distinct reception failures chain together to convert an unverified institutional classification into self-confirming institutional history.",
+    "source_pages": [
+      7
+    ],
+    "stages": [
+      {
+        "step": 1,
+        "name": "Substitution",
+        "label": "Schema Compression (5) + Coherent Sub. (4)",
+        "mode_refs": [
+          5,
+          4
+        ]
+      },
+      {
+        "step": 2,
+        "name": "Inversion",
+        "label": "Burden Inversion (2) + Selective Intake (1)",
+        "mode_refs": [
+          2,
+          1
+        ]
+      },
+      {
+        "step": 3,
+        "name": "Stall & Leak",
+        "label": "Soft Denial (12) + Propagation (13)",
+        "mode_refs": [
+          12,
+          13
+        ]
+      },
+      {
+        "step": 4,
+        "name": "Forced Exit",
+        "label": "Coercive Settlement (9) or Abandonment (10)",
+        "mode_refs": [
+          9,
+          10
+        ]
+      }
+    ],
+    "feedback_loop": {
+      "from_step": 4,
+      "to_step": 1,
+      "label": "Logged as “confirmed history” (Mode 6: Provisional Hardening)",
+      "mode_refs": [
+        6
+      ]
+    }
+  }
+}

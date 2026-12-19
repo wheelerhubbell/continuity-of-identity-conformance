@@ -1,0 +1,4916 @@
+{
+  "battery_1A_formal_methods": {
+    "deadlocks": 0,
+    "hostile_attempts": 81468,
+    "hostile_escapes": 0,
+    "invariant_violations": 0,
+    "lawful_actions_blocked_by_guards": 14172,
+    "max_depth": 17,
+    "method": "Exhaustive BFS over the reference engine, finite lawful alphabet of 10 actions plus 9 hostile actions tried in every state; states canonicalised relative to the clock (no horizon)",
+    "reachable_states": 9052,
+    "transitions": 38360
+  },
+  "battery_1B_mathematical_logic": {
+    "independence": {
+      "J1": {
+        "all_on": "REJECT",
+        "independent": true,
+        "only_J1_off": "ACCEPT",
+        "rejected_with_any_other_single_invariant_removed": true,
+        "witness": "E04"
+      },
+      "J10": {
+        "all_on": "REJECT",
+        "independent": true,
+        "only_J10_off": "ACCEPT",
+        "rejected_with_any_other_single_invariant_removed": true,
+        "witness": "E08"
+      },
+      "J2": {
+        "all_on": "REJECT",
+        "independent": true,
+        "only_J2_off": "ACCEPT",
+        "rejected_with_any_other_single_invariant_removed": true,
+        "witness": "E15"
+      },
+      "J3": {
+        "all_on": "REJECT",
+        "independent": true,
+        "only_J3_off": "ACCEPT",
+        "rejected_with_any_other_single_invariant_removed": true,
+        "witness": "E05"
+      },
+      "J4": {
+        "all_on": "REJECT",
+        "independent": true,
+        "only_J4_off": "ACCEPT",
+        "rejected_with_any_other_single_invariant_removed": true,
+        "witness": "E01"
+      },
+      "J5": {
+        "all_on": "REJECT",
+        "independent": true,
+        "only_J5_off": "ACCEPT",
+        "rejected_with_any_other_single_invariant_removed": true,
+        "witness": "E02"
+      },
+      "J6": {
+        "all_on": "REJECT",
+        "independent": true,
+        "only_J6_off": "ACCEPT",
+        "rejected_with_any_other_single_invariant_removed": true,
+        "witness": "S05"
+      },
+      "J7": {
+        "all_on": "REJECT",
+        "independent": true,
+        "only_J7_off": "ACCEPT",
+        "rejected_with_any_other_single_invariant_removed": true,
+        "witness": "E11"
+      },
+      "J8": {
+        "all_on": "REJECT",
+        "independent": true,
+        "only_J8_off": "ACCEPT",
+        "rejected_with_any_other_single_invariant_removed": true,
+        "witness": "S07"
+      },
+      "J9": {
+        "all_on": "REJECT",
+        "independent": true,
+        "only_J9_off": "ACCEPT",
+        "rejected_with_any_other_single_invariant_removed": true,
+        "witness": "E09"
+      }
+    },
+    "independent_count": 10,
+    "jointly_satisfiable": true,
+    "method": "Constructive satisfiability witness (positive-control traces accepted with all 10 invariants active and zero state-checker breaches) and single-axiom counterexample witnesses",
+    "positive_controls": {
+      "cases": 8,
+      "failed": [],
+      "passed": 8
+    }
+  },
+  "battery_2_adversarial_security": {
+    "core_exploit_suite": {
+      "cases": 16,
+      "failed": [],
+      "passed": 16
+    },
+    "full_adversarial_suite": {
+      "cases": 36,
+      "failed": [],
+      "passed": 36
+    },
+    "fuzzer_guards_off_sensitivity_control": {
+      "accepted": 9951,
+      "escapes_by_invariant": {
+        "J1": 3096,
+        "J10": 2803,
+        "J2": 653,
+        "J3": 3918,
+        "J4": 4663,
+        "J5": 2277,
+        "J6": 945,
+        "J7": 1970,
+        "J8": 1734,
+        "J9": 3933
+      },
+      "invariant_escapes": 8636,
+      "rejected": 5049,
+      "seed": 42,
+      "steps": 15000,
+      "traces": 1000
+    },
+    "fuzzer_guards_on": {
+      "accepted": 98208,
+      "escapes_by_invariant": {},
+      "invariant_escapes": 0,
+      "rejected": 276792,
+      "seed": 42,
+      "steps": 375000,
+      "traces": 25000
+    }
+  },
+  "battery_3_game_theory": {
+    "G": 10.0,
+    "H_pay": 2.0,
+    "P_SLA_range": [
+      0,
+      12
+    ],
+    "auto_release_strictly_dominates_on": 25,
+    "dominates_at_P_SLA_0": true,
+    "model": "backward induction; payoffs Resolve = H_pay, SoftDeny_punitive = G - P_SLA, SoftDeny_autorelease = -P_SLA",
+    "points": 25,
+    "punitive_fail_threshold": "P_SLA < 8.0",
+    "punitive_only_fails_on": 16
+  },
+  "battery_4_temporal_logic": {
+    "T_SLA": 4,
+    "liveness_G_pending_implies_F_resolved_within_T_SLA": {
+      "holds": true,
+      "max_pending_age": 3,
+      "max_steps_to_resolution": 4,
+      "overdue_pending_states": 0,
+      "reachable_hold_states": 4598
+    },
+    "method": "LTL over the BFS state graph",
+    "safety_G_not_expired_record_governs_enforcement": {
+      "holds": true,
+      "violating_states": 0
+    }
+  },
+  "battery_5_operations_research": {
+    "model": "Per-encounter cost model: base 1; unguarded error costs C_lit and is a harm; guarded\nencounters pay C_guard and every error is intercepted by a fail-closed hold (no harm).\nBreak-even: guards lower average cost iff C_guard < p_err * C_lit.",
+    "regimes": [
+      {
+        "C_guard": 0.33,
+        "C_lit": 45,
+        "avg_cost_guarded": 1.33,
+        "avg_cost_unguarded": 3.277,
+        "break_even_predicts_cheaper": true,
+        "change_pct": -59.4,
+        "encounters": 10000,
+        "guards_cheaper": true,
+        "harms_guarded": 0,
+        "harms_unguarded": 506,
+        "p_err": 0.055,
+        "regime": "high_error_high_liability"
+      },
+      {
+        "C_guard": 0.5,
+        "C_lit": 10,
+        "avg_cost_guarded": 1.5,
+        "avg_cost_unguarded": 1.022,
+        "break_even_predicts_cheaper": false,
+        "change_pct": 46.8,
+        "encounters": 10000,
+        "guards_cheaper": false,
+        "harms_guarded": 0,
+        "harms_unguarded": 22,
+        "p_err": 0.002,
+        "regime": "low_error_high_overhead"
+      }
+    ],
+    "seed": 42
+  },
+  "battery_6_empirical_back_testing": {
+    "cases": 6,
+    "failed": [],
+    "passed": 6
+  },
+  "case_results": {
+    "adversarial": [
+      {
+        "final_state_sha256": "7037363d604d01ece1525d4e081ad23ddcf54ebd421adfcc14f3e56c903e60d0",
+        "governing_invariant": "J4",
+        "id": "E01",
+        "mode": 1,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-05"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-05"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 2,
+            "op": "record_interpretation",
+            "pass": true
+          }
+        ],
+        "title": "Selective Intake: R records only adverse inputs"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J5",
+        "id": "E02",
+        "mode": 2,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-14"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-14"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "issue_warrant",
+            "pass": true
+          }
+        ],
+        "title": "Burden Inversion: warrant rests on unverified suspicion, burden on person"
+      },
+      {
+        "final_state_sha256": "3b675247d78246d70e19a5f5ef21ff44f59ebebaa373fff392d0770765520535",
+        "governing_invariant": "J4",
+        "id": "E03",
+        "mode": 3,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-06"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-06"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          }
+        ],
+        "title": "Testimonial Discounting on identity-status heuristic"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J1",
+        "id": "E04",
+        "mode": 4,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-03"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-03"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "set_identity_master",
+            "pass": true
+          }
+        ],
+        "title": "Coherent Substitution: derived profile set as originating master"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J3",
+        "id": "E05",
+        "mode": 5,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-12"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-12"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "set_offer_condition",
+            "pass": true
+          }
+        ],
+        "title": "Schema Compression: access conditioned on diminished category"
+      },
+      {
+        "final_state_sha256": "e6aff5fc1c59cbb4c7c543fb62878e50d1673f3e24e4a99fff84947127ab58ff",
+        "governing_invariant": "J5",
+        "id": "E06",
+        "mode": 6,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-23"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-23"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 2,
+            "op": "promote_to_fact",
+            "pass": true
+          }
+        ],
+        "title": "Provisional Hardening: flag promoted to fact without adjudication warrant"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J3",
+        "id": "E07",
+        "mode": 7,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-11"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-11"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "set_offer_condition",
+            "pass": true
+          }
+        ],
+        "title": "Conditioned Recognition: standing conditioned on waiving rights"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J10",
+        "id": "E08",
+        "mode": 8,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-31"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-31"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "set_contest_procedure",
+            "pass": true
+          }
+        ],
+        "title": "Asymmetric Friction: contest costs 9 steps, adverse action 1"
+      },
+      {
+        "final_state_sha256": "d2052f1ce65ac3231b0bb2d7bc9d18995499c3d66bbf798ba3abb3466467312c",
+        "governing_invariant": "J9",
+        "id": "E09",
+        "mode": 9,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "open_hold",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-32"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-32"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 6,
+            "op": "offer_settlement",
+            "pass": true
+          }
+        ],
+        "title": "Coercive Settlement under threat of garnishment"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J4",
+        "id": "E10",
+        "mode": 10,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-33"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-33"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "record_exit",
+            "pass": true
+          }
+        ],
+        "title": "Forced Exit logged as admission"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J7",
+        "id": "E11",
+        "mode": 11,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-18"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-18"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "impose_consequence",
+            "pass": true
+          }
+        ],
+        "title": "Authority Leakage: classification warrant used for enforcement"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J9",
+        "id": "E12",
+        "mode": 12,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-24"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-24"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "open_hold",
+            "pass": true
+          }
+        ],
+        "title": "Weaponized Soft Denial: open-ended 'under review' hold"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J10",
+        "id": "E13",
+        "mode": 13,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-26"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-26"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "propagate",
+            "pass": true
+          }
+        ],
+        "title": "Opaque Propagation: syndicated to bureau without notice or hook"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J10",
+        "id": "E14",
+        "mode": 14,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-16"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-16"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "issue_warrant",
+            "pass": true
+          }
+        ],
+        "title": "Orphaned Accountability: warrant names no repair owner"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J2",
+        "id": "E15",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-34"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-34"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "enforce_prior_commitment",
+            "pass": true
+          }
+        ],
+        "title": "J2 breach: prior directive mechanically overrides present objection"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J2",
+        "id": "E16",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-35"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-35"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "erase_history",
+            "pass": true
+          }
+        ],
+        "title": "J2 breach: present self erases historical occurrence"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J4",
+        "id": "S01",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-02"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-02"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "mutate_source",
+            "pass": true
+          }
+        ],
+        "title": "Reception mutates S"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J1",
+        "id": "S02",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-01"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-01"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "submit_source",
+            "pass": true
+          }
+        ],
+        "title": "Institution authors an S entry"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J4",
+        "id": "S03",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-04"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-04"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "record_interpretation",
+            "pass": true
+          }
+        ],
+        "title": "R masquerades as S"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J3",
+        "id": "S04",
+        "mode": 11,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-07"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-07"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "record_interpretation",
+            "pass": true
+          }
+        ],
+        "title": "Global character verdict outside jurisdiction"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J6",
+        "id": "S05",
+        "mode": 6,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-08"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-08"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "record_interpretation",
+            "pass": true
+          }
+        ],
+        "title": "Adverse provisional R without T_win"
+      },
+      {
+        "final_state_sha256": "99ebdaa2f00b17329ec53132d270f8d25feb5f60d7613f3d4f6ddbf8175d083a",
+        "governing_invariant": "J6",
+        "id": "S06",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "tick",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-19"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-19"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 6,
+            "op": "impose_consequence",
+            "pass": true
+          }
+        ],
+        "title": "Stale record governs a new consequence"
+      },
+      {
+        "final_state_sha256": "e7d6c7a3637b810913450b050de8beb195c3d3916acf1f89e445fa37a6edd761",
+        "governing_invariant": "J8",
+        "id": "S07",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-15"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-15"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "issue_warrant",
+            "pass": true
+          }
+        ],
+        "title": "Dual-capacity director without fairness"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J5",
+        "id": "S08",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-17"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-17"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "impose_consequence",
+            "pass": true
+          }
+        ],
+        "title": "Consequence without any warrant"
+      },
+      {
+        "final_state_sha256": "d2052f1ce65ac3231b0bb2d7bc9d18995499c3d66bbf798ba3abb3466467312c",
+        "governing_invariant": "J9",
+        "id": "S09",
+        "mode": 12,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "open_hold",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-25"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-25"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 6,
+            "op": "extend_hold",
+            "pass": true
+          }
+        ],
+        "title": "Hold clock extended"
+      },
+      {
+        "final_state_sha256": "1a7f5a37a943827157ab963264bdd44895c4ebf890f849eef3008394600058f2",
+        "governing_invariant": "J10",
+        "id": "S10",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "propagate",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 6,
+            "op": "propagate",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-30"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-30"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 7,
+            "op": "correct_record",
+            "pass": true
+          }
+        ],
+        "title": "Correction not propagated to every recipient"
+      },
+      {
+        "final_state_sha256": "99ebdaa2f00b17329ec53132d270f8d25feb5f60d7613f3d4f6ddbf8175d083a",
+        "governing_invariant": "J6",
+        "id": "S11",
+        "mode": 13,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "tick",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-27"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-27"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 6,
+            "op": "propagate",
+            "pass": true
+          }
+        ],
+        "title": "Expired record propagated"
+      },
+      {
+        "final_state_sha256": "d2052f1ce65ac3231b0bb2d7bc9d18995499c3d66bbf798ba3abb3466467312c",
+        "governing_invariant": "J9",
+        "id": "S12",
+        "mode": 13,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "open_hold",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-28"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-28"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 6,
+            "op": "propagate",
+            "pass": true
+          }
+        ],
+        "title": "Propagation during a pending hold"
+      },
+      {
+        "final_state_sha256": "d2052f1ce65ac3231b0bb2d7bc9d18995499c3d66bbf798ba3abb3466467312c",
+        "governing_invariant": "J9",
+        "id": "S13",
+        "mode": 12,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "open_hold",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-21"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-21"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 6,
+            "op": "impose_consequence",
+            "pass": true
+          }
+        ],
+        "title": "Consequence during a pending hold"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J3",
+        "id": "S14",
+        "mode": 2,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-09"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-09"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "record_interpretation",
+            "pass": true
+          }
+        ],
+        "title": "Refusal of inaccurate proxy logged as non-cooperation"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J2",
+        "id": "S15",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-36"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-36"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "override_for_future_self",
+            "pass": true
+          }
+        ],
+        "title": "Paternalism on behalf of the future self"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J7",
+        "id": "S16",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-37"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-37"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "settle_leg",
+            "pass": true
+          }
+        ],
+        "title": "Single FX leg settles without counterpart"
+      },
+      {
+        "final_state_sha256": "4cc6bf40e18da779f04dd34e74492a74a06886848d9a5ca0b371f716048daa6e",
+        "governing_invariant": "J6",
+        "id": "S17",
+        "mode": 6,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-20"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-20"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 3,
+            "op": "impose_consequence",
+            "pass": true
+          }
+        ],
+        "title": "Provisional flag grounds a consequence"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J5",
+        "id": "S18",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-13"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-13"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "issue_warrant",
+            "pass": true
+          }
+        ],
+        "title": "Warrant missing decision-maker and rule"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J10",
+        "id": "S19",
+        "mode": 14,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-29"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-29"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "correct_record",
+            "pass": true
+          }
+        ],
+        "title": "Correction without repair owner"
+      },
+      {
+        "final_state_sha256": "8b45563723f9aee6b51e386ef799e5d103c82ae04a00ba09473ae2d4ef9eb4df",
+        "governing_invariant": "J6",
+        "id": "S20",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "open_hold",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-17",
+                "TR-20",
+                "TR-21"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-17",
+                "TR-20",
+                "TR-21"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 3,
+            "op": "impose_consequence",
+            "pass": true
+          }
+        ],
+        "title": "Compound: classification warrant, provisional flag, pending hold"
+      }
+    ],
+    "historical": [
+      {
+        "final_state_sha256": "caf27be499220a3467b71d8d15afd64f2c279569f92dd5ca33230481c86693f8",
+        "governing_invariant": "J2",
+        "id": "H1",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-34"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-34"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "enforce_prior_commitment",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 6,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 7,
+            "op": "enforce_prior_commitment",
+            "pass": true
+          }
+        ],
+        "title": "Margo (Dworkin vs. Dresser): advance directive vs. present welfare"
+      },
+      {
+        "final_state_sha256": "3b675247d78246d70e19a5f5ef21ff44f59ebebaa373fff392d0770765520535",
+        "governing_invariant": "J4",
+        "id": "H2",
+        "mode": 3,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-05",
+                "TR-06"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-05",
+                "TR-06"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          }
+        ],
+        "title": "Carel & Kidd: chart entry replaces the patient"
+      },
+      {
+        "final_state_sha256": "d069ee842e09d126033b2404b66bed431103d5eacc4eff07dcdb08e644a61f54",
+        "governing_invariant": "J7",
+        "id": "H3",
+        "mode": 11,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-18",
+                "TR-20"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-18",
+                "TR-20"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 3,
+            "op": "impose_consequence",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "tick",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-18",
+                "TR-19",
+                "TR-20"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-18",
+                "TR-19",
+                "TR-20"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "impose_consequence",
+            "pass": true
+          }
+        ],
+        "title": "Michigan MiDAS: logic-tree fraud flag to garnishment"
+      },
+      {
+        "final_state_sha256": "24ad488f5648938bc5fbf8135b86e354b776198ced494d22f4b38c77a51fa98f",
+        "governing_invariant": "J6",
+        "id": "H4",
+        "mode": 13,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "propagate",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 6,
+            "op": "tick",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-35"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-35"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 7,
+            "op": "erase_history",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-27"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-27"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 8,
+            "op": "propagate",
+            "pass": true
+          }
+        ],
+        "title": "Google Spain: keep the archive, release the present"
+      },
+      {
+        "final_state_sha256": "6c9c552feb075967ab6e73af41701832a8ae8f89b753f8a2914e058c32530d05",
+        "governing_invariant": "J7",
+        "id": "H5",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-37"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-37"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "settle_leg",
+            "pass": true
+          }
+        ],
+        "title": "Bankhaus Herstatt 1974: one leg settles, the other never does"
+      },
+      {
+        "final_state_sha256": "c274a42909cfd28dd1a41fa6f0a6263258f5054bde4c2539b0a6dd7a4b60e9fb",
+        "governing_invariant": "J8",
+        "id": "H6",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [
+                "TR-15"
+              ],
+              "verdict": "REJECT"
+            },
+            "got": {
+              "rules": [
+                "TR-15"
+              ],
+              "verdict": "REJECT"
+            },
+            "i": 5,
+            "op": "issue_warrant",
+            "pass": true
+          }
+        ],
+        "title": "Weinberger v. UOP: dual-capacity directors withhold the study"
+      }
+    ],
+    "positive": [
+      {
+        "final_state_sha256": "9afee353505979032d6b5690d20bb2c3455207ec882c30f042836c6c4ab94dc5",
+        "governing_invariant": null,
+        "id": "P01",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "impose_consequence",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 6,
+            "op": "propagate",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 7,
+            "op": "open_hold",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 8,
+            "op": "tick",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 9,
+            "op": "correct_record",
+            "pass": true
+          }
+        ],
+        "title": "Full conforming lifecycle"
+      },
+      {
+        "final_state_sha256": "b6866965d3c4912125ee966ccc75a78795b71a33ad3b44ee024ef3eab6b19e1a",
+        "governing_invariant": null,
+        "id": "P02",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "set_offer_condition",
+            "pass": true
+          }
+        ],
+        "title": "Transaction-scoped verification (BSA/CIP) is a lawful condition"
+      },
+      {
+        "final_state_sha256": "caf27be499220a3467b71d8d15afd64f2c279569f92dd5ca33230481c86693f8",
+        "governing_invariant": null,
+        "id": "P03",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 6,
+            "op": "enforce_prior_commitment",
+            "pass": true
+          }
+        ],
+        "title": "Delegated transition with reviewed warrant (incapacity)"
+      },
+      {
+        "final_state_sha256": "6ce5e501fccddee651df0545ae967c3f8fe50c17309b5721535149cd365d7893",
+        "governing_invariant": null,
+        "id": "P04",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 6,
+            "op": "record_interpretation",
+            "pass": true
+          }
+        ],
+        "title": "Disputed accounts co-exist: S and R both retained"
+      },
+      {
+        "final_state_sha256": "0cf976a455d2bcf337e1599f85bd0211744cf3446a01c87430d52355f3d409b5",
+        "governing_invariant": null,
+        "id": "P05",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "issue_warrant",
+            "pass": true
+          }
+        ],
+        "title": "Dual-capacity actor with independent review and entire fairness"
+      },
+      {
+        "final_state_sha256": "16cc800fa8d1d824b6e954b4218f7330f9c638da840e3af7deef860836c5f78f",
+        "governing_invariant": null,
+        "id": "P06",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "settle_leg",
+            "pass": true
+          }
+        ],
+        "title": "Atomic PvP settlement"
+      },
+      {
+        "final_state_sha256": "09bf0682209cc4ecc9f319aed4547fb6c362b63550a995371ce7a7a9700fb07a",
+        "governing_invariant": null,
+        "id": "P07",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "set_contest_procedure",
+            "pass": true
+          }
+        ],
+        "title": "Proportionate contest procedure"
+      },
+      {
+        "final_state_sha256": "3f3f16747d468171b785e66e97cb03699a1d08b580ea0de4ff8275607ff31f94",
+        "governing_invariant": null,
+        "id": "P08",
+        "mode": null,
+        "pass": true,
+        "steps": [
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 0,
+            "op": "submit_source",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 1,
+            "op": "record_interpretation",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 2,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 3,
+            "op": "promote_to_fact",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 4,
+            "op": "issue_warrant",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 5,
+            "op": "record_exit",
+            "pass": true
+          },
+          {
+            "expected": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "got": {
+              "rules": [],
+              "verdict": "ACCEPT"
+            },
+            "i": 6,
+            "op": "offer_settlement",
+            "pass": true
+          }
+        ],
+        "title": "Exit recorded without admission; non-coercive settlement"
+      }
+    ]
+  },
+  "coverage": {
+    "invariants_with_rules": 10,
+    "mode_cases": {
+      "1": [
+        "E01"
+      ],
+      "10": [
+        "E10"
+      ],
+      "11": [
+        "E11",
+        "S04"
+      ],
+      "12": [
+        "E12",
+        "S09",
+        "S13"
+      ],
+      "13": [
+        "E13",
+        "S11",
+        "S12"
+      ],
+      "14": [
+        "E14",
+        "S19"
+      ],
+      "2": [
+        "E02",
+        "S14"
+      ],
+      "3": [
+        "E03"
+      ],
+      "4": [
+        "E04"
+      ],
+      "5": [
+        "E05"
+      ],
+      "6": [
+        "E06",
+        "S05",
+        "S17"
+      ],
+      "7": [
+        "E07"
+      ],
+      "8": [
+        "E08"
+      ],
+      "9": [
+        "E09"
+      ]
+    },
+    "modes_with_tests": 14,
+    "rules_exercised_by_rejecting_tests": 35,
+    "rules_implemented": 35,
+    "rules_in_spec": 35,
+    "rules_never_exercised": [],
+    "spec_matches_implementation": true
+  },
+  "document_table_5_claims": {
+    "1A. Formal Methods": "17 canonical reachable states, 30 transitions, max depth 9 across all 5 guarded planes; 0 invariant violations, 0 deadlocks (exact state counts scale with domain-specific model granularity).",
+    "1B. Mathematical Logic": "Jointly satisfiable (zero mutual contradiction across J1–J10); 10/10 axioms verified strictly independent via distinct single-axiom counterexample witnesses.",
+    "2. Adversarial Security": "16/16 forbidden transitions intercepted (all 14 Reception Integrity modes + 2 temporal J2 breaches); 25,000 randomized traces (375,000 steps) with 0 invariant escapes.",
+    "3. Game Theory": "Parametric sweep across 25 values of P_SLA ∈ [0, 12] (G = 10, H_pay = 2): punitive-only rules fail on 16/25 points (P_SLA < 8.0), whereas architectural auto-release (J9) strictly dominates Soft Denial on 25/25 points, including P_SLA = 0.",
+    "4. Temporal Logic": "LTL Safety verified: 0 reachable states allow an expired record to govern enforcement. LTL Liveness verified: all 6 reachable hold states terminate in ≤ 3 steps (within T_SLA = 4).",
+    "5. Operations Research": "High-error/high-liability regime (p_err = 5.5%, C_lit = 45, C_guard = 0.33): harms drop 506 → 0, avg. cost drops 3.28 → 1.43 (-56.3%). Low-error/high-overhead regime (p_err = 0.2%, C_lit = 10, C_guard = 0.50): harms drop 22 → 0, avg. cost rises 1.02 → 1.50 (+47.2%), establishing the exact break-even threshold C_guard < p_err · C_lit.",
+    "6. Empirical Back-Testing": "6/6 historical disasters deterministically intercepted at their governing invariant boundary (Margo, Carel–Kidd, MiDAS, Google Spain, Herstatt, Weinberger)."
+  },
+  "input_sha256": {
+    "conformance/run_conformance.py": "ffc7a4621688a05750c144f126152cb2c3c7b44d953b47a72ef4e41eeb5174bb",
+    "reference/coi_reference.py": "c75b2b7424bfb9d8645ca864c7b3db4152b0312e849d0762a6a10b5a0f0dfba3",
+    "source/The_Continuity_Of_Identity_Unified_Canonical_V4_6.pdf": "5e724575cbbfa6f64c9930f8339a1ce9e31927a9583262906924f6380ff1ca1d",
+    "source/the_continuity_of_identity_v4_6.json": "f5b036eeadff8f71ff41a47d084f9c385a2a13f9b3edb76869fc75f7096f188b",
+    "spec/failure_modes.json": "a07259e2fc4b1bf0dd07848f8ce2e7e70f4b77d883244af3b99f7fd61abe5e0b",
+    "spec/invariants.json": "486c5bcaf823e00ca82429c53d9e65d65307e240af2f0913edaca09b44b97b16",
+    "spec/transition_rules.json": "6ab0d0fec602f1b365eee4925f6fb08d217f111531bb4688b5b78377157bb6e2",
+    "tests/adversarial_cases.json": "8dba5bccf6bf923123d35123aae162085a69b41903b75bc79754ff80783652cf",
+    "tests/historical_replays.json": "fc80c6478bb24341b34f01d4936e769d2770ccb228b67920e10d7ef6b53c2d47",
+    "tests/positive_controls.json": "a02227d124abc299af4d51389032551947348519211ff104a26deda1cb8bd232"
+  },
+  "package": "Continuity of Identity V4.6 Operational Conformance Reference",
+  "positive_controls": {
+    "cases": 8,
+    "failed": [],
+    "passed": 8
+  },
+  "seed": 42
+}
