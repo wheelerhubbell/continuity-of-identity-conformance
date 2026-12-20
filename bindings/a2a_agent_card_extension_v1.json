@@ -1,0 +1,18 @@
+{
+  "uri": "https://wheelerhubbell.github.io/continuity-of-identity/extensions/standing-mark/v1",
+  "description": "Requires a Continuity of Identity v4.6 Ed25519 Standing Mark before executing high-stakes Agent2Agent (A2A) tasks.",
+  "required": true,
+  "params": {
+    "header": "X-Standing-Mark",
+    "verification": "offline-ed25519",
+    "conformance_version": "4.6",
+    "public_key_url": "https://whp-402-standing-mark-gateway.fly.dev/v1/public-key",
+    "mint_via_x402": {
+      "protocol": "x402",
+      "x402Version": 2,
+      "network": "eip155:8453",
+      "discovery_url": "https://whp-402-standing-mark-gateway.fly.dev/.well-known/x402.json",
+      "issue_endpoint": "https://whp-402-standing-mark-gateway.fly.dev/v1/marks/issue"
+    }
+  }
+}

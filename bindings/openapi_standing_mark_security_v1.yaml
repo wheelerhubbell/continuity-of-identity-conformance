@@ -1,0 +1,75 @@
+openapi: 3.1.0
+info:
+  title: WHP Standing Mark OpenAPI Security Component
+  version: 1.0.0
+  summary: Reusable OpenAPI 3.1 security scheme and HTTP 403 rejection component for Continuity of Identity v4.6 Standing Marks.
+components:
+  securitySchemes:
+    StandingMark:
+      type: apiKey
+      in: header
+      name: X-Standing-Mark
+      description: >-
+        Ed25519-signed Continuity of Identity v4.6 Standing Mark (raw JSON or base64-encoded JSON).
+        Verified offline in <1 ms against the issuer public key at https://whp-402-standing-mark-gateway.fly.dev/v1/public-key.
+  responses:
+    StandingMarkRequired:
+      description: Missing, invalid, expired, or scope-mismatched Standing Mark. Directs autonomous clients to self-serve x402 issuance.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - error
+              - code
+              - reason
+              - required_header
+              - required_scope
+              - required_plane
+              - mint_via_x402
+            properties:
+              error:
+                type: string
+                const: STANDING_MARK_REQUIRED
+              code:
+                type: string
+              reason:
+                type: string
+              required_header:
+                type: string
+                const: X-Standing-Mark
+              required_scope:
+                type: string
+              required_plane:
+                type: string
+              mint_via_x402:
+                type: object
+                required:
+                  - protocol
+                  - x402Version
+                  - network
+                  - discovery_url
+                  - issue_endpoint
+                  - public_key_url
+                properties:
+                  protocol:
+                    type: string
+                    const: x402
+                  x402Version:
+                    type: integer
+                    const: 2
+                  network:
+                    type: string
+                    const: eip155:8453
+                  discovery_url:
+                    type: string
+                    format: uri
+                    example: "https://whp-402-standing-mark-gateway.fly.dev/.well-known/x402.json"
+                  issue_endpoint:
+                    type: string
+                    format: uri
+                    example: "https://whp-402-standing-mark-gateway.fly.dev/v1/marks/issue"
+                  public_key_url:
+                    type: string
+                    format: uri
+                    example: "https://whp-402-standing-mark-gateway.fly.dev/v1/public-key"

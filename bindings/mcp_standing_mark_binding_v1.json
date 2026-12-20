@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/wheelerhubbell/continuity-of-identity-conformance/blob/main/bindings/mcp_standing_mark_binding_v1.json",
+  "title": "WHP Standing Mark MCP (_meta) Binding v1",
+  "description": "Wire binding for attaching a Continuity of Identity v4.6 Standing Mark inside Model Context Protocol (MCP) tools/call _meta and returning a machine-readable x402 issuance redirect on rejection.",
+  "type": "object",
+  "properties": {
+    "request_meta": {
+      "type": "object",
+      "description": "Fields carried inside JSON-RPC params._meta on tools/call.",
+      "properties": {
+        "standing_mark": {
+          "type": "object",
+          "description": "Ed25519-signed Standing Mark JSON object (or base64-encoded JSON string)."
+        }
+      },
+      "required": [
+        "standing_mark"
+      ]
+    },
+    "rejection_error_data": {
+      "type": "object",
+      "description": "Structured JSON-RPC error.data payload returned with code -32043 when a valid Standing Mark is absent or invalid.",
+      "properties": {
+        "error": {
+          "const": "STANDING_MARK_REQUIRED"
+        },
+        "code": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "required_scope": {
+          "type": "string"
+        },
+        "required_plane": {
+          "type": "string"
+        },
+        "mint_via_x402": {
+          "type": "object",
+          "properties": {
+            "protocol": {
+              "const": "x402"
+            },
+            "x402Version": {
+              "const": 2
+            },
+            "network": {
+              "const": "eip155:8453"
+            },
+            "discovery_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issue_endpoint": {
+              "type": "string",
+              "format": "uri"
+            },
+            "public_key_url": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "protocol",
+            "x402Version",
+            "network",
+            "discovery_url",
+            "issue_endpoint",
+            "public_key_url"
+          ]
+        }
+      },
+      "required": [
+        "error",
+        "code",
+        "reason",
+        "required_scope",
+        "required_plane",
+        "mint_via_x402"
+      ]
+    }
+  }
+}
