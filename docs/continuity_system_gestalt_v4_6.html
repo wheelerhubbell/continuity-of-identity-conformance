@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Architecture, Five Layers, Zero Sprawl — Continuity of Identity System Gestalt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Utilitarian · Technical Systems Architecture Brief · Answer-first compact hero · 5-layer diagram → asset inventory → lifecycle flow → upstream economics → 4-step implementation band · Space Grotesk + IBM Plex Sans + IBM Plex Mono · Crisp White #FFFFFF + Cobalt #1D4ED8/#1E3A8A + Emerald #047857/#065F46 · 0px radius · Headline emphasis · 5-layer system SVG centerpiece · 2 inline geometric SVGs + 2 open tables + 1 full-bleed band */
+
+    :root {
+      --paper: #FFFFFF;
+      --band: #F3F6FA;
+      --ink: #111827;
+      --ink2: #374151;
+      --mute: #4B5563;
+      --hair: #D1D5DB;
+      --accent: #1D4ED8;
+      --accent-text: #1E3A8A;
+      --accent-2: #047857;
+      --accent-2-text: #065F46;
+      --pad-x: clamp(24px, 10.4vw, 112px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 68px var(--pad-x) 92px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+
+    .col-full { grid-column: 1 / -1; }
+    .col-wide { grid-column: 1 / span 10; }
+    .col-left { grid-column: 1 / span 4; }
+    .col-right { grid-column: 5 / span 8; }
+
+    .measure {
+      max-width: 68ch;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(36px, 4.4vw, 54px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(24px, 2.5vw, 31px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin: 0 0 18px;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--ink2);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13.5px;
+      color: var(--accent-text);
+      background: #F3F4F6;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .deck {
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--ink2);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    .answer-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--hair);
+      padding: 20px 0;
+      margin-bottom: 12px;
+    }
+
+    .answer-item strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      color: var(--accent-text);
+      margin-bottom: 4px;
+    }
+
+    .answer-item p {
+      font-size: 14.5px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .sec-s {
+      margin-top: 64px;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    .fig-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 0 0 14px;
+      max-width: 64ch;
+    }
+
+    figcaption {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mute);
+      margin-top: 12px;
+      max-width: 72ch;
+    }
+
+    /* Interactive-feeling pure-CSS SVG hover highlights (zero JS) */
+    svg.diagram {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    svg.diagram .node {
+      transition: opacity 0.15s ease;
+    }
+
+    svg.diagram:hover .node {
+      opacity: 0.72;
+    }
+
+    svg.diagram .node:hover {
+      opacity: 1;
+    }
+
+    /* Open tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      color: var(--ink);
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 10px 14px 10px 0;
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      border-bottom: 1px solid var(--hair);
+      padding: 13px 14px 13px 0;
+      vertical-align: top;
+      color: var(--ink2);
+    }
+
+    tbody td:first-child {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    td.num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      white-space: nowrap;
+      color: var(--accent-text);
+    }
+
+    /* Split section */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      border-top: 1px solid var(--hair);
+      padding-top: 24px;
+    }
+
+    .eq-line {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 15px;
+      color: var(--accent-text);
+      padding: 12px 0;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+      margin: 18px 0;
+    }
+
+    /* Full-bleed band (max 1) */
+    .full-band {
+      grid-column: 1 / -1;
+      margin-inline: calc(-1 * var(--pad-x));
+      padding: 48px var(--pad-x);
+      background: var(--band);
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .step-col {
+      border-top: 2px solid var(--accent);
+      padding-top: 14px;
+    }
+
+    .step-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-text);
+      margin-bottom: 6px;
+    }
+
+    .step-col p {
+      font-size: 14.5px;
+      line-height: 1.52;
+    }
+
+    /* Pull quote */
+    blockquote {
+      margin: 56px 0 0;
+      padding: 0 0 0 24px;
+      border-left: 3px solid var(--accent);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 500;
+      line-height: 1.32;
+      color: var(--ink);
+      max-width: 44ch;
+    }
+
+    blockquote footer {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--mute);
+      margin-top: 10px;
+    }
+
+    @media screen and (max-width: 860px) {
+      .col-wide, .col-left, .col-right { grid-column: 1 / -1; }
+      .answer-strip { grid-template-columns: 1fr; gap: 16px; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media screen and (max-width: 560px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .answer-strip, .steps-grid { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- HERO: Answer-First Compact Opening -->
+    <header class="col-full">
+      <h1>One Architecture, Five Layers, Zero Sprawl</h1>
+      <p class="deck">
+        The Continuity of Identity (Version 4.6), Decision Integrity, Standing Mark, the Continuity Protocol Runtime, and the conformance test suite operate as a single system: one five-layer operational spine, one independent verification ruler, and one set of machine-checked adversarial guarantees.
+      </p>
+
+      <div class="answer-strip">
+        <div class="answer-item">
+          <strong>The Spine (What Governs)</strong>
+          <p>Five distinct layers move constitutional invariants (&#119973;<sub>1</sub>&ndash;&#119973;<sub>10</sub>) into live operational gates and portable, salted, zero-leakage Standing Marks.</p>
+        </div>
+        <div class="answer-item">
+          <strong>The Ruler (What Proves)</strong>
+          <p>The conformance suite (<code>continuity-of-identity-conformance</code>) does not replace Decision Integrity; it tests any implementation byte for byte against the floor beneath it.</p>
+        </div>
+        <div class="answer-item">
+          <strong>The Proof (What Holds)</strong>
+          <p>Verified against 35/35 strict schema documents, 19/19 runtime decisions matching V4.6 rules, 17/17 adversarial attack probes, and 25,000 zero-escape fuzz traces.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- VISUAL 1: Signature Centerpiece SVG — Full System Gestalt -->
+    <section class="col-full sec-s">
+      <figure>
+        <div class="fig-title">Five operational layers turn constitutional invariants into verifiable Standing Marks, flanked by independent conformance and adversarial hardening</div>
+        <svg class="diagram" viewBox="0 0 720 430" width="100%" role="img" aria-label="Five-layer Continuity of Identity system architecture flanked by Conformance Test Suite and Verified Adversarial Guarantees">
+          <defs>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8" />
+            </marker>
+            <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857" />
+            </marker>
+            <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151" />
+            </marker>
+          </defs>
+
+          <!-- Column Headers -->
+          <text x="92" y="24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#065F46">THE RULER (PROOF)</text>
+          <text x="360" y="24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#1E3A8A">THE FIVE-LAYER OPERATIONAL SPINE</text>
+          <text x="628" y="24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#111827">VERIFIED GUARANTEES</text>
+
+          <!-- CENTER SPINE: 5 Layers -->
+          <!-- Layer 1 -->
+          <g class="node">
+            <title>Layer 1: The Continuity of Identity V4.6 — Foundational principles and ten invariants J1–J10.</title>
+            <rect x="206" y="42" width="308" height="60" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5" />
+            <text x="220" y="65" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#1E3A8A">1. The Continuity of Identity (V4.6)</text>
+            <text x="220" y="87" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#374151">Foundational architecture · Invariants J1–J10</text>
+          </g>
+
+          <!-- Arrow 1->2 -->
+          <line x1="360" y1="102" x2="360" y2="118" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arr-blue)" />
+
+          <!-- Layer 2 -->
+          <g class="node">
+            <title>Layer 2: Decision Integrity — Governing discipline holding authority, provenance, evidence, and consequences answerable.</title>
+            <rect x="206" y="120" width="308" height="60" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5" />
+            <text x="220" y="143" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#111827">2. Decision Integrity</text>
+            <text x="220" y="165" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#374151">Governing discipline · Four-axis answerability</text>
+          </g>
+
+          <!-- Arrow 2->3 -->
+          <line x1="360" y1="180" x2="360" y2="196" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arr-blue)" />
+
+          <!-- Layer 3 -->
+          <g class="node">
+            <title>Layer 3: Standing Mark — Portable, scoped, T_win-bounded, revocable, zero-leakage cryptographic attestation.</title>
+            <rect x="206" y="198" width="308" height="60" fill="#ECFDF5" stroke="#047857" stroke-width="1.8" />
+            <text x="220" y="221" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#065F46">3. Standing Mark</text>
+            <text x="220" y="243" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#374151">Ed25519-signed, salted, T_win-bounded proof</text>
+          </g>
+
+          <!-- Arrow 3->4 -->
+          <line x1="360" y1="258" x2="360" y2="274" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arr-blue)" />
+
+          <!-- Layer 4 -->
+          <g class="node">
+            <title>Layer 4: Continuity Protocol Runtime — Executes PERMIT, REJECT, or BOUNDED_HOLD with deterministic tick_holds() expiry and hash-chained ledger.</title>
+            <rect x="206" y="276" width="308" height="60" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5" />
+            <text x="220" y="299" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#111827">4. Continuity Protocol Runtime</text>
+            <text x="220" y="321" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#374151">Execution gate · PERMIT / HOLD / REJECT</text>
+          </g>
+
+          <!-- Arrow 4->5 -->
+          <line x1="360" y1="336" x2="360" y2="352" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arr-blue)" />
+
+          <!-- Layer 5 -->
+          <g class="node">
+            <title>Layer 5: Strict Intake Schema — Machine-readable JSON Schema rejecting null warrants, indefinite holds, and unknown fields at intake.</title>
+            <rect x="206" y="354" width="308" height="60" fill="#F9FAFB" stroke="#374151" stroke-width="1.5" />
+            <text x="220" y="377" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#111827">5. Strict Intake Schema (V4.6)</text>
+            <text x="220" y="399" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#374151">Admissible input contract · Non-null warrants</text>
+          </g>
+
+          <!-- LEFT FLANK: Conformance Repo -->
+          <g class="node">
+            <title>Conformance Test Suite: 35 formal transition rules, 36 adversarial exploits, 25,000-trace fuzzer, and --impl external verifier.</title>
+            <rect x="10" y="120" width="164" height="216" fill="#F0FDF4" stroke="#047857" stroke-width="1.5" />
+            <text x="24" y="148" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#065F46">Conformance</text>
+            <text x="24" y="167" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#065F46">Test Suite</text>
+            <text x="24" y="194" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#374151">Stdlib-only verifier</text>
+            <text x="24" y="218" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#065F46">35 formal rules</text>
+            <text x="24" y="240" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#065F46">36 exploits</text>
+            <text x="24" y="262" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#065F46">25k fuzz traces</text>
+            <text x="24" y="284" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#065F46">--check / --impl</text>
+            <text x="24" y="314" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#4B5563">Byte-reproducible</text>
+          </g>
+          <!-- Arrows from Conformance Repo to Layer 1 & Layer 4 -->
+          <line x1="174" y1="160" x2="204" y2="76" stroke="#047857" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-green)" />
+          <line x1="174" y1="306" x2="204" y2="306" stroke="#047857" stroke-width="1.4" marker-end="url(#arr-green)" />
+
+          <!-- RIGHT FLANK: Cryptographic & Adversarial Guarantees -->
+          <g class="node">
+            <title>Cryptographic Bounds: Ed25519 public-key verification, 256-bit salted commitments, and strict schema enforcement.</title>
+            <rect x="546" y="42" width="164" height="122" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
+            <text x="560" y="68" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#111827">Crypto &amp; Schema</text>
+            <text x="560" y="92" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#1E3A8A">Ed25519 pubkey</text>
+            <text x="560" y="114" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#1E3A8A">256-bit salt</text>
+            <text x="560" y="136" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#1E3A8A">35/35 schemas</text>
+            <text x="560" y="156" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#4B5563">No extra fields</text>
+          </g>
+
+          <!-- Vertical link -->
+          <line x1="628" y1="164" x2="628" y2="196" stroke="#374151" stroke-width="1.5" marker-end="url(#arr-dark)" />
+
+          <g class="node">
+            <title>Adversarial Probe Results: 19/19 ground-truth decisions aligned to V4.6 and 17/17 attack probes holding.</title>
+            <rect x="546" y="198" width="164" height="154" fill="#F3F6FA" stroke="#1D4ED8" stroke-width="1.5" />
+            <text x="560" y="224" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#1E3A8A">Probe Battery</text>
+            <text x="560" y="248" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#065F46">19/19 V4.6 rules</text>
+            <text x="560" y="270" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#065F46">17/17 probes hold</text>
+            <text x="560" y="292" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#1E3A8A">tick_holds() T_SLA</text>
+            <text x="560" y="314" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#1E3A8A">Append-only rev.</text>
+            <text x="560" y="336" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#4B5563">Zero raw S leak</text>
+          </g>
+
+          <!-- Arrows from Guarantees to Layer 3 & Layer 4 -->
+          <line x1="546" y1="228" x2="516" y2="228" stroke="#1D4ED8" stroke-width="1.4" marker-end="url(#arr-blue)" />
+          <line x1="546" y1="306" x2="516" y2="306" stroke="#1D4ED8" stroke-width="1.4" marker-end="url(#arr-blue)" />
+        </svg>
+        <figcaption>System Gestalt: The five-layer operational spine (center) is audited by the independent conformance suite (left) and hardened against cryptographic, schema, and lifecycle attacks (right).</figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 2: Master Asset Inventory (Table 1) -->
+    <section class="col-full sec-s">
+      <h2>Every repository component has one job and one home</h2>
+      <p class="measure">
+        Clear boundaries prevent overlap between constitutional specification, verification tooling, and live execution. Each component in <code>continuity-of-identity-conformance</code> maps one-to-one to its exact architectural layer.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Layer</th>
+              <th>Exact Role in the System</th>
+              <th>Repository Path</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>The_Continuity_Of_Identity_V4_6.pdf</code> &amp; <code>the_continuity_of_identity_v4_6.json</code></td>
+              <td class="num">Layer 1</td>
+              <td>Canonical prose and verbatim machine-readable source of &#119973;<sub>1</sub>&ndash;&#119973;<sub>10</sub>, 14 failure modes, 9 audit questions, and statutory matrix.</td>
+              <td>Canonical source directory</td>
+            </tr>
+            <tr>
+              <td><code>run_conformance.py</code> &amp; formal test suite</td>
+              <td class="num">The Ruler</td>
+              <td>Stdlib-only independent test bench: 35 formal rules, 36 exploits, 6 historical replays, 25k-trace fuzzer, and <code>--check</code> / <code>--impl</code> verifier.</td>
+              <td><code>conformance/</code></td>
+            </tr>
+            <tr>
+              <td><code>continuity_enforcement_matrix_v4_6.md</code></td>
+              <td class="num">Layer 2</td>
+              <td>Specifies exactly which invariants are structurally validated at intake, semantically verified in code, and enforced at execution gates.</td>
+              <td><code>docs/</code></td>
+            </tr>
+            <tr>
+              <td><code>standing_mark_schema_v1.json</code> &amp; <code>standing_mark_engine.py</code></td>
+              <td class="num">Layers 2 &amp; 3</td>
+              <td>Four-axis Decision Integrity evaluator plus Ed25519 Standing Mark issuer, append-only revocation registry, and offline verifier (zero raw S leakage).</td>
+              <td><code>standing_mark/</code> &amp; <code>schemas/</code></td>
+            </tr>
+            <tr>
+              <td><code>continuity_protocol_runtime.py</code></td>
+              <td class="num">Layer 4</td>
+              <td>Five-stage live execution gate (<code>PERMIT</code> / <code>REJECT</code> / <code>BOUNDED_HOLD</code>), deterministic <code>tick_holds()</code> processor, and hash-chained Evidence Ledger.</td>
+              <td><code>runtime/</code></td>
+            </tr>
+            <tr>
+              <td><code>continuity_protocol_schema_v4_6.json</code></td>
+              <td class="num">Layer 5</td>
+              <td>Strict Draft 2020-12 JSON Schema rejecting null warrants, indefinite holds, and unknown fields before a payload enters the runtime.</td>
+              <td><code>schemas/</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Visual 2 — End-to-End Transaction Lifecycle SVG -->
+    <section class="col-full sec-s">
+      <h2>How one real encounter flows from signed source to verified Standing Mark</h2>
+      <p class="measure">
+        In practice, an institution does not need to adopt the full constitutional treatise for the guardrails to work. It only needs to pass a proposed transition through five deterministic checkpoints. If a transition lacks a warrant, tampers with source provenance, crosses an unauthorized plane, relies on a provisional reading, or omits a finite hold clock, the gate stops it before operational harm occurs.
+      </p>
+
+      <figure style="margin-top: 24px;">
+        <div class="fig-title">Every live transaction clears five sequential gates before a Standing Mark is issued or a bounded hold starts its finite clock</div>
+        <svg class="diagram" viewBox="0 0 720 220" width="100%" role="img" aria-label="Five-stage live transaction lifecycle from Source Object S to Standing Mark and Evidence Ledger">
+          <defs>
+            <marker id="arr-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8" />
+            </marker>
+          </defs>
+
+          <!-- Stage 1 -->
+          <g class="node">
+            <title>Stage 1: Source Object S is created, salted SHA-256 hashed, and Ed25519-signed by the identity holder. Never mutated.</title>
+            <rect x="8" y="24" width="124" height="104" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
+            <text x="18" y="48" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#1E3A8A">01 · SOURCE</text>
+            <text x="18" y="72" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#111827">Source (S)</text>
+            <text x="18" y="94" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#374151">Salted Hash+Sig</text>
+            <text x="18" y="114" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#374151">Immutable (J1)</text>
+          </g>
+          <line x1="132" y1="76" x2="150" y2="76" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arr-flow)" />
+
+          <!-- Stage 2 -->
+          <g class="node">
+            <title>Stage 2: Strict Intake Schema validates structure, non-null warrant_id, finite T_win, and non-indefinite holds.</title>
+            <rect x="152" y="24" width="124" height="104" fill="#F9FAFB" stroke="#374151" stroke-width="1.5" />
+            <text x="162" y="48" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#1E3A8A">02 · INTAKE</text>
+            <text x="162" y="72" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#111827">Strict Schema</text>
+            <text x="162" y="94" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#374151">No null warrant</text>
+            <text x="162" y="114" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#374151">No soft denial</text>
+          </g>
+          <line x1="276" y1="76" x2="294" y2="76" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arr-flow)" />
+
+          <!-- Stage 3 -->
+          <g class="node">
+            <title>Stage 3: Continuity Protocol Runtime verifies digests, Ed25519 signatures, references, scope, plane isolation, and J1-J10.</title>
+            <rect x="296" y="24" width="128" height="104" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8" />
+            <text x="306" y="48" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#1E3A8A">03 · GATE</text>
+            <text x="306" y="72" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">Runtime Gate</text>
+            <text x="306" y="94" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#374151">PERMIT / REJECT</text>
+            <text x="306" y="114" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#374151">or HOLD (T_SLA)</text>
+          </g>
+          <line x1="424" y1="76" x2="442" y2="76" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arr-flow)" />
+
+          <!-- Stage 4 -->
+          <g class="node">
+            <title>Stage 4: Standing Mark is issued only when Decision Integrity clears, committing salted SHA-256 digests with zero raw S exposure.</title>
+            <rect x="444" y="24" width="126" height="104" fill="#ECFDF5" stroke="#047857" stroke-width="1.8" />
+            <text x="454" y="48" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#065F46">04 · MARK</text>
+            <text x="454" y="72" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#065F46">Standing Mark</text>
+            <text x="454" y="94" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#374151">Scoped + T_win</text>
+            <text x="454" y="114" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#374151">Zero S leakage</text>
+          </g>
+          <line x1="570" y1="76" x2="588" y2="76" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arr-flow)" />
+
+          <!-- Stage 5 -->
+          <g class="node">
+            <title>Stage 5: Counterparty verifies Standing Mark offline via Ed25519 public key; Evidence Ledger logs hash-chained outcome and J10 repairs.</title>
+            <rect x="590" y="24" width="122" height="104" fill="#FFFFFF" stroke="#111827" stroke-width="1.5" />
+            <text x="600" y="48" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#1E3A8A">05 · VERIFY</text>
+            <text x="600" y="72" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#111827">Counterparty</text>
+            <text x="600" y="94" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#374151">Offline Ed25519</text>
+            <text x="600" y="114" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#374151">Ledger + J10</text>
+          </g>
+
+          <!-- Bottom Feedback Strip: Bounded Hold & Rejection Path -->
+          <line x1="360" y1="128" x2="360" y2="164" stroke="#4B5563" stroke-width="1.4" stroke-dasharray="4 3" />
+          <rect x="152" y="164" width="418" height="42" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1.2" />
+          <text x="361" y="190" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#374151">
+            If REJECT: blocked before execution &amp; logged. If HOLD: collateral frozen; tick_holds() releases at T_SLA.
+          </text>
+        </svg>
+        <figcaption>Live execution flow implemented across <code>runtime/continuity_protocol_runtime.py</code> and <code>standing_mark/standing_mark_engine.py</code>.</figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 4: Economic Threshold & Compliance Firewall (Section 9) -->
+    <section class="col-full sec-s">
+      <div class="split-grid">
+        <div class="col-left">
+          <h2>Economic adoption threshold and Section 9 compliance boundaries</h2>
+        </div>
+        <div class="col-right">
+          <p>
+            Battery 5&rsquo;s parametric cost model illustrates the economic threshold where institutions adopt deterministic guardrails without needing to be persuaded philosophically: whenever per-transaction guard overhead is smaller than expected error-and-litigation liability.
+          </p>
+          <div class="eq-line">
+            <var>C</var><sub>guard</sub> &lt; <var>p</var><sub>err</sub> &middot; <var>C</var><sub>lit</sub>
+          </div>
+          <p>
+            Every integration surface in the architecture respects Section 9&rsquo;s Compliance Firewall: the runtime and Standing Mark layer provide deterministic technical verification and statutory clock enforcement without substituting for legal representation or bypassing statutory KYC/AML, ESIGN, or CFAA obligations.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top: 28px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Integration Surface</th>
+              <th>Technical Function</th>
+              <th>Primary Target Domains</th>
+              <th>Section 9 Compliance Posture</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>5-Plane Runtime &amp; Statutory Packs</td>
+              <td>Enforces plane isolation, non-null warrants, and Class A hold-clock ceilings (FCRA/ECOA 30d, HIPAA/TILA/EFTA 60d).</td>
+              <td>Credit reporting, lending, healthcare IT, insurance, automated employment screening</td>
+              <td>Deterministic software infrastructure; zero legal representation.</td>
+            </tr>
+            <tr>
+              <td>Automated <code>--impl</code> Conformance Suite</td>
+              <td>Runs the 35-rule / 36-exploit / 25,000-trace test bench against any external runtime for byte-reproducible proof.</td>
+              <td>Risk, compliance, and platform engineering teams</td>
+              <td>Technical conformance report; not a legal opinion.</td>
+            </tr>
+            <tr>
+              <td>Offline Standing Mark Verification</td>
+              <td>Allows counterparties to verify Ed25519-signed, scoped, <var>T</var><sub>win</sub>-bounded standing without accessing raw Source (S).</td>
+              <td>Inter-institutional handoffs, platform APIs, audit pipelines</td>
+              <td>Scoped verification under &#119973;<sub>3</sub>; preserves statutory KYC/AML boundaries.</td>
+            </tr>
+            <tr>
+              <td>Self-Operated Source Record Tooling</td>
+              <td>Produces salted SHA-256 commitments, Ed25519 signatures, and <var>T</var><sub>SLA</sub> hold timelines for individual record holders.</td>
+              <td>Personal recordkeeping and user-initiated dispute documentation</td>
+              <td>Strictly self-service software; never drafts legal filings for third parties (Non-UPL).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Full-Bleed Engineering Roadmap Band -->
+    <section class="full-band sec-s">
+      <h2>Four engineering milestones take the reference stack into live production</h2>
+      <p class="measure">
+        With schemas, runtime ground-truth rules, and adversarial probes verified, production deployment follows four concrete technical steps.
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-col">
+          <div class="step-num">STEP 01</div>
+          <h3>Lock CI Conformance Gates</h3>
+          <p>Run <code>python3 conformance/run_conformance.py --check</code> alongside the 35-schema, 19-rule, and 17-probe suites on every commit to enforce zero regressions.</p>
+        </div>
+        <div class="step-col">
+          <div class="step-num">STEP 02</div>
+          <h3>Bind Managed Ed25519 Keys</h3>
+          <p>Replace ephemeral demo keys with KMS or hardware-backed Ed25519 signing keys and publish public verification keys for offline counterparty checks.</p>
+        </div>
+        <div class="step-col">
+          <div class="step-num">STEP 03</div>
+          <h3>Ship Verification API &amp; Hold Worker</h3>
+          <p>Wrap <code>continuity_protocol_runtime.py</code> and <code>standing_mark_engine.py</code> in a lightweight HTTP API paired with a scheduled <code>tick_holds()</code> worker.</p>
+        </div>
+        <div class="step-col">
+          <div class="step-num">STEP 04</div>
+          <h3>Wire Class A Statutory Profiles</h3>
+          <p>Connect domain-specific <code>statutory_profile</code> ceilings (FCRA/ECOA 30d, HIPAA/TILA/EFTA 60d) and downstream &#119973;<sub>10</sub> repair-confirmation webhooks.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING PULL QUOTE -->
+    <section class="col-full">
+      <blockquote>
+        &ldquo;Continuity without captivity, transformation without appropriation, and relationship without identity-collapse.&rdquo;
+        <footer>Governing Constitutional Statement &middot; <em>The Continuity of Identity (Version 4.6)</em></footer>
+      </blockquote>
+    </section>
+  </main>
+</body>
+</html>

@@ -76,4 +76,6 @@ python3 standing_mark/standing_mark_engine.py --demo
 python3 standing_mark/run_standing_mark_tests.py --check
 ```
 
-The engine finds `runtime/` from the repo root by itself; no shim. Results (Commit 3): schemas 35/35, runtime gate 18/19 conforms, probes 17/17 hold. The one deviation (GT-09) is an invariant label: the runtime rejects correctly but tags TR-20 as J4 where the spec says J6. Details in [`standing_mark/REPORT.md`](standing_mark/REPORT.md).
+The engine finds `runtime/` from the repo root by itself; no shim. Results (Commit 4): schemas 35/35, runtime gate 19/19 conforms, probes 17/17 hold. Details in [`standing_mark/REPORT.md`](standing_mark/REPORT.md).
+
+A one-page architecture overview is in [`docs/continuity_system_gestalt_v4_6.html`](docs/continuity_system_gestalt_v4_6.html).

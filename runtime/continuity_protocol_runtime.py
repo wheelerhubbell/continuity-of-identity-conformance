@@ -541,12 +541,12 @@ def evaluate_transitions(bundle: dict[str, Any]) -> list[GateFailure]:
             failures.append(GateFailure("3_transition_evaluator", "J3", 11, cid, f"Scope mismatch: '{r['scope']}' != '{w['scope']}'."))
         if c["plane"] != w["authorized_plane"]:
             failures.append(GateFailure("3_transition_evaluator", "J7", 11, cid, f"Cross-plane leakage: warrant '{w['authorized_plane']}' != '{c['plane']}'."))
-        # Fix GT-09 (TR-20): Provisional interpretation blocked on EVERY plane
+        # Fix GT-09 (TR-20): Provisional interpretation blocked on EVERY plane (Invariant J6)
         if r.get("is_provisional") is True:
             failures.append(
                 GateFailure(
                     "3_transition_evaluator",
-                    "J4",
+                    "J6",
                     6,
                     cid,
                     f"TR-20 / GT-09 violation: provisional interpretation '{r['interpretation_id']}' cannot drive an operational consequence on plane '{c['plane']}'.",

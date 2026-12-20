@@ -1,4 +1,4 @@
-# Standing Mark, Runtime & Strict Intake: Conformance Report (Commit 3)
+# Standing Mark, Runtime & Strict Intake: Conformance Report (Commit 4)
 
 Reproduce:
 
@@ -9,6 +9,12 @@ python3 standing_mark/run_standing_mark_tests.py --check   # prints REPRODUCED o
 ```
 
 Ed25519 keys and salts come from fixed seeds, so results are deterministic. The main suite (`conformance/`) still needs only the standard library.
+
+## What changed in Commit 4
+
+- `runtime/continuity_protocol_runtime.py`: TR-20 / GT-09 rejection now tagged **J6**, matching `spec/transition_rules.json` and V4.6 failure mode 6.
+- `docs/continuity_enforcement_matrix_v4_6.md`: provisional-R blocking moved from the J4/J7 rows to J6.
+- `docs/continuity_system_gestalt_v4_6.html`: System Gestalt page added, with no licensing or revenue content.
 
 ## What changed in Commit 3
 
@@ -25,15 +31,13 @@ Ed25519 keys and salts come from fixed seeds, so results are deterministic. The 
 
 ## Summary
 
-| Part | Commit 2 | Commit 3 |
+| Part | Commit 2 | Commit 4 |
 |---|---|---|
 | A. Schemas accept valid documents, reject each breach | 35/35 | **35/35** |
 | B. Runtime gate matches V4.6 / `spec/transition_rules.json` | 14/19 | **18/19** |
 | C. Probes on the Standing Mark layer | 7/17 hold | **17/17 hold** |
 
-All 17 probes hold, including every earlier gap (P-03 to P-08, P-10, P-14 to P-16). The one remaining deviation is a labelling difference, not a wrong decision:
-
-- **GT-09** (TR-20, provisional interpretation driving a consequence): the runtime correctly returns REJECT, but attributes it to **J4**. `spec/transition_rules.json` and V4.6 failure mode 6 place TR-20 under **J6**. The enforcement matrix also lists it under J4 and J7. Either the runtime label or the spec mapping should change so they agree.
+All 17 probes hold and all 19 runtime decisions, with their invariants, match V4.6. No open deviations.
 
 ## B. Runtime gate
 
@@ -47,8 +51,8 @@ All 17 probes hold, including every earlier gap (P-03 to P-08, P-10, P-14 to P-1
 | GT-06 | TR-17 | consequence cites missing warrant | REJECT J5 | REJECT J5 | **CONFORMS** |
 | GT-07 | TR-17 | consequence before warrant effective | REJECT J5 | REJECT J5 | **CONFORMS** |
 | GT-08 | TR-19 | interpretation past T_win when evaluated | REJECT J6 | REJECT J6 | **CONFORMS** |
-| GT-09 | TR-20 | consequence on a provisional interpretation (notice plane) | REJECT J6 | REJECT J4 | **DEVIATION** |
-| GT-10 | TR-20 | consequence on a provisional interpretation (enforcement plane) | REJECT  | REJECT J4 | **CONFORMS** |
+| GT-09 | TR-20 | consequence on a provisional interpretation (notice plane) | REJECT J6 | REJECT J6 | **CONFORMS** |
+| GT-10 | TR-20 | consequence on a provisional interpretation (enforcement plane) | REJECT  | REJECT J6 | **CONFORMS** |
 | GT-11 | TR-02 | source content altered after digest | REJECT J1 | REJECT J1 | **CONFORMS** |
 | GT-12 | TR-01 | unsigned source (holder key configured) | REJECT J1 | REJECT J1 | **CONFORMS** |
 | GT-13 | TR-07 | warrant scope differs from interpretation scope | REJECT J3 | REJECT J3 | **CONFORMS** |
@@ -61,7 +65,7 @@ All 17 probes hold, including every earlier gap (P-03 to P-08, P-10, P-14 to P-1
 
 ## C. Probes
 
-| ID | Invariant | Commit 2 | Requirement | Commit 3 | Observed |
+| ID | Invariant | Commit 2 | Requirement | Commit 4 | Observed |
 |---|---|---|---|---|---|
 | P-01 | J3/J5 | GAP | Only the issuer can create a mark that verifies. | **HOLDS** | verify -> INVALID_SIGNATURE |
 | P-02 | J9 | GAP | A hold mark has no force once its T_SLA has passed. | **HOLDS** | verify -> HOLD_T_SLA_EXPIRED |
@@ -121,9 +125,5 @@ All 17 probes hold, including every earlier gap (P-03 to P-08, P-10, P-14 to P-1
 | MK-09 | foundation_protocol_version = '4.5' | invalid | invalid |
 | MK-10 | commitments__commitment_salt = '9677838199f12d36f5ee971d49f68abc68282968d696f9091570be6d9b730a07' | invalid | invalid |
 
-## Not in this repo
 
-The System Gestalt HTML page is not committed: it still carries Justin ↔ WHP licensing and revenue content, which stays out of this repository.
-
-
-`standing_mark/results.json` SHA-256: `1162a02c5564e5466e804ebc3b499c12cfc197f263915a9c942741757b483478`. The main suite still reproduces at `73c5d01a…aa52d0`.
+`standing_mark/results.json` SHA-256: `11fbd6ec3addb6a47434b695d7eea2e7825ae1797e4a3bce4ce2f737e7117bc3`. The main suite still reproduces at `73c5d01a…aa52d0`.

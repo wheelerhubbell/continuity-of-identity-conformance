@@ -449,11 +449,11 @@
       "got": {
         "decision": "REJECT",
         "invariants": [
-          "J4"
+          "J6"
         ]
       },
       "id": "GT-09",
-      "result": "DEVIATION",
+      "result": "CONFORMS",
       "rule": "TR-20",
       "what": "consequence on a provisional interpretation (notice plane)"
     },
@@ -465,7 +465,7 @@
       "got": {
         "decision": "REJECT",
         "invariants": [
-          "J4"
+          "J6"
         ]
       },
       "id": "GT-10",
@@ -780,7 +780,7 @@
     }
   ],
   "inputs": {
-    "runtime/continuity_protocol_runtime.py": "b0c7a709a137e4a908306f6bfd2cbb17533c06c8f08bc5754638a426d01581c5",
+    "runtime/continuity_protocol_runtime.py": "cfe2c1c21d2f83885db1b9cd70718f517394185fd6f6c88952de47fa20335092",
     "schemas/continuity_protocol_schema_v4_6.json": "81bb33bc26366bdd1db18e9d1023476471962b220a27a9549ea6fe444b83dcd6",
     "schemas/standing_mark_schema_v1.json": "b8fdbf8f9af9152ee4ad6f3ce02187f665b337c8572edb6be11bbff1b7fa2d04",
     "standing_mark/standing_mark_engine.py": "72b93e68adb86626a4871edba3395d185fa924e2df8ccfeefdaf1f7146d23c3b",
@@ -788,10 +788,8 @@
   },
   "summary": {
     "A_schemas": "35/35",
-    "B_deviations": [
-      "GT-09"
-    ],
-    "B_gate_conforms": "18/19",
+    "B_deviations": [],
+    "B_gate_conforms": "19/19",
     "C_gaps": [],
     "C_probes_holding": "17/17"
   }
