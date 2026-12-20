@@ -1,0 +1,19 @@
+{
+  "name": "@whp/standing-mark",
+  "version": "1.0.0",
+  "description": "Zero-dependency 1-line offline Ed25519 Standing Mark guard for AI agent wallets and x402 APIs.",
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "types": "./src/index.ts"
+    }
+  },
+  "keywords": ["x402", "ai-agents", "standing-mark", "ed25519", "continuity-of-identity"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
