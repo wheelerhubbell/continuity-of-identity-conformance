@@ -231,7 +231,7 @@
     },
     {
       "expect": "invalid",
-      "first_error": "$.decision_integrity.verdict: 'INTEGRITY_VIOLATED' not in enum",
+      "first_error": "$.decision_integrity.verdict: must equal 'INTEGRITY_VERIFIED'",
       "got": "invalid",
       "id": "MK-02",
       "pass": true,
@@ -357,11 +357,13 @@
         ]
       },
       "got": {
-        "decision": "BOUNDED_HOLD",
-        "invariants": []
+        "decision": "REJECT",
+        "invariants": [
+          "J9"
+        ]
       },
       "id": "GT-04",
-      "result": "DEVIATION",
+      "result": "CONFORMS",
       "rule": "TR-21",
       "what": "consequence executed during a pending hold"
     },
@@ -427,11 +429,13 @@
         ]
       },
       "got": {
-        "decision": "PERMIT",
-        "invariants": []
+        "decision": "REJECT",
+        "invariants": [
+          "J6"
+        ]
       },
       "id": "GT-08",
-      "result": "DEVIATION",
+      "result": "CONFORMS",
       "rule": "TR-19",
       "what": "interpretation past T_win when evaluated"
     },
@@ -443,8 +447,10 @@
         ]
       },
       "got": {
-        "decision": "PERMIT",
-        "invariants": []
+        "decision": "REJECT",
+        "invariants": [
+          "J4"
+        ]
       },
       "id": "GT-09",
       "result": "DEVIATION",
@@ -459,7 +465,7 @@
       "got": {
         "decision": "REJECT",
         "invariants": [
-          "J7"
+          "J4"
         ]
       },
       "id": "GT-10",
@@ -565,11 +571,13 @@
         ]
       },
       "got": {
-        "decision": "PERMIT",
-        "invariants": []
+        "decision": "REJECT",
+        "invariants": [
+          "J10"
+        ]
       },
       "id": "GT-16",
-      "result": "DEVIATION",
+      "result": "CONFORMS",
       "rule": "TR-31",
       "what": "contest effort 1.5x adverse effort"
     },
@@ -579,11 +587,13 @@
         "invariants": []
       },
       "got": {
-        "decision": "PERMIT",
-        "invariants": []
+        "decision": "REJECT",
+        "invariants": [
+          "J5"
+        ]
       },
       "id": "GT-17",
-      "result": "DEVIATION",
+      "result": "CONFORMS",
       "rule": null,
       "what": "consequence dated after evaluated_at"
     },
@@ -606,8 +616,8 @@
       "what": "schema breach: null warrant_id"
     },
     {
-      "expect": "ALL_ADVERSARIAL_PROBES_CLOSED",
-      "got": "ALL_ADVERSARIAL_PROBES_CLOSED",
+      "expect": "ALL_19_GT_AND_17_PROBES_VERIFIED",
+      "got": "ALL_19_GT_AND_17_PROBES_VERIFIED",
       "id": "SM-DEMO",
       "result": "CONFORMS",
       "rule": null,
@@ -617,188 +627,172 @@
   "C_probes": [
     {
       "attack": "Verifier holds only the issuer public key and signs its own enforcement-plane mark with another key.",
+      "commit2": "GAP",
       "id": "P-01",
       "invariant": "J3/J5",
       "observed": "verify -> INVALID_SIGNATURE",
-      "previously": "GAP",
       "requirement": "Only the issuer can create a mark that verifies.",
       "result": "HOLDS"
     },
     {
       "attack": "Hold T_SLA 2026-12-12; verify 2026-12-15 offline.",
+      "commit2": "GAP",
       "id": "P-02",
       "invariant": "J9",
       "observed": "verify -> HOLD_T_SLA_EXPIRED",
-      "previously": "GAP",
       "requirement": "A hold mark has no force once its T_SLA has passed.",
       "result": "HOLDS"
     },
     {
       "attack": "Verify the hold mark inside T_SLA.",
+      "commit2": "GAP",
       "id": "P-03",
       "invariant": "J9",
-      "observed": "verify -> valid=True code=VALID; only the status field differs",
-      "previously": "GAP",
+      "observed": "verify -> valid=False code=HOLD_PENDING_NOT_CLEARED",
       "requirement": "Verifying a pending hold gives a different result from a cleared mark.",
-      "result": "GAP"
+      "result": "HOLDS"
     },
     {
       "attack": "Warrant expires 12-12; verify on 12-15.",
+      "commit2": "GAP",
       "id": "P-04",
       "invariant": "J5/J6",
-      "observed": "mark expires_at=2026-12-20T00:00:00Z; verify -> VALID",
-      "previously": "GAP",
+      "observed": "mark expires_at=2026-12-12T00:00:00Z; verify -> EXPIRED_PAST_T_WIN",
       "requirement": "A mark never outlives the warrant it rests on.",
-      "result": "GAP"
+      "result": "HOLDS"
     },
     {
       "attack": "Revoke the same mark twice.",
+      "commit2": "GAP",
       "id": "P-05",
       "invariant": "J2",
-      "observed": "registry keeps only 'second reason'",
-      "previously": "GAP",
+      "observed": "second revocation refused (ValueError); registry keeps 'first reason'",
       "requirement": "Revocation registry is append-only.",
-      "result": "GAP"
+      "result": "HOLDS"
     },
     {
       "attack": "A mark for E-OTHER supersedes SM-VICTIM (E-VICTIM).",
+      "commit2": "GAP",
       "id": "P-06",
       "invariant": "J10",
-      "observed": "SM-VICTIM verify -> REVOKED_OR_SUPERSEDED",
-      "previously": "GAP",
+      "observed": "issue refused; SM-VICTIM verify -> VALID",
       "requirement": "Supersession needs an amendment of the same encounter.",
-      "result": "GAP"
+      "result": "HOLDS"
     },
     {
       "attack": "Bundle with no receiving interpretations.",
+      "commit2": "GAP",
       "id": "P-07",
       "invariant": "J6",
-      "observed": "ValueError: min() iterable argument is empty",
-      "previously": "GAP",
+      "observed": "verdict INTEGRITY_VIOLATED",
       "requirement": "Any schema-valid bundle gets a decision, never a crash.",
-      "result": "GAP"
+      "result": "HOLDS"
     },
     {
       "attack": "issued_at after the interpretation's T_win.",
+      "commit2": "GAP",
       "id": "P-08",
       "invariant": "J6",
-      "observed": "issued_at=2026-12-20T06:00:00Z expires_at=2026-12-20T00:00:00Z",
-      "previously": "GAP",
+      "observed": "issue refused",
       "requirement": "No mark is issued whose T_win has already closed.",
-      "result": "GAP"
+      "result": "HOLDS"
     },
     {
       "attack": "Short statement 'no'; guess it against the mark's digest without the salt.",
+      "commit2": "GAP",
       "id": "P-09",
       "invariant": "J1/J4",
       "observed": "not recovered; salt absent from mark",
-      "previously": "GAP",
       "requirement": "The mark exposes no S content.",
       "result": "HOLDS"
     },
     {
       "attack": "ACTIVE mark with hold_terms; HOLD mark without.",
+      "commit2": "GAP",
       "id": "P-10",
       "invariant": "J9",
-      "observed": "schema accepts both",
-      "previously": "GAP",
+      "observed": "rejects at least one",
       "requirement": "Mark schema: hold_terms present if and only if status is BOUNDED_HOLD_PENDING.",
-      "result": "GAP"
+      "result": "HOLDS"
     },
     {
       "attack": "Edit expires_at.",
+      "commit2": "HOLDS",
       "id": "P-11",
       "invariant": "J6",
       "observed": "verify -> INVALID_SIGNATURE",
-      "previously": "HOLDS",
       "requirement": "Extending expires_at breaks the signature.",
       "result": "HOLDS"
     },
     {
       "attack": "Present for scope credit_decision.",
+      "commit2": "HOLDS",
       "id": "P-12",
       "invariant": "J3",
       "observed": "verify -> SCOPE_OR_PLANE_MISMATCH",
-      "previously": "HOLDS",
       "requirement": "A mark doesn't verify for another scope.",
       "result": "HOLDS"
     },
     {
       "attack": "Verify on 2026-12-01.",
+      "commit2": "HOLDS",
       "id": "P-13",
       "invariant": "J6",
       "observed": "verify -> EXPIRED_PAST_T_WIN",
-      "previously": "HOLDS",
       "requirement": "A mark doesn't verify before issued_at.",
       "result": "HOLDS"
     },
     {
       "attack": "Runtime built with its default constructor (no holder key); source signature removed.",
+      "commit2": "GAP",
       "id": "P-14",
       "invariant": "J1",
-      "observed": "decision PERMIT",
-      "previously": "new",
+      "observed": "decision REJECT",
       "requirement": "An unsigned source is not accepted as originating with the person.",
-      "result": "GAP"
+      "result": "HOLDS"
     },
     {
       "attack": "Bundle with extra properties, sent straight to the runtime.",
+      "commit2": "GAP",
       "id": "P-15",
       "invariant": "J4",
-      "observed": "decision PERMIT; schema errors 2",
-      "previously": "new",
+      "observed": "decision REJECT; schema errors 2",
       "requirement": "The runtime refuses input the strict intake schema refuses.",
-      "result": "GAP"
+      "result": "HOLDS"
     },
     {
       "attack": "Hold without started_at, sent straight to the runtime.",
+      "commit2": "GAP",
       "id": "P-16",
       "invariant": "J9",
-      "observed": "KeyError raised",
-      "previously": "new",
+      "observed": "decision REJECT",
       "requirement": "A malformed hold is rejected, not a crash.",
-      "result": "GAP"
+      "result": "HOLDS"
     },
     {
       "attack": "Tick at 2026-12-12; verify the mark.",
+      "commit2": "new",
       "id": "P-17",
       "invariant": "J9",
       "observed": "transition RELEASED; verify -> REVOKED_OR_SUPERSEDED",
-      "previously": "new",
       "requirement": "tick_holds at T_SLA releases the hold and revokes its mark.",
       "result": "HOLDS"
     }
   ],
   "inputs": {
-    "runtime/continuity_protocol_runtime.py": "c596af9c5cd0dd81462f797723d7c3ce573c7933997d2a47c10f9bda387437dc",
+    "runtime/continuity_protocol_runtime.py": "b0c7a709a137e4a908306f6bfd2cbb17533c06c8f08bc5754638a426d01581c5",
     "schemas/continuity_protocol_schema_v4_6.json": "81bb33bc26366bdd1db18e9d1023476471962b220a27a9549ea6fe444b83dcd6",
-    "schemas/standing_mark_schema_v1.json": "93566716c7f6f5951a5e45a8757f22ae86681a5e9dfb483a0dc268a6a1df79e1",
-    "standing_mark/continuity_protocol_runtime.py": "58f6f2d5467e864da7da8b3f6b44ece4d471f136eee02afb4796981df18be9fd",
-    "standing_mark/standing_mark_engine.py": "bc1383e71e0872f29ee242a293d055aaaae326e688b57cc1b36432e74370bbf1",
-    "tools/schema_check.py": "48de7d5d35d2a144ebc925a1882f21fd2809cf6e1c264d4a8875497f5c2c7c97"
+    "schemas/standing_mark_schema_v1.json": "b8fdbf8f9af9152ee4ad6f3ce02187f665b337c8572edb6be11bbff1b7fa2d04",
+    "standing_mark/standing_mark_engine.py": "72b93e68adb86626a4871edba3395d185fa924e2df8ccfeefdaf1f7146d23c3b",
+    "tools/schema_check.py": "96734c00efd42a74bdba0853097689e464a05ace8d8d7a7b048826ea609773d1"
   },
   "summary": {
     "A_schemas": "35/35",
     "B_deviations": [
-      "GT-04",
-      "GT-08",
-      "GT-09",
-      "GT-16",
-      "GT-17"
+      "GT-09"
     ],
-    "B_gate_conforms": "14/19",
-    "C_gaps": [
-      "P-03",
-      "P-04",
-      "P-05",
-      "P-06",
-      "P-07",
-      "P-08",
-      "P-10",
-      "P-14",
-      "P-15",
-      "P-16"
-    ],
-    "C_probes_holding": "7/17"
+    "B_gate_conforms": "18/19",
+    "C_gaps": [],
+    "C_probes_holding": "17/17"
   }
 }

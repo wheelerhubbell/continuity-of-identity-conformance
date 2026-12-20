@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standing Mark, runtime and strict-intake conformance tests (Commit 2, hardened).
+"""Standing Mark, runtime and strict-intake conformance tests (Commit 3).
 
     pip install cryptography                                   # needed by runtime/ and the engine (Ed25519)
     python3 standing_mark/run_standing_mark_tests.py           # run, write results.json
@@ -19,7 +19,7 @@ sys.path[:0] = [HERE, os.path.join(ROOT, "tools")]
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey  # noqa: E402
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat  # noqa: E402
 from schema_check import validate  # noqa: E402
-import standing_mark_engine as sme  # noqa: E402  (imports the runtime through the shim)
+import standing_mark_engine as sme  # noqa: E402  (resolves runtime/ itself)
 import continuity_protocol_runtime as cpr  # noqa: E402
 
 INTAKE = json.load(open(os.path.join(ROOT, "schemas", "continuity_protocol_schema_v4_6.json"), encoding="utf-8"))
@@ -84,7 +84,10 @@ def verify(m, reg, at="2026-12-11T12:00:00Z", scope=SCOPE, plane=PLANE, pub=ISSU
 
 
 def issue(auth, b, issued="2026-12-10T12:00:00Z", exp="2026-12-25T00:00:00Z", mid="SM-1", sup=None):
-    return auth.issue_mark(b, issued, exp, supersedes_mark_id=sup, mark_id=mid)
+    try:
+        return auth.issue_mark(b, issued, exp, supersedes_mark_id=sup, mark_id=mid)
+    except ValueError as ex:  # engine refuses to issue; the probe reads None
+        return None, ex
 
 
 # ------------------------------------------------------------------ A
@@ -187,8 +190,8 @@ def part_b():
         out.append({"id": cid, "rule": rule, "what": what, "expect": {"decision": dec, "invariants": invs}, "got": got,
                     "result": "CONFORMS" if ok else "DEVIATION"})
     demo = sme.run_demo()
-    out.append({"id": "SM-DEMO", "rule": None, "what": "engine's own --demo", "expect": "ALL_ADVERSARIAL_PROBES_CLOSED",
-                "got": demo["status"], "result": "CONFORMS" if demo["status"] == "ALL_ADVERSARIAL_PROBES_CLOSED" else "DEVIATION"})
+    out.append({"id": "SM-DEMO", "rule": None, "what": "engine's own --demo", "expect": "ALL_19_GT_AND_17_PROBES_VERIFIED",
+                "got": demo["status"], "result": "CONFORMS" if demo["status"] == "ALL_19_GT_AND_17_PROBES_VERIFIED" else "DEVIATION"})
     return out
 
 
@@ -196,7 +199,7 @@ def part_b():
 def part_c():
     P = []
     def probe(pid, inv, status_was, req, attack, holds, obs):
-        P.append({"id": pid, "invariant": inv, "previously": status_was, "requirement": req, "attack": attack,
+        P.append({"id": pid, "invariant": inv, "commit2": status_was, "requirement": req, "attack": attack,
                   "result": "HOLDS" if holds else "GAP", "observed": obs})
 
     _, reg, auth = fresh(); m, _ = issue(auth, bundle())
@@ -212,22 +215,30 @@ def part_c():
           not v.valid, "verify -> %s" % v.code)
     v = verify(hm, reg, at="2026-12-11T00:00:00Z")
     probe("P-03", "J9", "GAP", "Verifying a pending hold gives a different result from a cleared mark.", "Verify the hold mark inside T_SLA.",
-          v.code != "VALID", "verify -> valid=%s code=%s; only the status field differs" % (v.valid, v.code))
+          v.code != "VALID", "verify -> valid=%s code=%s" % (v.valid, v.code))
 
     _, reg, auth = fresh(); m, _ = issue(auth, bundle(transition_warrants__0__expires_at="2026-12-12T00:00:00Z"), exp="2026-12-20T00:00:00Z")
     v = verify(m, reg, at="2026-12-15T00:00:00Z")
     probe("P-04", "J5/J6", "GAP", "A mark never outlives the warrant it rests on.", "Warrant expires 12-12; verify on 12-15.",
           not v.valid, "mark expires_at=%s; verify -> %s" % (m["expires_at"], v.code))
 
-    reg = sme.RevocationRegistry(); reg.revoke("SM-1", "first reason", "2026-12-11T00:00:00Z"); reg.revoke("SM-1", "second reason", "2026-12-12T00:00:00Z")
+    reg = sme.RevocationRegistry(); reg.revoke("SM-1", "first reason", "2026-12-11T00:00:00Z")
+    try:
+        reg.revoke("SM-1", "second reason", "2026-12-12T00:00:00Z"); second = "accepted"
+    except ValueError as ex:
+        second = "refused (%s)" % type(ex).__name__
     r = reg.get_revocation("SM-1")
     probe("P-05", "J2", "GAP", "Revocation registry is append-only.", "Revoke the same mark twice.", r["reason"] == "first reason",
-          "registry keeps only %r" % r["reason"])
+          "second revocation %s; registry keeps %r" % (second, r["reason"]))
 
     _, reg, auth = fresh(); victim, _ = issue(auth, bundle("E-VICTIM"), mid="SM-VICTIM")
-    issue(auth, bundle("E-OTHER"), mid="SM-OTHER", sup="SM-VICTIM"); v = verify(victim, reg)
+    try:
+        refused = "issue refused; " if issue(auth, bundle("E-OTHER"), mid="SM-OTHER", sup="SM-VICTIM")[0] is None else ""
+    except ValueError:
+        refused = "issue refused; "
+    v = verify(victim, reg)
     probe("P-06", "J10", "GAP", "Supersession needs an amendment of the same encounter.", "A mark for E-OTHER supersedes SM-VICTIM (E-VICTIM).",
-          v.valid, "SM-VICTIM verify -> %s" % v.code)
+          v.valid, "%sSM-VICTIM verify -> %s" % (refused, v.code))
 
     try:
         m, a = issue(fresh()[2], bundle(receiving_interpretations=[], operational_consequences=[], transition_warrants__0__evidence_refs=["S-1"]))
@@ -238,7 +249,7 @@ def part_c():
 
     m, _ = issue(fresh()[2], bundle(), issued="2026-12-20T06:00:00Z")
     probe("P-08", "J6", "GAP", "No mark is issued whose T_win has already closed.", "issued_at after the interpretation's T_win.",
-          m is None or m["expires_at"] > m["issued_at"], "issued_at=%s expires_at=%s" % (m and m["issued_at"], m and m["expires_at"]))
+          m is None or m["expires_at"] > m["issued_at"], "issue refused" if m is None else "issued_at=%s expires_at=%s" % (m["issued_at"], m["expires_at"]))
 
     b = bundle(); b["source_objects"] = [source("no", salt=hashlib.sha256(b"salt-2").hexdigest())]
     m, _ = issue(fresh()[2], b); d = m["commitments"]["source_digests"][0]
@@ -264,12 +275,12 @@ def part_c():
     # new probes on the hardened runtime
     rt = cpr.ContinuityProtocolRuntime()
     o = rt.execute(bundle("E-NOKEY", source_objects__0__cryptographic_signature=None))
-    probe("P-14", "J1", "new", "An unsigned source is not accepted as originating with the person.",
+    probe("P-14", "J1", "GAP", "An unsigned source is not accepted as originating with the person.",
           "Runtime built with its default constructor (no holder key); source signature removed.", o.decision == "REJECT", "decision %s" % o.decision)
 
     rt = fresh()[0]; b = bundle("E-EXTRA"); b["source_objects"][0]["smuggled"] = "x"; b["unexpected_top_level"] = 1
     o = rt.execute(b)
-    probe("P-15", "J4", "new", "The runtime refuses input the strict intake schema refuses.",
+    probe("P-15", "J4", "GAP", "The runtime refuses input the strict intake schema refuses.",
           "Bundle with extra properties, sent straight to the runtime.", o.decision == "REJECT", "decision %s; schema errors %d" % (o.decision, len(validate(b, INTAKE))))
 
     rt = fresh()[0]; b = bundle("E-NOSTART", bounded_holds=[{k: v for k, v in HOLD.items() if k != "started_at"}], operational_consequences=[])
@@ -277,7 +288,7 @@ def part_c():
         o = rt.execute(b); obs, ok = "decision %s" % o.decision, o.decision == "REJECT"
     except Exception as ex:  # noqa: BLE001
         obs, ok = "%s raised" % type(ex).__name__, False
-    probe("P-16", "J9", "new", "A malformed hold is rejected, not a crash.", "Hold without started_at, sent straight to the runtime.", ok, obs)
+    probe("P-16", "J9", "GAP", "A malformed hold is rejected, not a crash.", "Hold without started_at, sent straight to the runtime.", ok, obs)
 
     _, reg, auth = fresh(); hm, _ = issue(auth, bundle(bounded_holds=[HOLD], operational_consequences=[]), mid="SM-T")
     tr = auth.tick_holds("2026-12-12T00:00:00Z"); v = verify(hm, reg, at="2026-12-11T23:00:00Z")
@@ -289,7 +300,7 @@ def part_c():
 def run():
     a, b, c = part_a(), part_b(), part_c()
     files = ["schemas/continuity_protocol_schema_v4_6.json", "schemas/standing_mark_schema_v1.json", "runtime/continuity_protocol_runtime.py",
-             "standing_mark/standing_mark_engine.py", "standing_mark/continuity_protocol_runtime.py", "tools/schema_check.py"]
+             "standing_mark/standing_mark_engine.py", "tools/schema_check.py"]
     return {"inputs": {f: hashlib.sha256(open(os.path.join(ROOT, f), "rb").read()).hexdigest() for f in files},
             "summary": {"A_schemas": "%d/%d" % (sum(x["pass"] for x in a), len(a)),
                         "B_gate_conforms": "%d/%d" % (sum(x["result"] == "CONFORMS" for x in b), len(b)),

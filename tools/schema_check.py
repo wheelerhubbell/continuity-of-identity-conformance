@@ -2,7 +2,7 @@
 
 Covers exactly the keywords used by schemas/*.json: type, const, enum, required,
 properties, additionalProperties:false, items, minItems, minLength, minimum,
-pattern, $ref (local #/$defs/...), format:date-time. Unknown keywords raise, so a
+pattern, $ref (local #/$defs/...), format:date-time, allOf, if/then/else. Unknown keywords raise, so a
 schema change that needs more is noticed instead of silently ignored.
 """
 import re
@@ -10,7 +10,7 @@ from datetime import datetime
 
 KNOWN = {"$schema", "$id", "title", "description", "type", "const", "enum", "required",
          "properties", "additionalProperties", "items", "minItems", "minLength", "minimum",
-         "pattern", "$ref", "format", "$defs"}
+         "pattern", "$ref", "format", "$defs", "allOf", "if", "then", "else"}
 TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}
 
 def _is(t, x):
@@ -33,10 +33,15 @@ def validate(instance, schema, root=None, path="$"):
         ref = schema["$ref"]
         assert ref.startswith("#/$defs/"), ref
         return validate(instance, root["$defs"][ref[8:]], root, path)
+    for i, sub in enumerate(schema.get("allOf", [])):
+        errs += validate(instance, sub, root, path)
+    if "if" in schema:
+        branch = "then" if not validate(instance, schema["if"], root, path) else "else"
+        if branch in schema: errs += validate(instance, schema[branch], root, path)
     if "type" in schema:
         ts = schema["type"] if isinstance(schema["type"], list) else [schema["type"]]
         if not any(_is(t, instance) for t in ts):
-            return ["%s: expected type %s" % (path, "|".join(ts))]
+            return errs + ["%s: expected type %s" % (path, "|".join(ts))]
     if "const" in schema and instance != schema["const"]:
         errs.append("%s: must equal %r" % (path, schema["const"]))
     if "enum" in schema and instance not in schema["enum"]:

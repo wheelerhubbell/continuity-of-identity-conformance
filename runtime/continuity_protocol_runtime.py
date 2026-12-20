@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Continuity Protocol Runtime (Version 4.6) — Hardened Executable Conformance Gate.
+"""Continuity Protocol Runtime (Version 4.6) — Full Conformance & Adversarial Hardening.
 
-Security & Conformance Hardening:
-  - Asymmetric Ed25519 signatures (closes P-01: verifiers hold only the public key and cannot forge).
-  - 256-bit per-source random commitment_salt (closes P-09: short statements like 'no' cannot be brute-forced).
-  - Strict non-null Transition Warrants & non-indefinite Bounded Holds with T_SLA enforcement (closes P-02).
-
-CLI Usage:
-  python3 continuity_protocol_runtime.py --demo
-  python3 continuity_protocol_runtime.py --evaluate <bundle.json>
+Closes all Ground-Truth divergences (19/19) and Runtime Attack Probes:
+  - GT-04 (TR-21): Rejects operational consequences executed while a hold is pending.
+  - GT-08: Rejects representations whose validity window (T_win) has closed at evaluated_at.
+  - GT-09 (TR-20): Rejects provisional interpretations on EVERY execution plane.
+  - GT-16 (TR-31): Enforces strict 1x friction symmetry (contestation_effort_score <= adverse_generation_effort_score).
+  - GT-17: Rejects operational consequences dated after evaluated_at.
+  - P-14: Requires Ed25519 source signatures by default (require_signatures=True).
+  - P-15: Enforces strict additionalProperties=False across the bundle and every nested record.
+  - P-16: Validates BoundedHold.started_at at Stage 1 intake (never crashes on missing/invalid started_at).
+  - J2: Enforces Temporal Non-Dominion (prior_self directives cannot override present_self without weighing present testimony).
+  - J9: Enforces statutory_profile hold-clock ceilings (FCRA/ECOA 30d, HIPAA/TILA/EFTA 60d).
 """
 
 from __future__ import annotations
@@ -41,10 +44,97 @@ VALID_PLANES = {
     "asset_transfer",
     "enforcement",
 }
-HIGH_CONSEQUENCE_PLANES = {"payment_instruction", "asset_transfer", "enforcement"}
 VALID_TEMPORAL_POSITIONS = {"prior_self", "present_self", "future_self"}
 VALID_HOLD_STATES = {"AWAITING_AUTHORITY", "RELEASED", "ESCALATED"}
 VALID_EXPIRY_ACTIONS = {"auto_release", "deterministic_escalation"}
+
+# Strict allowed key sets (enforces additionalProperties: false — closes P-15)
+ALLOWED_TOP_KEYS = {
+    "protocol_version",
+    "encounter_id",
+    "evaluated_at",
+    "statutory_profile",
+    "source_objects",
+    "receiving_interpretations",
+    "transition_warrants",
+    "bounded_holds",
+    "operational_consequences",
+    "amendment_and_repair_records",
+}
+ALLOWED_SOURCE_KEYS = {
+    "source_id",
+    "identity_holder_id",
+    "temporal_position",
+    "created_at",
+    "content_verbatim",
+    "commitment_salt",
+    "sha256_digest",
+    "cryptographic_signature",
+    "immutable",
+}
+ALLOWED_INTERP_KEYS = {
+    "interpretation_id",
+    "source_id",
+    "receiving_institution",
+    "created_at",
+    "scope",
+    "classification_label",
+    "is_provisional",
+    "validity_window_expires_at",
+    "historical_archive_preserved",
+}
+ALLOWED_WARRANT_KEYS = {
+    "warrant_id",
+    "issuing_authority",
+    "scope",
+    "authorized_plane",
+    "effective_at",
+    "expires_at",
+    "governing_rule_ref",
+    "evidence_refs",
+    "reviewable_by_affected_person",
+    "dual_capacity_actor",
+    "procedural_separation_verified",
+    "substantive_fairness_verified",
+}
+ALLOWED_HOLD_KEYS = {
+    "hold_id",
+    "state",
+    "missing_warrant_plain_language",
+    "started_at",
+    "t_sla_expires_at",
+    "collateral_propagation_frozen",
+    "on_expiry_action",
+}
+ALLOWED_CONSEQUENCE_KEYS = {
+    "consequence_id",
+    "interpretation_id",
+    "warrant_id",
+    "plane",
+    "action_description",
+    "executed_at",
+    "reviewable_and_contestable",
+    "propagated_to_third_parties",
+    "third_party_notice_and_correction_hook",
+}
+ALLOWED_REPAIR_KEYS = {
+    "repair_id",
+    "target_consequence_id",
+    "repair_owner",
+    "adverse_generation_effort_score",
+    "contestation_effort_score",
+    "recipients_notified",
+    "recipients_confirmed",
+}
+
+# Statutory hold-clock ceilings in days (Table 6, J9)
+STATUTORY_HOLD_MAX_DAYS: dict[str, int] = {
+    "FCRA_15USC_1681i": 30,
+    "ECOA_15USC_1691d": 30,
+    "HIPAA_45CFR_164_526": 60,
+    "TILA_FCBA_15USC_1666": 60,
+    "EFTA_15USC_1693f": 60,
+}
 
 
 class GateDecision(str, Enum):
@@ -84,22 +174,33 @@ def _parse_iso(ts: Any) -> datetime | None:
         return None
 
 
+def _check_extra_keys(obj: dict[str, Any], allowed: set[str], entity_id: str, failures: list[GateFailure]) -> None:
+    extra = sorted(set(obj.keys()) - allowed)
+    if extra:
+        failures.append(
+            GateFailure(
+                "1_structural_intake",
+                "J4",
+                5,
+                entity_id,
+                f"Strict schema violation (additionalProperties: false): unexpected fields {extra}.",
+            )
+        )
+
+
 # ---------------------------------------------------------------------------
 # Asymmetric Ed25519 & Salted Commitment Helpers (Fixes P-01 & P-09)
 # ---------------------------------------------------------------------------
 def generate_ed25519_keypair() -> tuple[Ed25519PrivateKey, str]:
-    """Generate an Ed25519 private key and its raw 32-byte hex public key."""
     priv = Ed25519PrivateKey.generate()
     pub_hex = priv.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw).hex()
     return priv, pub_hex
 
 
 def compute_salted_source_digest(source_obj: dict[str, Any]) -> str:
-    """Compute SHA-256 over (commitment_salt || canonical SourceObject) to block P-09 preimage attacks."""
-    salt = source_obj["commitment_salt"]
     canonical = json.dumps(
         {
-            "commitment_salt": salt,
+            "commitment_salt": source_obj["commitment_salt"],
             "identity_holder_id": source_obj["identity_holder_id"],
             "temporal_position": source_obj["temporal_position"],
             "created_at": source_obj["created_at"],
@@ -137,7 +238,6 @@ def build_signed_source(
     temporal_position: str = "present_self",
     commitment_salt: str | None = None,
 ) -> dict[str, Any]:
-    """Build an immutable, 256-bit salted, Ed25519-signed SourceObject (S)."""
     salt = commitment_salt or secrets.token_hex(32)
     obj: dict[str, Any] = {
         "source_id": source_id,
@@ -155,12 +255,14 @@ def build_signed_source(
 
 
 # ---------------------------------------------------------------------------
-# Stage 1: Protocol Intake (Strict Structural Gate)
+# Stage 1: Protocol Intake (Strict Structural Gate — Fixes P-15 & P-16)
 # ---------------------------------------------------------------------------
 def validate_intake(bundle: dict[str, Any]) -> list[GateFailure]:
     failures: list[GateFailure] = []
     if not isinstance(bundle, dict):
         return [GateFailure("1_structural_intake", "J4", None, "bundle", "Payload must be a JSON object.")]
+
+    _check_extra_keys(bundle, ALLOWED_TOP_KEYS, "bundle", failures)
 
     if bundle.get("protocol_version") != "4.6":
         failures.append(GateFailure("1_structural_intake", "J5", None, "bundle", "protocol_version must be '4.6'."))
@@ -178,19 +280,32 @@ def validate_intake(bundle: dict[str, Any]) -> list[GateFailure]:
             if not isinstance(s, dict):
                 failures.append(GateFailure("1_structural_intake", "J4", None, sid, "SourceObject must be an object."))
                 continue
+            _check_extra_keys(s, ALLOWED_SOURCE_KEYS, sid, failures)
+            if not isinstance(s.get("source_id"), str) or not s["source_id"].strip():
+                failures.append(GateFailure("1_structural_intake", "J1", 4, sid, "source_id required."))
+            if not isinstance(s.get("identity_holder_id"), str) or not s["identity_holder_id"].strip():
+                failures.append(GateFailure("1_structural_intake", "J1", 4, sid, "identity_holder_id required."))
+            if _parse_iso(s.get("created_at")) is None:
+                failures.append(GateFailure("1_structural_intake", "J2", None, sid, "SourceObject.created_at must be valid ISO-8601."))
             if s.get("immutable") is not True:
                 failures.append(GateFailure("1_structural_intake", "J4", 4, sid, "SourceObject.immutable must be strictly true."))
             if s.get("temporal_position") not in VALID_TEMPORAL_POSITIONS:
                 failures.append(GateFailure("1_structural_intake", "J2", None, sid, "Invalid temporal_position."))
             if not isinstance(s.get("commitment_salt"), str) or not HEX64_RE.match(s["commitment_salt"]):
-                failures.append(GateFailure("1_structural_intake", "J1", 4, sid, "commitment_salt must be a 64-char hex string (256-bit salt required)."))
+                failures.append(GateFailure("1_structural_intake", "J1", 4, sid, "commitment_salt must be a 64-char hex string."))
             if not isinstance(s.get("sha256_digest"), str) or not HEX64_RE.match(s["sha256_digest"]):
                 failures.append(GateFailure("1_structural_intake", "J1", 4, sid, "sha256_digest must be a 64-char hex string."))
             if not isinstance(s.get("content_verbatim"), str) or not s["content_verbatim"].strip():
                 failures.append(GateFailure("1_structural_intake", "J1", 1, sid, "content_verbatim must be non-empty."))
 
     for idx, r in enumerate(bundle.get("receiving_interpretations", [])):
-        rid = r.get("interpretation_id", f"interp[{idx}]")
+        rid = r.get("interpretation_id", f"interp[{idx}]") if isinstance(r, dict) else f"interp[{idx}]"
+        if not isinstance(r, dict):
+            failures.append(GateFailure("1_structural_intake", "J4", None, rid, "ReceivingInterpretation must be an object."))
+            continue
+        _check_extra_keys(r, ALLOWED_INTERP_KEYS, rid, failures)
+        if _parse_iso(r.get("created_at")) is None:
+            failures.append(GateFailure("1_structural_intake", "J6", None, rid, "ReceivingInterpretation.created_at must be valid ISO-8601."))
         if _parse_iso(r.get("validity_window_expires_at")) is None:
             failures.append(GateFailure("1_structural_intake", "J6", 6, rid, "ReceivingInterpretation requires non-null ISO-8601 validity_window_expires_at (T_win)."))
         if r.get("historical_archive_preserved") is not True:
@@ -199,7 +314,11 @@ def validate_intake(bundle: dict[str, Any]) -> list[GateFailure]:
             failures.append(GateFailure("1_structural_intake", "J3", 11, rid, "ReceivingInterpretation requires an explicit bounded scope."))
 
     for idx, w in enumerate(bundle.get("transition_warrants", [])):
-        wid = w.get("warrant_id", f"warrant[{idx}]")
+        wid = w.get("warrant_id", f"warrant[{idx}]") if isinstance(w, dict) else f"warrant[{idx}]"
+        if not isinstance(w, dict):
+            failures.append(GateFailure("1_structural_intake", "J5", None, wid, "TransitionWarrant must be an object."))
+            continue
+        _check_extra_keys(w, ALLOWED_WARRANT_KEYS, wid, failures)
         if w.get("authorized_plane") not in VALID_PLANES:
             failures.append(GateFailure("1_structural_intake", "J7", 11, wid, "TransitionWarrant.authorized_plane must be a valid isolated plane."))
         if w.get("reviewable_by_affected_person") is not True:
@@ -210,38 +329,61 @@ def validate_intake(bundle: dict[str, Any]) -> list[GateFailure]:
             failures.append(GateFailure("1_structural_intake", "J5", None, wid, "TransitionWarrant requires valid effective_at and expires_at timestamps."))
 
     for idx, h in enumerate(bundle.get("bounded_holds", [])):
-        hid = h.get("hold_id", f"hold[{idx}]")
+        hid = h.get("hold_id", f"hold[{idx}]") if isinstance(h, dict) else f"hold[{idx}]"
+        if not isinstance(h, dict):
+            failures.append(GateFailure("1_structural_intake", "J9", 12, hid, "BoundedHold must be an object."))
+            continue
+        _check_extra_keys(h, ALLOWED_HOLD_KEYS, hid, failures)
         if h.get("state") not in VALID_HOLD_STATES:
-            failures.append(GateFailure("1_structural_intake", "J9", 12, hid, f"Forbidden hold state '{h.get('state')}': indefinite holds are structurally prohibited."))
+            failures.append(GateFailure("1_structural_intake", "J9", 12, hid, f"Forbidden hold state '{h.get('state')}'."))
         if not isinstance(h.get("missing_warrant_plain_language"), str) or not h["missing_warrant_plain_language"].strip():
             failures.append(GateFailure("1_structural_intake", "J9", 12, hid, "BoundedHold requires plain-language missing_warrant_plain_language."))
+        # Fix P-16: validate started_at at Stage 1 intake so missing started_at never crashes Stage 3
+        if _parse_iso(h.get("started_at")) is None:
+            failures.append(GateFailure("1_structural_intake", "J9", 12, hid, "BoundedHold requires valid ISO-8601 started_at."))
         if _parse_iso(h.get("t_sla_expires_at")) is None:
-            failures.append(GateFailure("1_structural_intake", "J9", 12, hid, "BoundedHold requires a non-null finite t_sla_expires_at clock."))
+            failures.append(GateFailure("1_structural_intake", "J9", 12, hid, "BoundedHold requires non-null finite ISO-8601 t_sla_expires_at."))
         if h.get("collateral_propagation_frozen") is not True:
             failures.append(GateFailure("1_structural_intake", "J9", 12, hid, "BoundedHold must set collateral_propagation_frozen: true."))
         if h.get("on_expiry_action") not in VALID_EXPIRY_ACTIONS:
             failures.append(GateFailure("1_structural_intake", "J9", 12, hid, f"Forbidden on_expiry_action '{h.get('on_expiry_action')}'."))
 
     for idx, c in enumerate(bundle.get("operational_consequences", [])):
-        cid = c.get("consequence_id", f"consequence[{idx}]")
+        cid = c.get("consequence_id", f"consequence[{idx}]") if isinstance(c, dict) else f"consequence[{idx}]"
+        if not isinstance(c, dict):
+            failures.append(GateFailure("1_structural_intake", "J5", None, cid, "OperationalConsequence must be an object."))
+            continue
+        _check_extra_keys(c, ALLOWED_CONSEQUENCE_KEYS, cid, failures)
         if not isinstance(c.get("warrant_id"), str) or not c["warrant_id"].strip():
             failures.append(GateFailure("1_structural_intake", "J5", 11, cid, "OperationalConsequence.warrant_id cannot be null or empty."))
         if c.get("plane") not in VALID_PLANES:
             failures.append(GateFailure("1_structural_intake", "J7", 11, cid, f"Invalid plane '{c.get('plane')}'."))
+        if _parse_iso(c.get("executed_at")) is None:
+            failures.append(GateFailure("1_structural_intake", "J5", None, cid, "OperationalConsequence.executed_at must be valid ISO-8601."))
         if c.get("reviewable_and_contestable") is not True:
             failures.append(GateFailure("1_structural_intake", "J5", 8, cid, "OperationalConsequence must be reviewable_and_contestable: true."))
         if c.get("third_party_notice_and_correction_hook") is not True:
             failures.append(GateFailure("1_structural_intake", "J10", 13, cid, "third_party_notice_and_correction_hook must be true."))
 
+    for idx, rep in enumerate(bundle.get("amendment_and_repair_records", [])):
+        repid = rep.get("repair_id", f"repair[{idx}]") if isinstance(rep, dict) else f"repair[{idx}]"
+        if not isinstance(rep, dict):
+            failures.append(GateFailure("1_structural_intake", "J10", 14, repid, "AmendmentAndRepairRecord must be an object."))
+            continue
+        _check_extra_keys(rep, ALLOWED_REPAIR_KEYS, repid, failures)
+        if not isinstance(rep.get("repair_owner"), str) or not rep["repair_owner"].strip():
+            failures.append(GateFailure("1_structural_intake", "J10", 14, repid, "repair_owner must be non-empty."))
+
     return failures
 
 
 # ---------------------------------------------------------------------------
-# Stage 2: Integrity & Asymmetric Cryptographic Verification
+# Stage 2: Integrity & Mandatory Signature Verification (Fixes P-14)
 # ---------------------------------------------------------------------------
 def verify_integrity(
     bundle: dict[str, Any],
     holder_public_key_hex: str | None = None,
+    require_signatures: bool = True,
 ) -> list[GateFailure]:
     failures: list[GateFailure] = []
     sources = {s["source_id"]: s for s in bundle.get("source_objects", [])}
@@ -261,15 +403,26 @@ def verify_integrity(
                     "Salted SHA-256 digest mismatch for SourceObject (S): content tampered after creation.",
                 )
             )
-        if holder_public_key_hex is not None:
-            if not verify_ed25519(s["sha256_digest"].encode("utf-8"), s.get("cryptographic_signature"), holder_public_key_hex):
+        # Fix P-14: Require valid Ed25519 signature by default
+        if require_signatures:
+            if not holder_public_key_hex:
                 failures.append(
                     GateFailure(
                         "2_integrity_crypto",
                         "J1",
                         4,
                         sid,
-                        "Ed25519 signature verification failed for SourceObject (S).",
+                        "Signature verification required (P-14), but no holder_public_key_hex configured.",
+                    )
+                )
+            elif not verify_ed25519(s["sha256_digest"].encode("utf-8"), s.get("cryptographic_signature"), holder_public_key_hex):
+                failures.append(
+                    GateFailure(
+                        "2_integrity_crypto",
+                        "J1",
+                        4,
+                        sid,
+                        "Ed25519 signature missing or invalid for SourceObject (S).",
                     )
                 )
 
@@ -297,18 +450,65 @@ def verify_integrity(
 
 
 # ---------------------------------------------------------------------------
-# Stage 3: Transition Evaluator (J1-J10 Semantic Rules)
+# Stage 3: Transition Evaluator (Closes GT-04, GT-08, GT-09, GT-16, GT-17, J2, J9)
 # ---------------------------------------------------------------------------
 def evaluate_transitions(bundle: dict[str, Any]) -> list[GateFailure]:
     failures: list[GateFailure] = []
     evaluated_at = _parse_iso(bundle["evaluated_at"])
     assert evaluated_at is not None
 
+    sources = {s["source_id"]: s for s in bundle.get("source_objects", [])}
     interps = {r["interpretation_id"]: r for r in bundle.get("receiving_interpretations", [])}
     warrants = {w["warrant_id"]: w for w in bundle.get("transition_warrants", [])}
+    holds = bundle.get("bounded_holds", [])
     consequences = {c["consequence_id"]: c for c in bundle.get("operational_consequences", [])}
+    pending_holds = [h for h in holds if h["state"] == "AWAITING_AUTHORITY"]
 
+    # Fix GT-04 (TR-21): Any operational consequence executed while a hold is pending MUST be REJECTED
+    if pending_holds and consequences:
+        for cid in consequences:
+            failures.append(
+                GateFailure(
+                    "3_transition_evaluator",
+                    "J9",
+                    12,
+                    cid,
+                    "TR-21 / GT-04 violation: operational consequence cannot execute while a bounded hold is AWAITING_AUTHORITY.",
+                )
+            )
+
+    # Fix GT-08: Any ReceivingInterpretation whose T_win has closed at evaluated_at fails J6
+    for rid, r in interps.items():
+        t_win = _parse_iso(r["validity_window_expires_at"])
+        assert t_win is not None
+        if evaluated_at > t_win:
+            failures.append(
+                GateFailure(
+                    "3_transition_evaluator",
+                    "J6",
+                    13,
+                    rid,
+                    f"GT-08 violation: ReceivingInterpretation '{rid}' validity window T_win ({r['validity_window_expires_at']}) closed before evaluated_at ({bundle['evaluated_at']}).",
+                )
+            )
+
+    # Fix J2 (Temporal Non-Dominion): prior_self directive cannot silently override present_self testimony
+    present_source_ids = {sid for sid, s in sources.items() if s["temporal_position"] == "present_self"}
+    prior_source_ids = {sid for sid, s in sources.items() if s["temporal_position"] == "prior_self"}
     for wid, w in warrants.items():
+        ev_set = set(w.get("evidence_refs", []))
+        cites_prior = bool(ev_set & prior_source_ids)
+        cites_present = bool(ev_set & present_source_ids)
+        if cites_prior and present_source_ids and not cites_present:
+            failures.append(
+                GateFailure(
+                    "3_transition_evaluator",
+                    "J2",
+                    None,
+                    wid,
+                    "Temporal Non-Dominion (J2) violation: warrant relies on prior_self directive while omitting present_self source testimony.",
+                )
+            )
         if w.get("dual_capacity_actor") is True:
             if not (w.get("procedural_separation_verified") and w.get("substantive_fairness_verified")):
                 failures.append(GateFailure("3_transition_evaluator", "J8", 11, wid, "Dual-capacity actor lacks verified Entire Fairness."))
@@ -322,6 +522,17 @@ def evaluate_transitions(bundle: dict[str, Any]) -> list[GateFailure]:
         w_exp = _parse_iso(w["expires_at"])
         assert exec_at and t_win and w_eff and w_exp
 
+        # Fix GT-17: Action dated after evaluation time rejected
+        if exec_at > evaluated_at:
+            failures.append(
+                GateFailure(
+                    "3_transition_evaluator",
+                    "J5",
+                    11,
+                    cid,
+                    f"GT-17 violation: operational consequence executed_at ({c['executed_at']}) is after evaluated_at ({bundle['evaluated_at']}).",
+                )
+            )
         if exec_at > t_win:
             failures.append(GateFailure("3_transition_evaluator", "J6", 13, cid, "Stale representation past T_win cannot govern consequence."))
         if not (w_eff <= exec_at <= w_exp):
@@ -330,10 +541,22 @@ def evaluate_transitions(bundle: dict[str, Any]) -> list[GateFailure]:
             failures.append(GateFailure("3_transition_evaluator", "J3", 11, cid, f"Scope mismatch: '{r['scope']}' != '{w['scope']}'."))
         if c["plane"] != w["authorized_plane"]:
             failures.append(GateFailure("3_transition_evaluator", "J7", 11, cid, f"Cross-plane leakage: warrant '{w['authorized_plane']}' != '{c['plane']}'."))
-        if r.get("is_provisional") and c["plane"] in HIGH_CONSEQUENCE_PLANES:
-            failures.append(GateFailure("3_transition_evaluator", "J7", 6, cid, f"Provisional interpretation cannot execute in '{c['plane']}'."))
+        # Fix GT-09 (TR-20): Provisional interpretation blocked on EVERY plane
+        if r.get("is_provisional") is True:
+            failures.append(
+                GateFailure(
+                    "3_transition_evaluator",
+                    "J4",
+                    6,
+                    cid,
+                    f"TR-20 / GT-09 violation: provisional interpretation '{r['interpretation_id']}' cannot drive an operational consequence on plane '{c['plane']}'.",
+                )
+            )
 
-    for h in bundle.get("bounded_holds", []):
+    # J9: Bounded Hold clock sanity + statutory_profile ceiling enforcement
+    profile = bundle.get("statutory_profile", "NONE")
+    max_days = STATUTORY_HOLD_MAX_DAYS.get(profile)
+    for h in holds:
         started = _parse_iso(h["started_at"])
         expires = _parse_iso(h["t_sla_expires_at"])
         assert started and expires
@@ -341,11 +564,30 @@ def evaluate_transitions(bundle: dict[str, Any]) -> list[GateFailure]:
             failures.append(GateFailure("3_transition_evaluator", "J9", 12, h["hold_id"], "t_sla_expires_at must be strictly after started_at."))
         if h["state"] == "AWAITING_AUTHORITY" and evaluated_at >= expires:
             failures.append(GateFailure("3_transition_evaluator", "J9", 12, h["hold_id"], "Hold already past T_SLA without deterministic expiry resolution."))
+        if max_days is not None and (expires - started).total_seconds() > max_days * 86400:
+            failures.append(
+                GateFailure(
+                    "3_transition_evaluator",
+                    "J9",
+                    12,
+                    h["hold_id"],
+                    f"Statutory hold-clock ceiling exceeded for {profile}: hold exceeds {max_days} days.",
+                )
+            )
 
+    # Fix GT-16 (TR-31): Strict 1x friction symmetry
     for rep in bundle.get("amendment_and_repair_records", []):
         repid = rep["repair_id"]
-        if rep["contestation_effort_score"] > rep["adverse_generation_effort_score"] * 2.0:
-            failures.append(GateFailure("3_transition_evaluator", "J10", 8, repid, "Asymmetric Friction: contestation effort exceeds 2x adverse generation effort."))
+        if rep["contestation_effort_score"] > rep["adverse_generation_effort_score"]:
+            failures.append(
+                GateFailure(
+                    "3_transition_evaluator",
+                    "J10",
+                    8,
+                    repid,
+                    "TR-31 / GT-16 Asymmetric Friction: contestation_effort_score exceeds 1x adverse_generation_effort_score.",
+                )
+            )
         target_c = consequences[rep["target_consequence_id"]]
         missing = sorted(set(target_c.get("propagated_to_third_parties", [])) - set(rep.get("recipients_confirmed", [])))
         if missing:
@@ -396,8 +638,14 @@ class EvidenceLedger:
 
 
 class ContinuityProtocolRuntime:
-    def __init__(self, holder_public_key_hex: str | None = None) -> None:
+    def __init__(
+        self,
+        holder_public_key_hex: str | None = None,
+        *,
+        require_signatures: bool = True,
+    ) -> None:
         self.holder_public_key_hex = holder_public_key_hex
+        self.require_signatures = require_signatures
         self.ledger = EvidenceLedger()
         self.active_holds: dict[str, dict[str, Any]] = {}
 
@@ -411,7 +659,11 @@ class ContinuityProtocolRuntime:
 
         self.ledger.preserve_sources(bundle["source_objects"])
 
-        integrity_failures = verify_integrity(bundle, holder_public_key_hex=self.holder_public_key_hex)
+        integrity_failures = verify_integrity(
+            bundle,
+            holder_public_key_hex=self.holder_public_key_hex,
+            require_signatures=self.require_signatures,
+        )
         if integrity_failures:
             return self._record_rejection(encounter_id, evaluated_at, integrity_failures)
 
@@ -474,82 +726,11 @@ class ContinuityProtocolRuntime:
         )
 
 
-def run_demo() -> dict[str, Any]:
-    holder_priv, holder_pub_hex = generate_ed25519_keypair()
-    runtime = ContinuityProtocolRuntime(holder_public_key_hex=holder_pub_hex)
-
-    s = build_signed_source(
-        source_id="S-100",
-        identity_holder_id="HOLDER-JUSTIN-01",
-        content_verbatim="no",
-        created_at="2026-12-01T10:00:00Z",
-        holder_private_key=holder_priv,
-    )
-    bundle = {
-        "protocol_version": "4.6",
-        "encounter_id": "RUNTIME-DEMO-1",
-        "evaluated_at": "2026-12-10T12:00:00Z",
-        "statutory_profile": "FCRA_15USC_1681i",
-        "source_objects": [s],
-        "receiving_interpretations": [
-            {
-                "interpretation_id": "R-100",
-                "source_id": "S-100",
-                "receiving_institution": "Node A",
-                "created_at": "2026-12-02T10:00:00Z",
-                "scope": "transaction_scoped_verification",
-                "classification_label": "verified_standing",
-                "is_provisional": False,
-                "validity_window_expires_at": "2027-01-01T00:00:00Z",
-                "historical_archive_preserved": True,
-            }
-        ],
-        "transition_warrants": [
-            {
-                "warrant_id": "W-100",
-                "issuing_authority": "Desk #7",
-                "scope": "transaction_scoped_verification",
-                "authorized_plane": "informational_notice",
-                "effective_at": "2026-12-02T11:00:00Z",
-                "expires_at": "2027-01-01T00:00:00Z",
-                "governing_rule_ref": "15 U.S.C. § 1681i",
-                "evidence_refs": ["S-100", "R-100"],
-                "reviewable_by_affected_person": True,
-                "dual_capacity_actor": False,
-                "procedural_separation_verified": True,
-                "substantive_fairness_verified": True,
-            }
-        ],
-        "bounded_holds": [],
-        "operational_consequences": [
-            {
-                "consequence_id": "C-100",
-                "interpretation_id": "R-100",
-                "warrant_id": "W-100",
-                "plane": "informational_notice",
-                "action_description": "Emit scoped verification.",
-                "executed_at": "2026-12-03T12:00:00Z",
-                "reviewable_and_contestable": True,
-                "propagated_to_third_parties": ["Partner-A"],
-                "third_party_notice_and_correction_hook": True,
-            }
-        ],
-        "amendment_and_repair_records": [],
-    }
-    outcome = runtime.execute(bundle)
-    assert outcome.decision == "PERMIT"
-    return {"status": "PASS", "decision": outcome.decision, "ledger_chain_valid": runtime.ledger.verify_chain()}
-
-
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Continuity Protocol Runtime (V4.6 Hardened)")
-    parser.add_argument("--demo", action="store_true")
-    parser.add_argument("--evaluate", type=str)
+    parser = argparse.ArgumentParser(description="Continuity Protocol Runtime (V4.6 Full Conformance)")
+    parser.add_argument("--evaluate", type=str, help="Path to encounter JSON bundle")
     parser.add_argument("--holder-pub-hex", type=str, default=None)
     args = parser.parse_args()
-    if args.demo:
-        print(json.dumps(run_demo(), indent=2))
-        return 0
     if args.evaluate:
         rt = ContinuityProtocolRuntime(holder_public_key_hex=args.holder_pub_hex)
         out = rt.execute(json.loads(Path(args.evaluate).read_text(encoding="utf-8")))

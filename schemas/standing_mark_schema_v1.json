@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://continuity-of-identity.org/schemas/standing-mark/v1/standing-mark.schema.json",
-  "title": "Standing Mark — Verifiable Decision Integrity Attestation Schema (v1.0, Grounded in Continuity of Identity V4.6)",
-  "description": "Strict machine-readable contract for a Standing Mark: a cryptographically signed, transaction-scoped, time-bounded (T_win), revocable attestation proving an encounter satisfied Decision Integrity under the Continuity Protocol Runtime (V4.6), without exposing raw SourceObject (S) content.",
+  "title": "Standing Mark — Verifiable Decision Integrity Attestation Schema (v1.1, Grounded in Continuity of Identity V4.6)",
+  "description": "Strict machine-readable contract for a Standing Mark: an Ed25519-signed, transaction-scoped, time-bounded (T_win & warrant-capped), revocable attestation with conditional hold_terms binding (fixes P-10) and salted source commitments (fixes P-09).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -18,41 +18,21 @@
     "expires_at",
     "decision_integrity",
     "commitments",
+    "hold_terms",
     "non_enlargement_notice",
     "signature"
   ],
   "properties": {
-    "standing_mark_version": {
-      "type": "string",
-      "const": "1.0"
-    },
-    "foundation_protocol_version": {
-      "type": "string",
-      "const": "4.6"
-    },
-    "mark_id": {
-      "type": "string",
-      "minLength": 1
-    },
+    "standing_mark_version": { "type": "string", "const": "1.0" },
+    "foundation_protocol_version": { "type": "string", "const": "4.6" },
+    "mark_id": { "type": "string", "minLength": 1 },
     "status": {
       "type": "string",
-      "enum": ["ACTIVE_VERIFIED", "BOUNDED_HOLD_PENDING"],
-      "description": "ACTIVE_VERIFIED confirms cleared Decision Integrity; BOUNDED_HOLD_PENDING confirms a finite, collateral-frozen J9 hold."
+      "enum": ["ACTIVE_VERIFIED", "BOUNDED_HOLD_PENDING"]
     },
-    "issuer_id": {
-      "type": "string",
-      "minLength": 1,
-      "description": "Entity or runtime node issuing the Standing Mark (e.g., 'WHP-Runtime-Node-1')."
-    },
-    "encounter_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "authorized_scope": {
-      "type": "string",
-      "minLength": 1,
-      "description": "Exact procedural scope bound to this Standing Mark (J3). Reuse outside this scope fails verification."
-    },
+    "issuer_id": { "type": "string", "minLength": 1 },
+    "encounter_id": { "type": "string", "minLength": 1 },
+    "authorized_scope": { "type": "string", "minLength": 1 },
     "authorized_plane": {
       "type": "string",
       "enum": [
@@ -61,22 +41,11 @@
         "payment_instruction",
         "asset_transfer",
         "enforcement"
-      ],
-      "description": "Exact isolated execution plane authorized for this Standing Mark (J7)."
+      ]
     },
-    "issued_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "expires_at": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Mandatory finite T_win expiration clock (J6). Mark loses all operational force after this timestamp."
-    },
-    "supersedes_mark_id": {
-      "type": ["string", "null"],
-      "description": "Optional prior mark_id superseded by this amended mark (J2, J10)."
-    },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "supersedes_mark_id": { "type": ["string", "null"] },
     "decision_integrity": {
       "type": "object",
       "additionalProperties": false,
@@ -110,35 +79,23 @@
     "commitments": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Zero-leakage cryptographic commitments anchoring the mark to the runtime Evidence Ledger without exposing raw SourceObject (S) prose.",
-      "required": [
-        "source_digests",
-        "warrant_ids",
-        "ledger_entry_hash"
-      ],
+      "required": ["source_digests", "warrant_ids", "ledger_entry_hash"],
       "properties": {
         "source_digests": {
           "type": "array",
           "minItems": 1,
-          "items": {
-            "type": "string",
-            "pattern": "^[a-fA-F0-9]{64}$"
-          }
+          "items": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
         },
         "warrant_ids": {
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
         },
-        "ledger_entry_hash": {
-          "type": "string",
-          "pattern": "^[a-fA-F0-9]{64}$"
-        }
+        "ledger_entry_hash": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
       }
     },
     "hold_terms": {
       "type": ["object", "null"],
       "additionalProperties": false,
-      "description": "Populated only when status is BOUNDED_HOLD_PENDING (J9).",
       "required": [
         "hold_id",
         "missing_warrant_plain_language",
@@ -163,8 +120,31 @@
     },
     "signature": {
       "type": "string",
-      "minLength": 16,
-      "description": "Detached cryptographic signature over the canonical mark payload (excluding the signature field)."
+      "pattern": "^ed25519:[a-fA-F0-9]{128}$"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "BOUNDED_HOLD_PENDING" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "hold_terms": { "type": "object" },
+          "decision_integrity": {
+            "properties": { "verdict": { "const": "INTEGRITY_HELD_AWAITING_AUTHORITY" } }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "hold_terms": { "type": "null" },
+          "decision_integrity": {
+            "properties": { "verdict": { "const": "INTEGRITY_VERIFIED" } }
+          }
+        }
+      }
+    }
+  ]
 }

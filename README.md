@@ -76,4 +76,4 @@ python3 standing_mark/standing_mark_engine.py --demo
 python3 standing_mark/run_standing_mark_tests.py --check
 ```
 
-Results: schemas 35/35, runtime gate 14/19 conforms, probes 7/17 hold. P-01, P-02 and P-09 are closed. The open items are in [`standing_mark/REPORT.md`](standing_mark/REPORT.md).
+The engine finds `runtime/` from the repo root by itself; no shim. Results (Commit 3): schemas 35/35, runtime gate 18/19 conforms, probes 17/17 hold. The one deviation (GT-09) is an invariant label: the runtime rejects correctly but tags TR-20 as J4 where the spec says J6. Details in [`standing_mark/REPORT.md`](standing_mark/REPORT.md).
