@@ -92,3 +92,5 @@ issuance, pay-per-call in USDC on Base Mainnet (`eip155:8453`):
 
 See `LICENSE` and `COMMERCIAL_LICENSING.md` for the dual AGPL-3.0 /
 self-serve commercial model.
+
+> License boundary: `guard/` (Standing Mark Guard client packages) is **MIT-licensed** (see `guard/LICENSE`); the conformance engine and reference stack remain dual AGPL-3.0 / self-serve commercial (root `LICENSE`).
