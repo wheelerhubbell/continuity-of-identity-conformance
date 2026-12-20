@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "whp-standing-mark"
 version = "1.0.0"
 description = "1-line offline Ed25519 Standing Mark guard for AI agent wallets and x402 APIs (Continuity Protocol V4.6)."
-readme = "../README.md"
+readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = ["cryptography>=41.0.0"]
