@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://continuity-of-identity.org/schemas/v4.6/continuity-protocol.schema.json",
   "title": "The Continuity of Identity — Class C Operational Protocol Schema (Version 4.6, Strict Intake)",
-  "description": "Strict structural JSON Schema for V4.6 operational intake. Enforces non-null Transition Warrants (J5), non-indefinite Bounded Holds with mandatory collateral freeze and expiry actions (J9), mandatory T_win expiration windows (J6), immutable Source Objects (J1, J4), and strict plane enums (J7). Cryptographic verification, referential integrity, and runtime state transitions are enforced by the Continuity Protocol Runtime.",
+  "description": "Strict structural JSON Schema for V4.6 operational intake. Enforces non-null Transition Warrants (J5), non-indefinite Bounded Holds with mandatory collateral freeze and expiry actions (J9), mandatory T_win expiration windows (J6), immutable salted Source Objects (J1, J4), and strict plane enums (J7).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -15,18 +15,9 @@
     "operational_consequences"
   ],
   "properties": {
-    "protocol_version": {
-      "type": "string",
-      "const": "4.6"
-    },
-    "encounter_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "evaluated_at": {
-      "type": "string",
-      "format": "date-time"
-    },
+    "protocol_version": { "type": "string", "const": "4.6" },
+    "encounter_id": { "type": "string", "minLength": 1 },
+    "evaluated_at": { "type": "string", "format": "date-time" },
     "statutory_profile": {
       "type": "string",
       "enum": [
@@ -48,45 +39,27 @@
     "source_objects": {
       "type": "array",
       "minItems": 1,
-      "description": "Layer S: Immutable first-person statements, records, or identity states originating with the continuing person (J1, J4).",
-      "items": {
-        "$ref": "#/$defs/SourceObject"
-      }
+      "items": { "$ref": "#/$defs/SourceObject" }
     },
     "receiving_interpretations": {
       "type": "array",
-      "description": "Layer R: Provenance-tagged, time-bounded institutional interpretations kept strictly separate from S (J3, J4, J6).",
-      "items": {
-        "$ref": "#/$defs/ReceivingInterpretation"
-      }
+      "items": { "$ref": "#/$defs/ReceivingInterpretation" }
     },
     "transition_warrants": {
       "type": "array",
-      "description": "Explicit, reviewable warrants authorizing any governed status change (J5, J8).",
-      "items": {
-        "$ref": "#/$defs/TransitionWarrant"
-      }
+      "items": { "$ref": "#/$defs/TransitionWarrant" }
     },
     "bounded_holds": {
       "type": "array",
-      "description": "Fail-closed pending holds governed by finite SLA clocks, collateral freeze, and deterministic expiry actions (J9).",
-      "items": {
-        "$ref": "#/$defs/BoundedHold"
-      }
+      "items": { "$ref": "#/$defs/BoundedHold" }
     },
     "operational_consequences": {
       "type": "array",
-      "description": "Layer C: Reviewable, plane-isolated institutional actions relying on R and backed by a non-null TransitionWarrant (J4, J5, J7).",
-      "items": {
-        "$ref": "#/$defs/OperationalConsequence"
-      }
+      "items": { "$ref": "#/$defs/OperationalConsequence" }
     },
     "amendment_and_repair_records": {
       "type": "array",
-      "description": "Contestation, correction, and symmetric downstream propagation records (J10).",
-      "items": {
-        "$ref": "#/$defs/AmendmentAndRepairRecord"
-      }
+      "items": { "$ref": "#/$defs/AmendmentAndRepairRecord" }
     }
   },
   "$defs": {
@@ -99,6 +72,7 @@
         "temporal_position",
         "created_at",
         "content_verbatim",
+        "commitment_salt",
         "sha256_digest",
         "immutable"
       ],
@@ -111,19 +85,20 @@
         },
         "created_at": { "type": "string", "format": "date-time" },
         "content_verbatim": { "type": "string", "minLength": 1 },
+        "commitment_salt": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "description": "256-bit random per-source salt (kept private, never emitted in Standing Marks) preventing dictionary preimage recovery (P-09)."
+        },
         "sha256_digest": {
           "type": "string",
           "pattern": "^[a-fA-F0-9]{64}$"
         },
         "cryptographic_signature": {
           "type": ["string", "null"],
-          "description": "Detached cryptographic signature verified by the runtime integrity layer."
+          "description": "Detached Ed25519 signature ('ed25519:<hex>') verified against the identity holder's public key."
         },
-        "immutable": {
-          "type": "boolean",
-          "const": true,
-          "description": "Reception never mutates S (Definition 1, J4)."
-        }
+        "immutable": { "type": "boolean", "const": true }
       }
     },
     "ReceivingInterpretation": {
@@ -148,16 +123,8 @@
         "scope": { "type": "string", "minLength": 1 },
         "classification_label": { "type": "string", "minLength": 1 },
         "is_provisional": { "type": "boolean" },
-        "validity_window_expires_at": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Mandatory explicit T_win separating historical archive from active governing force (J6)."
-        },
-        "historical_archive_preserved": {
-          "type": "boolean",
-          "const": true,
-          "description": "Historical occurrence cannot be retroactively erased (J2, J6)."
-        }
+        "validity_window_expires_at": { "type": "string", "format": "date-time" },
+        "historical_archive_preserved": { "type": "boolean", "const": true }
       }
     },
     "TransitionWarrant": {
@@ -199,10 +166,7 @@
           "minItems": 1,
           "items": { "type": "string", "minLength": 1 }
         },
-        "reviewable_by_affected_person": {
-          "type": "boolean",
-          "const": true
-        },
+        "reviewable_by_affected_person": { "type": "boolean", "const": true },
         "dual_capacity_actor": { "type": "boolean" },
         "procedural_separation_verified": { "type": "boolean" },
         "substantive_fairness_verified": { "type": "boolean" }
@@ -224,29 +188,15 @@
         "hold_id": { "type": "string", "minLength": 1 },
         "state": {
           "type": "string",
-          "enum": ["AWAITING_AUTHORITY", "RELEASED", "ESCALATED"],
-          "description": "Indefinite pending states are structurally forbidden under J9."
+          "enum": ["AWAITING_AUTHORITY", "RELEASED", "ESCALATED"]
         },
-        "missing_warrant_plain_language": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Exact missing warrant or verification item stated in plain language (J9)."
-        },
+        "missing_warrant_plain_language": { "type": "string", "minLength": 1 },
         "started_at": { "type": "string", "format": "date-time" },
-        "t_sla_expires_at": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Mandatory finite SLA clock; null expiry is structurally forbidden under J9."
-        },
-        "collateral_propagation_frozen": {
-          "type": "boolean",
-          "const": true,
-          "description": "Adverse collateral propagation must remain frozen while pending (J9)."
-        },
+        "t_sla_expires_at": { "type": "string", "format": "date-time" },
+        "collateral_propagation_frozen": { "type": "boolean", "const": true },
         "on_expiry_action": {
           "type": "string",
-          "enum": ["auto_release", "deterministic_escalation"],
-          "description": "Mandatory deterministic outcome upon T_SLA expiration (J9)."
+          "enum": ["auto_release", "deterministic_escalation"]
         }
       }
     },
@@ -267,11 +217,7 @@
       "properties": {
         "consequence_id": { "type": "string", "minLength": 1 },
         "interpretation_id": { "type": "string", "minLength": 1 },
-        "warrant_id": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Mandatory non-null reference to an explicit TransitionWarrant (J5)."
-        },
+        "warrant_id": { "type": "string", "minLength": 1 },
         "plane": {
           "type": "string",
           "enum": [
@@ -284,18 +230,12 @@
         },
         "action_description": { "type": "string", "minLength": 1 },
         "executed_at": { "type": "string", "format": "date-time" },
-        "reviewable_and_contestable": {
-          "type": "boolean",
-          "const": true
-        },
+        "reviewable_and_contestable": { "type": "boolean", "const": true },
         "propagated_to_third_parties": {
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
         },
-        "third_party_notice_and_correction_hook": {
-          "type": "boolean",
-          "const": true
-        }
+        "third_party_notice_and_correction_hook": { "type": "boolean", "const": true }
       }
     },
     "AmendmentAndRepairRecord": {
@@ -313,11 +253,7 @@
       "properties": {
         "repair_id": { "type": "string", "minLength": 1 },
         "target_consequence_id": { "type": "string", "minLength": 1 },
-        "repair_owner": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Named accountable owner able to execute repair (prevents Mode 14)."
-        },
+        "repair_owner": { "type": "string", "minLength": 1 },
         "adverse_generation_effort_score": { "type": "number", "minimum": 0 },
         "contestation_effort_score": { "type": "number", "minimum": 0 },
         "recipients_notified": {

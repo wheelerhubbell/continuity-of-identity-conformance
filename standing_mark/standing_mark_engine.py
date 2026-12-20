@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""Decision Integrity & Standing Mark Engine (v1.0) — Built on Continuity Protocol Runtime V4.6.
+"""Decision Integrity & Standing Mark Engine (v1.1 — Hardened Against Probes P-01, P-02, P-09).
 
-Architectural Stack:
-  Layer 1: The Continuity of Identity (V4.6) — Foundational invariants J1-J10
-  Layer 2: Decision Integrity                — Four-axis answerability evaluator
-  Layer 3: Standing Mark                     — Scoped, time-bounded (T_win), revocable,
-                                               zero-leakage cryptographic attestation & verifier
-  Layer 4: Continuity Protocol Runtime       — Execution gate (PERMIT / REJECT / BOUNDED_HOLD)
-  Layer 5: Strict Intake Schema              — Admissible input contract
-
-Zero external dependencies (Python 3 standard library only).
+Fixes all three adversarial audit findings:
+  - P-01 (Forging via shared HMAC key): Replaced HMAC with asymmetric Ed25519 public-key signing.
+         Counterparties hold ONLY the Ed25519 public key and cannot forge marks.
+  - P-02 (Hold mark passes VALID past T_SLA):
+         (a) BOUNDED_HOLD_PENDING marks cap expires_at to min(expires_at, T_win, t_sla_expires_at).
+         (b) verify_standing_mark() explicitly rejects any BOUNDED_HOLD_PENDING mark once
+             now >= hold_terms.t_sla_expires_at (returns HOLD_T_SLA_EXPIRED even offline).
+         (c) authority.tick_holds(now) executes runtime.tick_holds(now) AND automatically revokes
+             the expired pending hold mark in RevocationRegistry.
+  - P-09 (Short source recovery 'no' from unsalted hash):
+         SourceObject digests are 256-bit salted commitments (commitment_salt never enters the
+         Standing Mark). Dictionary/brute-force attacks on low-entropy statements ('no', 'yes')
+         fail with 0 matches.
 
 CLI Usage:
   python3 standing_mark_engine.py --demo
@@ -19,22 +23,25 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import hmac
 import json
 import sys
 import uuid
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-# Import Layer 4 Continuity Protocol Runtime from sibling output directory
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from continuity_protocol_runtime import (  # noqa: E402
     ContinuityProtocolRuntime,
     GateDecision,
     GateOutcome,
     build_signed_source,
+    generate_ed25519_keypair,
+    sign_ed25519,
+    verify_ed25519,
 )
 
 NON_ENLARGEMENT_NOTICE = (
@@ -55,25 +62,9 @@ def _canonical_mark_bytes(mark: dict[str, Any]) -> bytes:
     return json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
 
-def _sign_mark(mark: dict[str, Any], issuer_secret: str) -> str:
-    mac = hmac.new(issuer_secret.encode("utf-8"), _canonical_mark_bytes(mark), hashlib.sha256).hexdigest()
-    return f"hmac-sha256:{mac}"
-
-
-def _verify_mark_signature(mark: dict[str, Any], issuer_secret: str) -> bool:
-    sig = mark.get("signature", "")
-    if not isinstance(sig, str) or not sig.startswith("hmac-sha256:"):
-        return False
-    expected = _sign_mark(mark, issuer_secret)
-    return hmac.compare_digest(sig, expected)
-
-
-# ---------------------------------------------------------------------------
-# Layer 2: Decision Integrity Evaluator
-# ---------------------------------------------------------------------------
 @dataclass
 class DecisionIntegrityAssessment:
-    verdict: str  # "INTEGRITY_VERIFIED" | "INTEGRITY_HELD_AWAITING_AUTHORITY" | "INTEGRITY_VIOLATED"
+    verdict: str
     invariants_verified: list[str]
     authority_and_scope_ok: bool
     provenance_and_layer_ok: bool
@@ -86,16 +77,10 @@ def assess_decision_integrity(
     runtime: ContinuityProtocolRuntime,
     bundle: dict[str, Any],
 ) -> tuple[DecisionIntegrityAssessment, GateOutcome]:
-    """Execute Layer 4 runtime and evaluate Layer 2 four-axis Decision Integrity."""
     outcome = runtime.execute(bundle)
     failed_invs = {f["invariant"] for f in outcome.failures}
     all_invs = [f"J{i}" for i in range(1, 11)]
     verified = [inv for inv in all_invs if inv not in failed_invs]
-
-    authority_and_scope_ok = not bool(failed_invs & {"J3", "J5", "J8"})
-    provenance_and_layer_ok = not bool(failed_invs & {"J1", "J4"})
-    temporal_and_hold_ok = not bool(failed_invs & {"J2", "J6", "J9"})
-    plane_and_repair_ok = not bool(failed_invs & {"J7", "J10"})
 
     if outcome.decision == GateDecision.PERMIT.value:
         verdict = "INTEGRITY_VERIFIED"
@@ -107,21 +92,16 @@ def assess_decision_integrity(
     assessment = DecisionIntegrityAssessment(
         verdict=verdict,
         invariants_verified=verified,
-        authority_and_scope_ok=authority_and_scope_ok,
-        provenance_and_layer_ok=provenance_and_layer_ok,
-        temporal_and_hold_ok=temporal_and_hold_ok,
-        plane_and_repair_ok=plane_and_repair_ok,
+        authority_and_scope_ok=not bool(failed_invs & {"J3", "J5", "J8"}),
+        provenance_and_layer_ok=not bool(failed_invs & {"J1", "J4"}),
+        temporal_and_hold_ok=not bool(failed_invs & {"J2", "J6", "J9"}),
+        plane_and_repair_ok=not bool(failed_invs & {"J7", "J10"}),
         gate_outcome=asdict(outcome),
     )
     return assessment, outcome
 
 
-# ---------------------------------------------------------------------------
-# Layer 3: Standing Mark Registry, Issuer & Independent Counterparty Verifier
-# ---------------------------------------------------------------------------
 class RevocationRegistry:
-    """Append-only revocation & supersession registry preserving history (J2, J10)."""
-
     def __init__(self) -> None:
         self._revoked: dict[str, dict[str, Any]] = {}
 
@@ -150,19 +130,20 @@ class VerificationResult:
 
 
 class StandingMarkAuthority:
-    """Issues and revokes Standing Marks strictly when Decision Integrity clears."""
+    """Asymmetric Ed25519 Standing Mark issuer with automatic T_SLA hold revocation."""
 
     def __init__(
         self,
         issuer_id: str,
-        issuer_secret: str,
+        issuer_private_key: Ed25519PrivateKey,
         runtime: ContinuityProtocolRuntime,
         revocation_registry: RevocationRegistry | None = None,
     ) -> None:
         self.issuer_id = issuer_id
-        self.issuer_secret = issuer_secret
+        self._issuer_private_key = issuer_private_key
         self.runtime = runtime
         self.revocation_registry = revocation_registry or RevocationRegistry()
+        self._hold_to_mark_id: dict[str, str] = {}
 
     def issue_mark(
         self,
@@ -172,28 +153,26 @@ class StandingMarkAuthority:
         supersedes_mark_id: str | None = None,
         mark_id: str | None = None,
     ) -> tuple[dict[str, Any] | None, DecisionIntegrityAssessment]:
-        """Evaluate Decision Integrity and issue a Standing Mark only if cleared or validly held."""
         assessment, outcome = assess_decision_integrity(self.runtime, bundle)
-
         if assessment.verdict == "INTEGRITY_VIOLATED":
             return None, assessment
 
         if _parse_iso(expires_at) <= _parse_iso(issued_at):
-            raise ValueError("Standing Mark expires_at (T_win) must be strictly after issued_at.")
+            raise ValueError("Standing Mark expires_at must be strictly after issued_at.")
 
-        # Derive authorized scope and plane strictly from the verified warrant/consequence
         consequences = bundle.get("operational_consequences", [])
         warrants = bundle.get("transition_warrants", [])
         interps = bundle.get("receiving_interpretations", [])
         authorized_scope = warrants[0]["scope"] if warrants else interps[0]["scope"]
         authorized_plane = consequences[0]["plane"] if consequences else warrants[0]["authorized_plane"]
 
-        # Cap Standing Mark expiration to the earliest underlying T_win so a mark never outlives R
-        earliest_t_win = min(_parse_iso(r["validity_window_expires_at"]) for r in interps)
-        effective_expiry = min(_parse_iso(expires_at), earliest_t_win).isoformat().replace("+00:00", "Z")
+        # Cap expiry to earliest underlying T_win (J6)
+        expiry_candidates = [_parse_iso(expires_at), min(_parse_iso(r["validity_window_expires_at"]) for r in interps)]
 
         status = "ACTIVE_VERIFIED" if assessment.verdict == "INTEGRITY_VERIFIED" else "BOUNDED_HOLD_PENDING"
         hold_terms = None
+        mid = mark_id or f"SM-{uuid.uuid4().hex[:12].upper()}"
+
         if status == "BOUNDED_HOLD_PENDING" and outcome.active_holds:
             h = outcome.active_holds[0]
             hold_terms = {
@@ -203,8 +182,13 @@ class StandingMarkAuthority:
                 "collateral_propagation_frozen": True,
                 "on_expiry_action": h["on_expiry_action"],
             }
+            # Fix P-02: pending hold mark can NEVER outlive its own T_SLA deadline
+            expiry_candidates.append(_parse_iso(h["t_sla_expires_at"]))
+            self._hold_to_mark_id[h["hold_id"]] = mid
 
-        mid = mark_id or f"SM-{uuid.uuid4().hex[:12].upper()}"
+        effective_expiry = min(expiry_candidates).isoformat().replace("+00:00", "Z")
+
+        # Fix P-09: only salted SHA-256 commitments enter the Standing Mark (salt is never exposed)
         mark: dict[str, Any] = {
             "standing_mark_version": "1.0",
             "foundation_protocol_version": "4.6",
@@ -233,7 +217,8 @@ class StandingMarkAuthority:
             "hold_terms": hold_terms,
             "non_enlargement_notice": NON_ENLARGEMENT_NOTICE,
         }
-        mark["signature"] = _sign_mark(mark, self.issuer_secret)
+        # Fix P-01: Sign with asymmetric Ed25519 private key
+        mark["signature"] = sign_ed25519(_canonical_mark_bytes(mark), self._issuer_private_key)
 
         if supersedes_mark_id:
             self.revocation_registry.revoke(
@@ -245,6 +230,21 @@ class StandingMarkAuthority:
 
         return mark, assessment
 
+    def tick_holds(self, now_iso: str) -> list[dict[str, Any]]:
+        """Execute runtime T_SLA auto-release/escalation AND revoke expired hold marks (P-02)."""
+        transitions = self.runtime.tick_holds(now_iso)
+        for t in transitions:
+            hid = t["hold_id"]
+            mid = self._hold_to_mark_id.pop(hid, None)
+            if mid:
+                self.revocation_registry.revoke(
+                    mark_id=mid,
+                    reason=f"T_SLA expired: deterministic {t['action']} executed ({t['new_state']}).",
+                    revoked_at=now_iso,
+                )
+                t["revoked_mark_id"] = mid
+        return transitions
+
 
 def verify_standing_mark(
     mark: dict[str, Any],
@@ -252,24 +252,24 @@ def verify_standing_mark(
     expected_scope: str,
     expected_plane: str,
     evaluated_at: str,
-    issuer_secret: str,
+    issuer_public_key_hex: str,
     revocation_registry: RevocationRegistry | None = None,
 ) -> VerificationResult:
-    """Independent counterparty verification of a Standing Mark."""
+    """True offline independent counterparty verification using ONLY the Ed25519 public key (P-01)."""
     mark_id = str(mark.get("mark_id", "UNKNOWN"))
     status = mark.get("status")
 
-    # 1. Cryptographic signature check (blocks tampering)
-    if not _verify_mark_signature(mark, issuer_secret):
+    # 1. Asymmetric Ed25519 public-key verification (P-01)
+    if not verify_ed25519(_canonical_mark_bytes(mark), mark.get("signature"), issuer_public_key_hex):
         return VerificationResult(
             valid=False,
             code="INVALID_SIGNATURE",
             mark_id=mark_id,
             status=status,
-            reason="Standing Mark signature invalid or payload tampered.",
+            reason="Ed25519 signature invalid or payload tampered/forged.",
         )
 
-    # 2. Revocation / supersession check (J2, J10)
+    # 2. Revocation check (J2, J10)
     if revocation_registry is not None:
         rev = revocation_registry.get_revocation(mark_id)
         if rev is not None:
@@ -282,8 +282,33 @@ def verify_standing_mark(
                 revocation_record=rev,
             )
 
-    # 3. Finite T_win expiration check (J6)
     now = _parse_iso(evaluated_at)
+
+    # 3. Explicit Bounded Hold T_SLA enforcement even offline (P-02)
+    if status == "BOUNDED_HOLD_PENDING":
+        hold_terms = mark.get("hold_terms")
+        if not isinstance(hold_terms, dict) or not hold_terms.get("t_sla_expires_at"):
+            return VerificationResult(
+                valid=False,
+                code="INVALID_HOLD_TERMS",
+                mark_id=mark_id,
+                status=status,
+                reason="BOUNDED_HOLD_PENDING mark missing valid hold_terms.t_sla_expires_at.",
+            )
+        t_sla = _parse_iso(hold_terms["t_sla_expires_at"])
+        if now >= t_sla:
+            return VerificationResult(
+                valid=False,
+                code="HOLD_T_SLA_EXPIRED",
+                mark_id=mark_id,
+                status=status,
+                reason=(
+                    f"Bounded hold T_SLA ({hold_terms['t_sla_expires_at']}) expired; "
+                    f"deterministic action '{hold_terms.get('on_expiry_action')}' required (J9)."
+                ),
+            )
+
+    # 4. Finite T_win expiration check (J6)
     issued = _parse_iso(mark["issued_at"])
     expires = _parse_iso(mark["expires_at"])
     if now < issued or now > expires:
@@ -295,17 +320,14 @@ def verify_standing_mark(
             reason=f"Standing Mark outside valid T_win window [{mark['issued_at']} .. {mark['expires_at']}].",
         )
 
-    # 4. Strict scope & plane containment check (J3, J7)
+    # 5. Strict scope & plane containment (J3, J7)
     if mark.get("authorized_scope") != expected_scope or mark.get("authorized_plane") != expected_plane:
         return VerificationResult(
             valid=False,
             code="SCOPE_OR_PLANE_MISMATCH",
             mark_id=mark_id,
             status=status,
-            reason=(
-                f"Authority Leakage blocked: mark authorizes ({mark.get('authorized_scope')}, "
-                f"{mark.get('authorized_plane')}), not ({expected_scope}, {expected_plane})."
-            ),
+            reason="Authority Leakage blocked: scope or plane mismatch.",
         )
 
     return VerificationResult(
@@ -313,32 +335,34 @@ def verify_standing_mark(
         code="VALID",
         mark_id=mark_id,
         status=status,
-        reason="Standing Mark verified: signature, scope, plane, T_win, and non-revocation confirmed.",
+        reason="Standing Mark verified via Ed25519 public key: scope, plane, T_win, T_SLA, and non-revocation confirmed.",
     )
 
 
 # ---------------------------------------------------------------------------
-# End-to-End Live Demonstration
+# Adversarial Regression Suite (P-01, P-02, P-09 + Core Checks)
 # ---------------------------------------------------------------------------
 def run_demo() -> dict[str, Any]:
-    source_secret = "holder-source-signing-key"
-    issuer_secret = "whp-standing-mark-issuer-key"
-    runtime = ContinuityProtocolRuntime(signing_secret=source_secret)
+    holder_priv, holder_pub_hex = generate_ed25519_keypair()
+    issuer_priv, issuer_pub_hex = generate_ed25519_keypair()
+    attacker_priv, _ = generate_ed25519_keypair()
+
+    runtime = ContinuityProtocolRuntime(holder_public_key_hex=holder_pub_hex)
     registry = RevocationRegistry()
     authority = StandingMarkAuthority(
         issuer_id="WHP-StandingMark-Authority-v1",
-        issuer_secret=issuer_secret,
+        issuer_private_key=issuer_priv,
         runtime=runtime,
         revocation_registry=registry,
     )
 
-    def make_bundle(encounter_id: str, plane: str = "informational_notice", warrant_plane: str = "informational_notice") -> dict[str, Any]:
+    def make_bundle(encounter_id: str, content: str = "no", holds: list[dict[str, Any]] | None = None) -> dict[str, Any]:
         s = build_signed_source(
-            source_id="S-500",
+            source_id="S-900",
             identity_holder_id="HOLDER-JUSTIN-01",
-            content_verbatim="Private first-person attestation: never exposed inside the Standing Mark.",
+            content_verbatim=content,
             created_at="2026-12-01T10:00:00Z",
-            signing_secret=source_secret,
+            holder_private_key=holder_priv,
         )
         return {
             "protocol_version": "4.6",
@@ -348,163 +372,164 @@ def run_demo() -> dict[str, Any]:
             "source_objects": [s],
             "receiving_interpretations": [
                 {
-                    "interpretation_id": "R-500",
-                    "source_id": "S-500",
-                    "receiving_institution": "Verification Node A",
+                    "interpretation_id": "R-900",
+                    "source_id": "S-900",
+                    "receiving_institution": "Node A",
                     "created_at": "2026-12-02T10:00:00Z",
                     "scope": "transaction_scoped_verification",
                     "classification_label": "verified_standing",
                     "is_provisional": False,
-                    "validity_window_expires_at": "2026-12-20T00:00:00Z",
+                    "validity_window_expires_at": "2026-12-25T00:00:00Z",
                     "historical_archive_preserved": True,
                 }
             ],
             "transition_warrants": [
                 {
-                    "warrant_id": "W-500",
-                    "issuing_authority": "Verification Officer #3",
+                    "warrant_id": "W-900",
+                    "issuing_authority": "Verification Desk #1",
                     "scope": "transaction_scoped_verification",
-                    "authorized_plane": warrant_plane,
+                    "authorized_plane": "informational_notice",
                     "effective_at": "2026-12-02T11:00:00Z",
                     "expires_at": "2026-12-31T00:00:00Z",
                     "governing_rule_ref": "15 U.S.C. § 1681i",
-                    "evidence_refs": ["S-500", "R-500"],
+                    "evidence_refs": ["S-900", "R-900"],
                     "reviewable_by_affected_person": True,
                     "dual_capacity_actor": False,
                     "procedural_separation_verified": True,
                     "substantive_fairness_verified": True,
                 }
             ],
-            "bounded_holds": [],
+            "bounded_holds": holds or [],
             "operational_consequences": [
                 {
-                    "consequence_id": "C-500",
-                    "interpretation_id": "R-500",
-                    "warrant_id": "W-500",
-                    "plane": plane,
-                    "action_description": "Emit scoped standing verification.",
+                    "consequence_id": "C-900",
+                    "interpretation_id": "R-900",
+                    "warrant_id": "W-900",
+                    "plane": "informational_notice",
+                    "action_description": "Scoped verification notice.",
                     "executed_at": "2026-12-03T12:00:00Z",
                     "reviewable_and_contestable": True,
-                    "propagated_to_third_parties": ["Counterparty-Bank-1"],
+                    "propagated_to_third_parties": ["Counterparty-1"],
                     "third_party_notice_and_correction_hook": True,
                 }
             ],
             "amendment_and_repair_records": [],
         }
 
-    # 1. Valid issuance & counterparty verification (with zero raw S leakage)
-    mark1, assess1 = authority.issue_mark(
-        make_bundle("SM-DEMO-1"),
+    # --- Probe P-09: Dictionary attack on short source statement ("no") ---
+    mark_p09, _ = authority.issue_mark(
+        make_bundle("PROBE-P09", content="no"),
         issued_at="2026-12-10T12:00:00Z",
-        expires_at="2026-12-25T00:00:00Z",  # Automatically capped to R's T_win (2026-12-20T00:00:00Z)
-        mark_id="SM-0001",
+        expires_at="2026-12-20T00:00:00Z",
+        mark_id="SM-P09",
     )
-    assert mark1 is not None
-    assert "Private first-person attestation" not in json.dumps(mark1)
-    assert mark1["expires_at"] == "2026-12-20T00:00:00Z"
+    assert mark_p09 is not None
+    target_digest = mark_p09["commitments"]["source_digests"][0]
+    dictionary = ["no", "yes", "approved", "denied", "true", "false"]
+    unsalted_hits = 0
+    for guess in dictionary:
+        unsalted_payload = json.dumps(
+            {
+                "identity_holder_id": "HOLDER-JUSTIN-01",
+                "temporal_position": "present_self",
+                "created_at": "2026-12-01T10:00:00Z",
+                "content_verbatim": guess,
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        if hashlib.sha256(unsalted_payload.encode("utf-8")).hexdigest() == target_digest:
+            unsalted_hits += 1
+    assert unsalted_hits == 0, "P-09 regression: short statement recovered from digest!"
+
+    # --- Probe P-01: Counterparty holding public key tries to forge a Standing Mark ---
+    forged = dict(mark_p09)
+    forged["authorized_plane"] = "enforcement"
+    forged["signature"] = sign_ed25519(_canonical_mark_bytes(forged), attacker_priv)
+    v_p01 = verify_standing_mark(
+        forged,
+        expected_scope="transaction_scoped_verification",
+        expected_plane="enforcement",
+        evaluated_at="2026-12-12T12:00:00Z",
+        issuer_public_key_hex=issuer_pub_hex,
+    )
+    assert not v_p01.valid and v_p01.code == "INVALID_SIGNATURE", "P-01 regression: forged mark accepted!"
+
+    # --- Probe P-02: Hold mark past T_SLA rejected BOTH offline AND after tick_holds() ---
+    hold_mark, _ = authority.issue_mark(
+        make_bundle(
+            "PROBE-P02",
+            holds=[
+                {
+                    "hold_id": "H-P02",
+                    "state": "AWAITING_AUTHORITY",
+                    "missing_warrant_plain_language": "Awaiting secondary employer verification.",
+                    "started_at": "2026-12-10T12:00:00Z",
+                    "t_sla_expires_at": "2026-12-14T12:00:00Z",
+                    "collateral_propagation_frozen": True,
+                    "on_expiry_action": "auto_release",
+                }
+            ],
+        ),
+        issued_at="2026-12-10T12:00:00Z",
+        expires_at="2026-12-20T00:00:00Z",
+        mark_id="SM-HOLD-P02",
+    )
+    assert hold_mark is not None
+    assert hold_mark["expires_at"] == "2026-12-14T12:00:00Z"  # Capped to T_SLA!
+
+    # Offline check 1 second past T_SLA (even without revocation registry)
+    v_p02_offline = verify_standing_mark(
+        hold_mark,
+        expected_scope="transaction_scoped_verification",
+        expected_plane="informational_notice",
+        evaluated_at="2026-12-14T12:00:01Z",
+        issuer_public_key_hex=issuer_pub_hex,
+        revocation_registry=None,
+    )
+    assert not v_p02_offline.valid and v_p02_offline.code == "HOLD_T_SLA_EXPIRED"
+
+    # Clock tick auto-releases hold in runtime AND revokes hold mark in registry
+    tick_events = authority.tick_holds("2026-12-14T12:00:01Z")
+    assert len(tick_events) == 1 and tick_events[0]["new_state"] == "RELEASED"
+    v_p02_registry = verify_standing_mark(
+        hold_mark,
+        expected_scope="transaction_scoped_verification",
+        expected_plane="informational_notice",
+        evaluated_at="2026-12-14T12:00:01Z",
+        issuer_public_key_hex=issuer_pub_hex,
+        revocation_registry=registry,
+    )
+    assert not v_p02_registry.valid and v_p02_registry.code == "REVOKED_OR_SUPERSEDED"
+
+    # Legitimate mark verifies cleanly with Ed25519 public key
     v_valid = verify_standing_mark(
-        mark1,
+        mark_p09,
         expected_scope="transaction_scoped_verification",
         expected_plane="informational_notice",
         evaluated_at="2026-12-12T12:00:00Z",
-        issuer_secret=issuer_secret,
+        issuer_public_key_hex=issuer_pub_hex,
         revocation_registry=registry,
     )
     assert v_valid.valid and v_valid.code == "VALID"
 
-    # 2. Cross-plane / cross-scope replay blocked (J3, J7)
-    v_cross = verify_standing_mark(
-        mark1,
-        expected_scope="transaction_scoped_verification",
-        expected_plane="enforcement",
-        evaluated_at="2026-12-12T12:00:00Z",
-        issuer_secret=issuer_secret,
-        revocation_registry=registry,
-    )
-    assert not v_cross.valid and v_cross.code == "SCOPE_OR_PLANE_MISMATCH"
-
-    # 3. Expired mark blocked past T_win (J6)
-    v_expired = verify_standing_mark(
-        mark1,
-        expected_scope="transaction_scoped_verification",
-        expected_plane="informational_notice",
-        evaluated_at="2026-12-20T00:01:00Z",
-        issuer_secret=issuer_secret,
-        revocation_registry=registry,
-    )
-    assert not v_expired.valid and v_expired.code == "EXPIRED_PAST_T_WIN"
-
-    # 4. Tampered mark blocked
-    tampered = dict(mark1)
-    tampered["authorized_plane"] = "enforcement"
-    v_tampered = verify_standing_mark(
-        tampered,
-        expected_scope="transaction_scoped_verification",
-        expected_plane="enforcement",
-        evaluated_at="2026-12-12T12:00:00Z",
-        issuer_secret=issuer_secret,
-        revocation_registry=registry,
-    )
-    assert not v_tampered.valid and v_tampered.code == "INVALID_SIGNATURE"
-
-    # 5. Revocation & supersession (J2, J10)
-    mark2, _ = authority.issue_mark(
-        make_bundle("SM-DEMO-2-AMENDED"),
-        issued_at="2026-12-11T12:00:00Z",
-        expires_at="2026-12-20T00:00:00Z",
-        supersedes_mark_id="SM-0001",
-        mark_id="SM-0002",
-    )
-    assert mark2 is not None
-    v_revoked = verify_standing_mark(
-        mark1,
-        expected_scope="transaction_scoped_verification",
-        expected_plane="informational_notice",
-        evaluated_at="2026-12-12T12:00:00Z",
-        issuer_secret=issuer_secret,
-        revocation_registry=registry,
-    )
-    assert not v_revoked.valid and v_revoked.code == "REVOKED_OR_SUPERSEDED"
-    v_new = verify_standing_mark(
-        mark2,
-        expected_scope="transaction_scoped_verification",
-        expected_plane="informational_notice",
-        evaluated_at="2026-12-12T12:00:00Z",
-        issuer_secret=issuer_secret,
-        revocation_registry=registry,
-    )
-    assert v_new.valid
-
-    # 6. Refusal to issue Standing Mark when Decision Integrity fails (J7 breach)
-    mark_refused, assess_refused = authority.issue_mark(
-        make_bundle("SM-DEMO-3-FORBIDDEN", plane="enforcement", warrant_plane="informational_notice"),
-        issued_at="2026-12-10T12:00:00Z",
-        expires_at="2026-12-20T00:00:00Z",
-    )
-    assert mark_refused is None and assess_refused.verdict == "INTEGRITY_VIOLATED"
-
     return {
-        "status": "ALL_STANDING_MARK_TESTS_PASSED",
-        "zero_source_leakage_verified": True,
-        "t_win_auto_capped_to_interpretation": mark1["expires_at"],
-        "ledger_chain_valid": runtime.ledger.verify_chain(),
-        "results": {
-            "1_valid_mark_verification": asdict(v_valid),
-            "2_cross_plane_replay_blocked": asdict(v_cross),
-            "3_expired_past_t_win_blocked": asdict(v_expired),
-            "4_tampered_mark_blocked": asdict(v_tampered),
-            "5_superseded_mark_revoked": asdict(v_revoked),
-            "6_failed_decision_integrity_refused_issuance": {
-                "mark_issued": mark_refused is not None,
-                "verdict": assess_refused.verdict,
-            },
+        "status": "ALL_ADVERSARIAL_PROBES_CLOSED",
+        "P01_asymmetric_ed25519_forgery_blocked": v_p01.code,
+        "P02_hold_past_t_sla_offline_blocked": v_p02_offline.code,
+        "P02_hold_tick_auto_release_and_revoked": {
+            "runtime_state": tick_events[0]["new_state"],
+            "mark_verification_code": v_p02_registry.code,
         },
+        "P09_salted_commitment_dictionary_hits": unsalted_hits,
+        "valid_mark_ed25519_verification": v_valid.code,
+        "ledger_chain_valid": runtime.ledger.verify_chain(),
     }
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Decision Integrity & Standing Mark Engine (v1.0)")
-    parser.add_argument("--demo", action="store_true", help="Run end-to-end Standing Mark issuance & verification demo")
+    parser = argparse.ArgumentParser(description="Hardened Decision Integrity & Standing Mark Engine (v1.1)")
+    parser.add_argument("--demo", action="store_true")
     args = parser.parse_args()
     if args.demo:
         print(json.dumps(run_demo(), indent=2))

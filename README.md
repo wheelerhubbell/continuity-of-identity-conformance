@@ -66,12 +66,14 @@ Every proposed transition (record a statement, interpret it, issue a warrant, im
 
 This is a reference model of the architecture in V4.6. It is not a model of any real institution's system. It is not legal advice. The source document's Compliance Firewall (Section 9) applies.
 
-## Standing Mark layer and strict intake schema
+## Standing Mark layer, runtime and strict intake schema
 
-The package also contains the V4.6 strict intake schema, the Standing Mark v1.0 schema, and the Decision Integrity & Standing Mark Engine (`schemas/`, `standing_mark/`), along with their own test battery:
+Layout: `schemas/` (strict intake and Standing Mark schemas), `runtime/` (Continuity Protocol Runtime), `standing_mark/` (Decision Integrity & Standing Mark engine) and `docs/` (enforcement matrix). These need Python's `cryptography` package for Ed25519:
 
 ```bash
+pip install cryptography
+python3 standing_mark/standing_mark_engine.py --demo
 python3 standing_mark/run_standing_mark_tests.py --check
 ```
 
-Results: schemas 32/32, gate and engine 17/17, attack probes 3/13 hold. The probe gaps are listed in [`standing_mark/REPORT.md`](standing_mark/REPORT.md). `standing_mark/continuity_protocol_runtime.py` is a stand-in because the engine's original runtime module wasn't supplied.
+Results: schemas 35/35, runtime gate 14/19 conforms, probes 7/17 hold. P-01, P-02 and P-09 are closed. The open items are in [`standing_mark/REPORT.md`](standing_mark/REPORT.md).
