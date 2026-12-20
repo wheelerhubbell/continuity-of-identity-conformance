@@ -79,3 +79,16 @@ python3 standing_mark/run_standing_mark_tests.py --check
 The engine finds `runtime/` from the repo root by itself; no shim. Results (Commit 4): schemas 35/35, runtime gate 19/19 conforms, probes 17/17 hold. Details in [`standing_mark/REPORT.md`](standing_mark/REPORT.md).
 
 A one-page architecture overview is in [`docs/continuity_system_gestalt_v4_6.html`](docs/continuity_system_gestalt_v4_6.html).
+
+## Live Gateway (Base Mainnet, x402)
+
+Hosted Continuity Protocol V4.6 gate evaluation and Ed25519 Standing Mark
+issuance, pay-per-call in USDC on Base Mainnet (`eip155:8453`):
+
+- Gateway: https://whp-402-standing-mark-gateway.fly.dev
+- Discovery: `GET /.well-known/x402.json` · `GET /.well-known/agent.json` · `GET /v1/pricing`
+- Paid: `POST /v1/evaluate` ($0.10) · `POST /v1/marks/issue` ($1.00)
+- Free: `GET /v1/public-key` (offline verification) · mark status checks
+
+See `LICENSE` and `COMMERCIAL_LICENSING.md` for the dual AGPL-3.0 /
+self-serve commercial model.
