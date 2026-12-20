@@ -1,0 +1,57 @@
+# Dual License — Continuity of Identity Conformance & Reference Stack (Version 4.6)
+
+Copyright (c) 2026 Originating Author (Justin). All rights reserved.
+Commercial execution and Standing Mark issuance administered by Wheeler Hubbell Publishing (WHP).
+
+This repository is offered under a **Dual-License Model**:
+
+---
+
+## Option 1: Open-Source License (GNU AGPL v3.0)
+
+You may copy, inspect, run, and modify the files in this repository—including the
+conformance test suite (`conformance/`), strict schemas (`schemas/`), reference
+runtime (`runtime/`), and offline Standing Mark verifier (`standing_mark/`)—under
+the terms of the **GNU Affero General Public License, Version 3.0 (AGPL-3.0-or-later)**
+as published by the Free Software Foundation:
+
+https://www.gnu.org/licenses/agpl-3.0.en.html
+
+Key AGPL-3.0 obligations:
+- If you modify this software and run it as a network service (including an API,
+  SaaS platform, or hosted agent gateway), you must make the complete corresponding
+  source code of your modified work available to users interacting with it over a
+  network under AGPL-3.0.
+- Running the unmodified conformance test suite (`conformance/run_conformance.py`)
+  internally to evaluate your own system, or verifying Standing Marks offline using
+  the reference verifier, does not require open-sourcing unrelated software.
+
+---
+
+## Option 2: Self-Serve Commercial Execution (HTTP 402 / x402)
+
+Commercial, closed-source, and production machine-to-machine usage without
+AGPL-3.0 source-disclosure obligations is available exclusively on a **self-serve,
+pay-per-call basis** through Wheeler Hubbell Publishing's live **HTTP 402 (`x402`)
+Standing Mark & Continuity Runtime Gateway** on Base Mainnet (`eip155:8453`).
+
+Settled on-chain x402 payment grants a non-exclusive, per-transaction commercial
+right to rely on the returned Ed25519-signed Standing Mark or evaluation receipt.
+No accounts, custom contracts, or manual correspondence are offered. See
+`COMMERCIAL_LICENSING.md` for live machine-readable discovery endpoints.
+
+---
+
+## Trademark Exclusion
+
+Neither Option 1 nor Option 2 grants any right to use the trademarks, service marks,
+or certification marks of the Author or Wheeler Hubbell Publishing (including
+"The Continuity of Identity" and "Standing Mark") except as expressly permitted in
+`TRADEMARK_POLICY.md`.
+
+## Disclaimer of Warranty & Non-Legal-Advice Notice
+
+THIS SOFTWARE AND SPECIFICATION ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED. Nothing in this repository constitutes legal advice, legal
+representation, or a guarantee of regulatory compliance. See Section 9 (Compliance
+Firewall) of the canonical V4.6 specification.
