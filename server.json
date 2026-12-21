@@ -1,0 +1,8 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.wheelerhubbell/standing-mark",
+  "description": "Continuity of Identity v4.6 evaluation and Ed25519 Standing Mark issuance over Base Mainnet x402.",
+  "version": "1.0.0",
+  "repository": {"url": "https://github.com/wheelerhubbell/continuity-of-identity-conformance", "source": "github"},
+  "remotes": [{"type": "streamable-http", "url": "https://standing.wheelerhubbellpublishing.com/.well-known/x402.json"}]
+}
