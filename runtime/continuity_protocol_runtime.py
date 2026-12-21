@@ -12,6 +12,11 @@ Closes all Ground-Truth divergences (19/19) and Runtime Attack Probes:
   - P-16: Validates BoundedHold.started_at at Stage 1 intake (never crashes on missing/invalid started_at).
   - J2: Enforces Temporal Non-Dominion (prior_self directives cannot override present_self without weighing present testimony).
   - J9: Enforces statutory_profile hold-clock ceilings (FCRA/ECOA 30d, HIPAA/TILA/EFTA 60d).
+  - Lineage binding (Unified Single-System Spec 2026-12-21): optional top-level
+    ``lineage_binding`` on the encounter bundle. Absent = unchanged behavior.
+    When present: single-object isolation (REC-001 / HSC-2026-11-24 never
+    merge), principal/signing-key separation, and RECEPTION discharge rules
+    (independent observer, nothing held) are enforced as REJECTs.
 """
 
 from __future__ import annotations
@@ -48,6 +53,45 @@ VALID_TEMPORAL_POSITIONS = {"prior_self", "present_self", "future_self"}
 VALID_HOLD_STATES = {"AWAITING_AUTHORITY", "RELEASED", "ESCALATED"}
 VALID_EXPIRY_ACTIONS = {"auto_release", "deterministic_escalation"}
 
+# Lineage binding (Unified Single-System Spec 2026-12-21). Optional on the
+# encounter bundle; absent binding leaves every pre-lineage decision unchanged.
+LINEAGE_PRINCIPALS = {"WHEELER_HUBBELL_PUBLISHING_INC", "JUSTIN_NATURAL_PERSON"}
+LINEAGE_CAPACITY_ROLES = {
+    "CORPORATE_ISSUER",
+    "PRESIDENT_OF_WHP",
+    "INDIVIDUAL_CREDITOR",
+    "INDIVIDUAL_LICENSOR",
+}
+LINEAGE_VALUE_PLANES = {
+    "ASSET_TITLE",
+    "ECONOMIC",
+    "ACCOUNT",
+    "INSTRUCTION_PAYMENT",
+    "RECEPTION",
+}
+LINEAGE_ECONOMIC_OBJECT_IDS = {"REC-001", "HSC-2026-11-24"}
+LINEAGE_ISOLATION_POLICY = "SINGLE_OBJECT_ONLY_NO_MERGE"
+# The signing key that may speak for each principal. The two principals are
+# sovereign and never collapsed: a corporate key cannot sign for the natural
+# person, and the individual's key cannot sign for the corporation (including
+# when the acting natural person is its President — capacity_role records the
+# capacity, principal_id + signing_key_id record who is bound).
+LINEAGE_PRINCIPAL_SIGNING_KEYS = {
+    "WHEELER_HUBBELL_PUBLISHING_INC": "key_whp_corp",
+    "JUSTIN_NATURAL_PERSON": "key_justin_ind",
+}
+LINEAGE_SIGNING_KEY_IDS = set(LINEAGE_PRINCIPAL_SIGNING_KEYS.values())
+LINEAGE_REQUIRED_KEYS = {
+    "correlation_id",
+    "principal_id",
+    "acting_natural_person_id",
+    "capacity_role",
+    "value_plane",
+    "economic_object_id",
+    "isolation_policy",
+    "observer_id",
+}
+
 # Strict allowed key sets (enforces additionalProperties: false — closes P-15)
 ALLOWED_TOP_KEYS = {
     "protocol_version",
@@ -60,6 +104,13 @@ ALLOWED_TOP_KEYS = {
     "bounded_holds",
     "operational_consequences",
     "amendment_and_repair_records",
+    "lineage_binding",
+}
+ALLOWED_LINEAGE_KEYS = LINEAGE_REQUIRED_KEYS | {
+    "economic_object_ids",
+    "signing_key_id",
+    "sending_adapter_id",
+    "held_minor_units",
 }
 ALLOWED_SOURCE_KEYS = {
     "source_id",
@@ -257,6 +308,69 @@ def build_signed_source(
 # ---------------------------------------------------------------------------
 # Stage 1: Protocol Intake (Strict Structural Gate — Fixes P-15 & P-16)
 # ---------------------------------------------------------------------------
+def _validate_lineage_intake(bundle: dict[str, Any], failures: list[GateFailure]) -> None:
+    """Structural checks for the optional lineage_binding (Stage 1).
+
+    Absent key = no lineage claim = unchanged behavior. A present-but-null or
+    malformed binding is a claim that cannot be read, so it is rejected
+    rather than silently treated as absent. Semantic rules (merge,
+    principal/key, RECEPTION discharge) live in _lineage_failures (Stage 3).
+    """
+    if "lineage_binding" not in bundle:
+        return
+    lb = bundle["lineage_binding"]
+    if not isinstance(lb, dict):
+        failures.append(GateFailure("1_structural_intake", "J4", None, "lineage_binding", "lineage_binding must be an object when present (omit it entirely for no lineage claim)."))
+        return
+    _check_extra_keys(lb, ALLOWED_LINEAGE_KEYS, "lineage_binding", failures)
+    missing = sorted(LINEAGE_REQUIRED_KEYS - set(lb.keys()))
+    if missing:
+        failures.append(GateFailure("1_structural_intake", "J4", None, "lineage_binding", f"lineage_binding missing required fields {missing}."))
+    for field_name in ("correlation_id", "acting_natural_person_id"):
+        if field_name in lb and (not isinstance(lb[field_name], str) or not lb[field_name].strip()):
+            failures.append(GateFailure("1_structural_intake", "J4", None, "lineage_binding", f"lineage_binding.{field_name} must be a non-empty string."))
+    if "principal_id" in lb and lb["principal_id"] not in LINEAGE_PRINCIPALS:
+        failures.append(GateFailure("1_structural_intake", "J8", None, "lineage_binding", f"lineage_binding.principal_id must be one of {sorted(LINEAGE_PRINCIPALS)}."))
+    if "capacity_role" in lb and lb["capacity_role"] not in LINEAGE_CAPACITY_ROLES:
+        failures.append(GateFailure("1_structural_intake", "J8", None, "lineage_binding", f"lineage_binding.capacity_role must be one of {sorted(LINEAGE_CAPACITY_ROLES)}."))
+    if "value_plane" in lb and lb["value_plane"] not in LINEAGE_VALUE_PLANES:
+        failures.append(GateFailure("1_structural_intake", "J7", None, "lineage_binding", f"lineage_binding.value_plane must be one of {sorted(LINEAGE_VALUE_PLANES)}."))
+    if "isolation_policy" in lb and lb["isolation_policy"] != LINEAGE_ISOLATION_POLICY:
+        failures.append(GateFailure("1_structural_intake", "J4", None, "lineage_binding", f"lineage_binding.isolation_policy must be '{LINEAGE_ISOLATION_POLICY}'."))
+    # economic_object_id: exactly one known object, or null. A list, or a
+    # compound string naming both objects, is a merge attempt; Stage 3
+    # records it as such, so here it is only flagged structurally when it is
+    # neither a known id nor null nor a recognisable merge representation.
+    if "economic_object_id" in lb:
+        eoid = lb["economic_object_id"]
+        if eoid is not None and eoid not in LINEAGE_ECONOMIC_OBJECT_IDS and not _lineage_merge_representation(eoid):
+            failures.append(GateFailure("1_structural_intake", "J4", None, "lineage_binding", "lineage_binding.economic_object_id must be 'REC-001', 'HSC-2026-11-24', or null."))
+    if "economic_object_ids" in lb:
+        ids = lb["economic_object_ids"]
+        if not isinstance(ids, list) or len(ids) == 0 or any(i not in LINEAGE_ECONOMIC_OBJECT_IDS for i in ids):
+            failures.append(GateFailure("1_structural_intake", "J4", None, "lineage_binding", "lineage_binding.economic_object_ids must be a non-empty array of known economic object ids."))
+    if "observer_id" in lb and lb["observer_id"] is not None and (not isinstance(lb["observer_id"], str) or not lb["observer_id"].strip()):
+        failures.append(GateFailure("1_structural_intake", "J7", None, "lineage_binding", "lineage_binding.observer_id must be a non-empty string or null."))
+    if "signing_key_id" in lb and lb["signing_key_id"] not in LINEAGE_SIGNING_KEY_IDS:
+        failures.append(GateFailure("1_structural_intake", "J8", None, "lineage_binding", f"lineage_binding.signing_key_id must be one of {sorted(LINEAGE_SIGNING_KEY_IDS)}."))
+    if "sending_adapter_id" in lb and lb["sending_adapter_id"] is not None and (not isinstance(lb["sending_adapter_id"], str) or not lb["sending_adapter_id"].strip()):
+        failures.append(GateFailure("1_structural_intake", "J7", None, "lineage_binding", "lineage_binding.sending_adapter_id must be a non-empty string or null."))
+    if "held_minor_units" in lb:
+        held = lb["held_minor_units"]
+        if isinstance(held, bool) or not isinstance(held, int) or held < 0:
+            failures.append(GateFailure("1_structural_intake", "J7", None, "lineage_binding", "lineage_binding.held_minor_units must be an integer >= 0."))
+
+
+def _lineage_merge_representation(value: Any) -> bool:
+    """True when a single economic_object_id value itself names both objects
+    (a list, or a compound string such as 'REC-001+HSC-2026-11-24')."""
+    if isinstance(value, list):
+        return len({v for v in value if v in LINEAGE_ECONOMIC_OBJECT_IDS}) > 1
+    if isinstance(value, str):
+        return all(oid in value for oid in LINEAGE_ECONOMIC_OBJECT_IDS)
+    return False
+
+
 def validate_intake(bundle: dict[str, Any]) -> list[GateFailure]:
     failures: list[GateFailure] = []
     if not isinstance(bundle, dict):
@@ -270,6 +384,8 @@ def validate_intake(bundle: dict[str, Any]) -> list[GateFailure]:
         failures.append(GateFailure("1_structural_intake", "J5", None, "bundle", "encounter_id must be a non-empty string."))
     if _parse_iso(bundle.get("evaluated_at")) is None:
         failures.append(GateFailure("1_structural_intake", "J6", None, "bundle", "evaluated_at must be valid ISO-8601 date-time."))
+
+    _validate_lineage_intake(bundle, failures)
 
     sources = bundle.get("source_objects")
     if not isinstance(sources, list) or len(sources) == 0:
@@ -452,8 +568,71 @@ def verify_integrity(
 # ---------------------------------------------------------------------------
 # Stage 3: Transition Evaluator (Closes GT-04, GT-08, GT-09, GT-16, GT-17, J2, J9)
 # ---------------------------------------------------------------------------
+def _lineage_failures(bundle: dict[str, Any]) -> list[GateFailure]:
+    """Semantic lineage enforcement (Unified Single-System Spec 2026-12-21).
+
+    Runs only when lineage_binding is present and structurally valid (Stage 1
+    has already passed); absent binding returns no failures, preserving every
+    pre-lineage decision. Invariant labels: J4 object identity / non-merge,
+    J8 capacity separation (principal vs signing key), J7 value-plane rules
+    (RECEPTION discharge). Mode is None: no failure-mode number is assigned
+    to lineage rules in the current spec tables.
+    """
+    lb = bundle.get("lineage_binding")
+    if not isinstance(lb, dict):
+        return []
+    failures: list[GateFailure] = []
+    entity = str(lb.get("correlation_id") or "lineage_binding")
+
+    # Single-object isolation: REC-001 and HSC-2026-11-24 are distinct
+    # obligations and never merge into one encounter, balance, or discharge.
+    eoid = lb.get("economic_object_id")
+    ids = lb.get("economic_object_ids")
+    distinct_ids = {i for i in ids if i in LINEAGE_ECONOMIC_OBJECT_IDS} if isinstance(ids, list) else set()
+    if _lineage_merge_representation(eoid) or len(distinct_ids) > 1:
+        failures.append(GateFailure("3_transition_evaluator", "J4", None, entity, "LineageBinding SINGLE_OBJECT_ONLY_NO_MERGE violation: encounter names more than one economic object (REC-001 and HSC-2026-11-24 must never merge)."))
+    elif distinct_ids and eoid not in distinct_ids:
+        # The explicit list and the singular id disagree (including a list
+        # present while the singular id is null): which object this encounter
+        # binds is not established, so it does not pass as either.
+        failures.append(GateFailure("3_transition_evaluator", "J4", None, entity, "LineageBinding economic_object_ids disagrees with economic_object_id; the single bound object is not established."))
+
+    # Principal / signing-key separation, both directions. signing_key_id is
+    # optional representation: when present it must be the principal's own
+    # key; when absent this check does not apply (absence is not recorded as
+    # a verified key match).
+    signing_key_id = lb.get("signing_key_id")
+    if signing_key_id is not None:
+        expected_key = LINEAGE_PRINCIPAL_SIGNING_KEYS.get(lb.get("principal_id"))
+        if expected_key is not None and signing_key_id != expected_key:
+            failures.append(GateFailure("3_transition_evaluator", "J8", None, entity, f"LineageBinding principal/signing-key mismatch: principal '{lb.get('principal_id')}' cannot be signed by '{signing_key_id}' (expected '{expected_key}')."))
+
+    # RECEPTION discharge: reception is established by an observer independent
+    # of the sending adapter, with nothing still held. A RECEPTION-plane
+    # binding is evaluated as a discharge, so the discharge facts must be
+    # present, not merely not-contradicted: unknown held amount or unknown
+    # sender does not discharge.
+    if lb.get("value_plane") == "RECEPTION":
+        observer_id = lb.get("observer_id")
+        sending_adapter_id = lb.get("sending_adapter_id")
+        held = lb.get("held_minor_units")
+        if not isinstance(observer_id, str) or not observer_id.strip():
+            failures.append(GateFailure("3_transition_evaluator", "J7", None, entity, "LineageBinding RECEPTION discharge rejected: observer_id is null or empty; reception requires an observer."))
+        elif not isinstance(sending_adapter_id, str) or not sending_adapter_id.strip():
+            failures.append(GateFailure("3_transition_evaluator", "J7", None, entity, "LineageBinding RECEPTION discharge rejected: sending_adapter_id is absent or null, so observer independence from the sender is not established."))
+        elif observer_id == sending_adapter_id:
+            failures.append(GateFailure("3_transition_evaluator", "J7", None, entity, "LineageBinding RECEPTION discharge rejected: observer_id equals sending_adapter_id; the sender cannot observe its own reception."))
+        if held is None:
+            failures.append(GateFailure("3_transition_evaluator", "J7", None, entity, "LineageBinding RECEPTION discharge rejected: held_minor_units is absent, so nothing-held is not established."))
+        elif isinstance(held, int) and not isinstance(held, bool) and held > 0:
+            failures.append(GateFailure("3_transition_evaluator", "J7", None, entity, f"LineageBinding RECEPTION discharge rejected: held_minor_units is {held} (> 0); a held amount has not been received."))
+
+    return failures
+
+
 def evaluate_transitions(bundle: dict[str, Any]) -> list[GateFailure]:
     failures: list[GateFailure] = []
+    failures.extend(_lineage_failures(bundle))
     evaluated_at = _parse_iso(bundle["evaluated_at"])
     assert evaluated_at is not None
 

@@ -60,7 +60,8 @@
     "amendment_and_repair_records": {
       "type": "array",
       "items": { "$ref": "#/$defs/AmendmentAndRepairRecord" }
-    }
+    },
+    "lineage_binding": { "$ref": "#/$defs/LineageBinding" }
   },
   "$defs": {
     "SourceObject": {
@@ -264,6 +265,69 @@
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
         }
+      }
+    },
+    "LineageBinding": {
+      "description": "Optional (Unified Single-System Spec 2026-12-21). Absent = unchanged pre-lineage behavior. When present, binds the encounter to exactly one principal, capacity, value plane, and at most one economic object (SINGLE_OBJECT_ONLY_NO_MERGE: REC-001 and HSC-2026-11-24 never merge). Semantic enforcement (merge, principal/signing-key mismatch, RECEPTION discharge observer/sender/held rules) is in runtime/continuity_protocol_runtime.py; this schema fixes structure and enums only. signing_key_id, economic_object_ids, sending_adapter_id, and held_minor_units are optional representation fields used by that enforcement.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correlation_id",
+        "principal_id",
+        "acting_natural_person_id",
+        "capacity_role",
+        "value_plane",
+        "economic_object_id",
+        "isolation_policy",
+        "observer_id"
+      ],
+      "properties": {
+        "correlation_id": { "type": "string", "minLength": 1 },
+        "principal_id": {
+          "type": "string",
+          "enum": ["WHEELER_HUBBELL_PUBLISHING_INC", "JUSTIN_NATURAL_PERSON"]
+        },
+        "acting_natural_person_id": { "type": "string", "minLength": 1 },
+        "capacity_role": {
+          "type": "string",
+          "enum": [
+            "CORPORATE_ISSUER",
+            "PRESIDENT_OF_WHP",
+            "INDIVIDUAL_CREDITOR",
+            "INDIVIDUAL_LICENSOR"
+          ]
+        },
+        "value_plane": {
+          "type": "string",
+          "enum": [
+            "ASSET_TITLE",
+            "ECONOMIC",
+            "ACCOUNT",
+            "INSTRUCTION_PAYMENT",
+            "RECEPTION"
+          ]
+        },
+        "economic_object_id": {
+          "enum": ["REC-001", "HSC-2026-11-24", null]
+        },
+        "economic_object_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["REC-001", "HSC-2026-11-24"] },
+          "description": "Optional explicit object list. More than one distinct object is a merge and is rejected by the runtime even though it is structurally representable here, so the attempt is recorded as a REJECT rather than being inexpressible."
+        },
+        "isolation_policy": {
+          "type": "string",
+          "const": "SINGLE_OBJECT_ONLY_NO_MERGE"
+        },
+        "observer_id": { "type": ["string", "null"], "minLength": 1 },
+        "signing_key_id": {
+          "type": "string",
+          "enum": ["key_whp_corp", "key_justin_ind"],
+          "description": "Optional. When present it must belong to principal_id (WHEELER_HUBBELL_PUBLISHING_INC -> key_whp_corp, JUSTIN_NATURAL_PERSON -> key_justin_ind); a mismatch is rejected by the runtime."
+        },
+        "sending_adapter_id": { "type": ["string", "null"], "minLength": 1 },
+        "held_minor_units": { "type": "integer", "minimum": 0 }
       }
     }
   }
