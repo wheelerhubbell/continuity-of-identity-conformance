@@ -1,0 +1,38 @@
+name: "WHP Continuity of Identity v4.6 Conformance Check"
+description: "Runs offline Ed25519 Standing Mark verification, WHP-Bench (17 adversarial scenarios across J1-J10), and adapter checks in CI."
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  python-version:
+    description: "Python version for conformance harness"
+    required: false
+    default: "3.11"
+  node-version:
+    description: "Node.js version for zero-dep ESM verifier checks"
+    required: false
+    default: "20"
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Install cryptography dependency
+      shell: bash
+      run: python3 -m pip install --quiet cryptography
+
+    - name: Run WHP-Bench (17 adversarial continuity scenarios)
+      shell: bash
+      run: python3 "${{ github.action_path }}/../benchmark/whp_bench.py"
+
+    - name: Verify Python & Node.js adapters end-to-end
+      shell: bash
+      run: python3 "${{ github.action_path }}/../adapters/test_all_adapters.py"
