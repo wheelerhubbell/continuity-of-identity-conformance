@@ -1,0 +1,427 @@
+{
+  "schema": "single-system-binding/v1",
+  "generated": "2026-12-21",
+  "spec": "SINGLE-SYSTEM-SPEC.md",
+  "governing_figure_rec001_outstanding_usd": "14999.99",
+  "second_cent": "unresolved, Justin's call; $14,999.98 package claim superseded",
+  "historical_services_usd": "150000 separate, never collapsed",
+  "charter_v3": "not found in searched scope (workspace+memory grep/rg 2026-12-21); contents not invented",
+  "contaminated_source": "whp_canonical_settlement_continuity_v5_2.zip contains hard-coded corporate routing+account pair (values withheld); never publish as-is",
+  "bindings": [
+    {
+      "id": "m1-actor-registry",
+      "element": "Machine One actor registry (NATURAL_PERSON|CORPORATION only)",
+      "source": "v5.2 core/machine_one.py",
+      "rail_endpoint_or_mechanism": "bundle source_objects[].identity_holder_id + warrants[].dual_capacity_actor",
+      "mark_fields": [
+        "authorized_scope"
+      ],
+      "gate": "J8 dual-capacity; REJECT on collapse",
+      "evidence": "warrant_ids in mark commitments",
+      "status": "proposed",
+      "gap": "bundle assembly not built"
+    },
+    {
+      "id": "m1-capacity-registry",
+      "element": "Capacity registry (principal+acting person+permitted_actions)",
+      "source": "v5.2 core/machine_one.py",
+      "rail_endpoint_or_mechanism": "bundle transition_warrants[]",
+      "mark_fields": [
+        "authorized_scope",
+        "authorized_plane"
+      ],
+      "gate": "authority/scope axis \u00ac(J3,J5,J8)",
+      "evidence": "assessment.authority_and_scope_ok",
+      "status": "proposed",
+      "gap": "warrant builder not built"
+    },
+    {
+      "id": "m1-authorization",
+      "element": "Single-use bounded Authorization AUTH-###### (digest+Ed25519+nonce+TTL)",
+      "source": "v5.2 core/machine_one.py",
+      "rail_endpoint_or_mechanism": "POST /v1/evaluate (warrant evidence_refs=[authorization digest]); encounter_id=correlation_id",
+      "mark_fields": [
+        "commitments.warrant_ids",
+        "commitments.ledger_entry_hash"
+      ],
+      "gate": "PERMIT required before instruct",
+      "evidence": "authorization digest/signature; ledger_entry_hash",
+      "status": "proposed",
+      "gap": "authorization not yet carried in bundle"
+    },
+    {
+      "id": "m1-two-key-custody",
+      "element": "Two capacity keys: JUSTIN_INDIVIDUAL_CREDITOR vs PRESIDENT_OF_WHP, distinct-key enforced",
+      "source": "v5.2 instances/rec001.py",
+      "rail_endpoint_or_mechanism": "holder_public_key_hex per request = acting capacity public key",
+      "mark_fields": [
+        "commitments.source_digests"
+      ],
+      "gate": "J1 source-signature check",
+      "evidence": "source_digests in mark",
+      "status": "proposed",
+      "gap": "same-filesystem unencrypted keyfiles; separate physical custody not present"
+    },
+    {
+      "id": "m1-standing-root",
+      "element": "Standing root SM-WHP-001; Proxy Signal sign/verify (RFC8785, fail-closed)",
+      "source": "THE_UNIFIED_SYSTEM s8; machineOneVerifier.ts",
+      "rail_endpoint_or_mechanism": "/.well-known/did.json + /v1/public-key registry record",
+      "mark_fields": [
+        "issuer_id",
+        "non_enlargement_notice"
+      ],
+      "gate": "non-enlargement J1/J3",
+      "evidence": "DID document; public key endpoint",
+      "status": "proposed",
+      "gap": "key-layer registry record not built"
+    },
+    {
+      "id": "m1-nonce-single-use",
+      "element": "Consumed-nonce set; cross-correlation replay blocked",
+      "source": "v5.2 core/machine_one.py",
+      "rail_endpoint_or_mechanism": "rail replay claims hdr:sha256 + eip3009:nonce (same role, rail layer)",
+      "mark_fields": [],
+      "gate": "402 PAYMENT_ALREADY_REDEEMED",
+      "evidence": "spent_receipts SQLite claims",
+      "status": "implemented",
+      "gap": null
+    },
+    {
+      "id": "m2-orchestrator",
+      "element": "MachineTwo orchestrator qualify->bind->event1->check->event2",
+      "source": "v5.2 core/machine_two.py",
+      "rail_endpoint_or_mechanism": "rail adapter submit path evaluate->issue->settle (proposed adapter)",
+      "mark_fields": [
+        "authorized_plane"
+      ],
+      "gate": "AQEC I1-I6 pre-submit",
+      "evidence": "INSTRUCTION_PAYMENT PlaneEvent + envelope",
+      "status": "proposed",
+      "gap": "x402 rail adapter not built; orchestrator implemented vs recorded/Base adapters"
+    },
+    {
+      "id": "m2-aqec-i1",
+      "element": "AQEC-I1 custody-class/owner binding",
+      "source": "v5.2 core/machine_two.py",
+      "rail_endpoint_or_mechanism": "pre-instruction gate; failures recorded in bundle evaluation",
+      "mark_fields": [
+        "decision_integrity.authority_and_scope_ok"
+      ],
+      "gate": "REJECT on failure",
+      "evidence": "failures[]",
+      "status": "proposed",
+      "gap": "rail integration not built; gate implemented in v5.2"
+    },
+    {
+      "id": "m2-aqec-i2",
+      "element": "AQEC-I2 endpoint non-collision corporate!=personal",
+      "source": "v5.2 core/machine_two.py",
+      "rail_endpoint_or_mechanism": "topology binding before instruct",
+      "mark_fields": [],
+      "gate": "REJECT on collision",
+      "evidence": "topology record",
+      "status": "proposed",
+      "gap": "external-source collision canonicalized not compared (known limit)"
+    },
+    {
+      "id": "m2-aqec-i3",
+      "element": "AQEC-I3 distinct Event1/Event2 auth id+nonce+signature, one correlation_id",
+      "source": "v5.2 CSP-003",
+      "rail_endpoint_or_mechanism": "encounter_id shared; two authorizations/two settles",
+      "mark_fields": [],
+      "gate": "REJECT on reuse",
+      "evidence": "authorization ids; payment_tx per event",
+      "status": "proposed",
+      "gap": "not ECON-I3; numbering distinct"
+    },
+    {
+      "id": "m2-aqec-i4",
+      "element": "AQEC-I4 balance oracle bound to corporate stage + debtor owner",
+      "source": "v5.2 core/machine_two.py",
+      "rail_endpoint_or_mechanism": "check_corporate_stage before Event 2",
+      "mark_fields": [],
+      "gate": "BOUNDED_HOLD/REJECT if unbound",
+      "evidence": "CorporateBalanceSnapshot + artifact hash",
+      "status": "proposed",
+      "gap": "live corporate-stage oracle on rail not built"
+    },
+    {
+      "id": "m2-aqec-i5",
+      "element": "AQEC-I5 cleared funds only; holds never fund Event 2; FinalityModel declared",
+      "source": "v5.2 core/machine_two.py",
+      "rail_endpoint_or_mechanism": "settle confirmation before discharge instruction",
+      "mark_fields": [
+        "hold_terms"
+      ],
+      "gate": "HOLD_PENDING_NOT_CLEARED",
+      "evidence": "cleared_available_minor_units snapshot",
+      "status": "proposed",
+      "gap": "gate implemented; rail binding proposed"
+    },
+    {
+      "id": "m2-aqec-i6",
+      "element": "AQEC-I6 raw-artifact envelopes; header_only_sufficient=False; artifact hash match",
+      "source": "v5.2 core/machine_two.py",
+      "rail_endpoint_or_mechanism": "RawEvidenceEnvelope attached to instruction event",
+      "mark_fields": [
+        "commitments.ledger_entry_hash"
+      ],
+      "gate": "REJECT on missing/mismatched artifact",
+      "evidence": "envelope_id, external_tx_id, artifact sha256",
+      "status": "proposed",
+      "gap": "envelope implemented; rail linkage proposed"
+    },
+    {
+      "id": "m2-institutional",
+      "element": "Machine Two (Charter/institutional): external execution environment",
+      "source": "v5.2 orientation s3; Charter v3.0 not found in searched scope",
+      "rail_endpoint_or_mechanism": "x402 rail + replaceable boundary adapters (Base, facilitator, receiving silo); NOT bank/Relay/Increase seat",
+      "mark_fields": [],
+      "gate": "n/a",
+      "evidence": "settlement tx; reception evidence",
+      "status": "proposed",
+      "gap": "Charter v3.0 text not in record searched 2026-12-21"
+    },
+    {
+      "id": "m2-event1",
+      "element": "Event 1 corporate funding; ECONOMIC plane unchanged; no discharge",
+      "source": "v5.2; THE_UNIFIED_SYSTEM",
+      "rail_endpoint_or_mechanism": "x402 settle payer->WHP treasury 0x1050...28D3 or recorded-evidence ingestion",
+      "mark_fields": [
+        "authorized_plane=payment_instruction"
+      ],
+      "gate": "PERMIT + settle",
+      "evidence": "payment_tx, PAYMENT-RESPONSE, envelope",
+      "status": "implemented",
+      "gap": "implemented for evaluate/issue fees+smoke; REC-001 live Event 1 funding not-established"
+    },
+    {
+      "id": "m2-event2",
+      "element": "Event 2 individual discharge; amount<=outstanding; WHP control ends at send",
+      "source": "v5.2; THE_UNIFIED_SYSTEM",
+      "rail_endpoint_or_mechanism": "rail adapter instruction corporate stage->Justin beneficiary",
+      "mark_fields": [
+        "authorized_plane=asset_transfer",
+        "authorized_scope=obligation id"
+      ],
+      "gate": "PERMIT + AQEC I1-I6 + cleared funds",
+      "evidence": "RawEvidenceEnvelope, external_tx_id",
+      "status": "proposed",
+      "gap": "live discharge not built/not happened"
+    },
+    {
+      "id": "ovc-v0",
+      "element": "V0 creation + primary title VO-EPT-001",
+      "source": "OVC chain; label defined in spec s4.3",
+      "rail_endpoint_or_mechanism": "bundle source_objects (salted digest, Ed25519)",
+      "mark_fields": [
+        "commitments.source_digests"
+      ],
+      "gate": "J1",
+      "evidence": "source_digests",
+      "status": "established",
+      "gap": null
+    },
+    {
+      "id": "ovc-v1",
+      "element": "V1 bounded license WHP-IP-001, no title transfer",
+      "source": "license 2026-09-23",
+      "rail_endpoint_or_mechanism": "bundle warrants governing_rule_ref",
+      "mark_fields": [
+        "authorized_scope"
+      ],
+      "gate": "authority axis",
+      "evidence": "warrant_ids",
+      "status": "established",
+      "gap": null
+    },
+    {
+      "id": "ovc-v2-rec001",
+      "element": "V2 recorded obligation REC-001 $14,999.99 outstanding (second cent Justin's call)",
+      "source": "Dec 4 Checkpoint",
+      "rail_endpoint_or_mechanism": "ECONOMIC plane / WHP Silo books; no rail endpoint discharges by recording",
+      "mark_fields": [
+        "authorized_scope"
+      ],
+      "gate": "recorded != usable",
+      "evidence": "books; variance zero in-silo",
+      "status": "established",
+      "gap": "delivery not happened; $14,999.98 package claim superseded"
+    },
+    {
+      "id": "ovc-v2-hsc",
+      "element": "V2 Historical Services $150,000 isolated SINGLE_OBJECT_ONLY_NO_MERGE",
+      "source": "agreement 2026-11-24",
+      "rail_endpoint_or_mechanism": "same machinery, isolated object/correlation",
+      "mark_fields": [],
+      "gate": "non-collapse",
+      "evidence": "separate books",
+      "status": "established",
+      "gap": "code instantiation proposed"
+    },
+    {
+      "id": "ovc-v3",
+      "element": "V3 scoped authorized instruction: authorization+bundle->gate->mark/proxy signal",
+      "source": "spec s4.3/s6.1",
+      "rail_endpoint_or_mechanism": "POST /v1/evaluate $0.10; POST /v1/marks/issue $1.00",
+      "mark_fields": [
+        "status",
+        "expires_at",
+        "hold_terms"
+      ],
+      "gate": "PERMIT/BOUNDED_HOLD/REJECT",
+      "evidence": "decision, mark or signed REFUSED receipt, payment_tx",
+      "status": "implemented",
+      "gap": "gate/mark live; Machine One authorization in bundle proposed (m1-authorization)"
+    },
+    {
+      "id": "ovc-v4",
+      "element": "V4 verified reception + discharge ECON-I3",
+      "source": "v5.2 verifier.py",
+      "rail_endpoint_or_mechanism": "independent ReceptionObserver (observer!=adapter) -> FinalityVerifier -> VCH voucher",
+      "mark_fields": [],
+      "gate": "discharge blocked held!=0",
+      "evidence": "reception PlaneEvent, VCH-xxxx, dual-book variance zero",
+      "status": "not-established",
+      "gap": "verifier implemented in v5.2; live REC-001 reception not happened"
+    },
+    {
+      "id": "ovc-planes",
+      "element": "Five state planes ASSET_TITLE/ECONOMIC/ACCOUNT/INSTRUCTION_PAYMENT/RECEPTION",
+      "source": "v5.2 core/state.py",
+      "rail_endpoint_or_mechanism": "INSTRUCTION_PAYMENT events from rail; RECEPTION only from observer",
+      "mark_fields": [
+        "commitments.ledger_entry_hash"
+      ],
+      "gate": "plane isolation",
+      "evidence": "hash-chained PlaneEvents",
+      "status": "proposed",
+      "gap": "v5.2 in-memory; persistence proposed"
+    },
+    {
+      "id": "ovc-conservation",
+      "element": "Conservation principal=discharged+outstanding; integer minor units",
+      "source": "v5.2 core/state.py",
+      "rail_endpoint_or_mechanism": "reconciliation layer check per discharge",
+      "mark_fields": [],
+      "gate": "REJECT amount<=0 or >outstanding",
+      "evidence": "voucher book A/B remaining",
+      "status": "implemented",
+      "gap": null
+    },
+    {
+      "id": "rail-evaluate",
+      "element": "POST /v1/evaluate x402 v2 Base eip155:8453 PayAI $0.10",
+      "source": "live gateway",
+      "rail_endpoint_or_mechanism": "POST /v1/evaluate",
+      "mark_fields": [
+        "decision_integrity.verdict"
+      ],
+      "gate": "PERMIT/BOUNDED_HOLD/REJECT",
+      "evidence": "ledger_entry_hash, payment_tx, failures[]",
+      "status": "implemented",
+      "gap": "settle-before-evaluate charges refusals"
+    },
+    {
+      "id": "rail-issue",
+      "element": "POST /v1/marks/issue $1.00; server issued_at; expiry cap; supersession",
+      "source": "live gateway",
+      "rail_endpoint_or_mechanism": "POST /v1/marks/issue",
+      "mark_fields": [
+        "mark_id",
+        "status",
+        "signature"
+      ],
+      "gate": "ISSUED or signed REFUSED (200)",
+      "evidence": "standing_mark or evaluation_receipt",
+      "status": "implemented",
+      "gap": "supersession map in-memory, lost on restart"
+    },
+    {
+      "id": "rail-proxy-signal",
+      "element": "Proxy Signal = PAYMENT-SIGNATURE/EIP-3009 envelope bound to resource+requirements",
+      "source": "THE_UNIFIED_SYSTEM s8 + live rail",
+      "rail_endpoint_or_mechanism": "PAYMENT-SIGNATURE header; facilitator verify->settle",
+      "mark_fields": [],
+      "gate": "REQUIREMENTS_MISMATCH/RESOURCE_MISMATCH/replay codes",
+      "evidence": "header hash + nonce claims; PAYMENT-RESPONSE",
+      "status": "implemented",
+      "gap": "encounter/mark/authorization linkage in extension proposed"
+    },
+    {
+      "id": "rail-mark-verify",
+      "element": "Offline mark verification signature->revocation->hold->window->scope/plane",
+      "source": "guard/adapters",
+      "rail_endpoint_or_mechanism": "GET /v1/marks/{id}/status; /v1/public-key; DID",
+      "mark_fields": [
+        "signature",
+        "expires_at",
+        "authorized_scope",
+        "authorized_plane"
+      ],
+      "gate": "VALID / INVALID_SIGNATURE / REVOKED_OR_SUPERSEDED / HOLD_* / EXPIRED_PAST_T_WIN / SCOPE_OR_PLANE_MISMATCH",
+      "evidence": "verification result; revocation record",
+      "status": "implemented",
+      "gap": null
+    },
+    {
+      "id": "rail-discovery",
+      "element": "Discovery: x402.json, agent.json, did.json, llms.txt, openapi, self-hosted registry",
+      "source": "live gateway",
+      "rail_endpoint_or_mechanism": "GET /.well-known/x402.json etc.",
+      "mark_fields": [],
+      "gate": "n/a",
+      "evidence": "200 responses verified 2026-12-21",
+      "status": "implemented",
+      "gap": "Bazaar catalog unlisted processing; stale fly.dev fragments; OpenAPI schemaless"
+    },
+    {
+      "id": "verif-conformance",
+      "element": "Conformance repo schemas/runtime/probes/vectors/bench/adapters/action",
+      "source": "repo head 927ef7f",
+      "rail_endpoint_or_mechanism": "github continuity-of-identity-conformance",
+      "mark_fields": [
+        "standing_mark_version",
+        "foundation_protocol_version"
+      ],
+      "gate": "35/35, 19/19, 17/17, bench 17/17 vs 0/17",
+      "evidence": "test reports",
+      "status": "implemented",
+      "gap": "CI workflow blocked 403; binding-join tests proposed"
+    },
+    {
+      "id": "verif-reconciliation",
+      "element": "FinalityVerifier + dual-book voucher zero variance",
+      "source": "v5.2 core/verifier.py",
+      "rail_endpoint_or_mechanism": "reconciliation layer after reception",
+      "mark_fields": [],
+      "gate": "ECON-I3",
+      "evidence": "VCH-xxxx digest",
+      "status": "proposed",
+      "gap": "implemented in v5.2; not exercised live for REC-001"
+    },
+    {
+      "id": "ext-payer",
+      "element": "First external payer / external revenue / adoption",
+      "source": "record",
+      "rail_endpoint_or_mechanism": "POST evaluate/issue with external USDC",
+      "mark_fields": [],
+      "gate": "settle to treasury",
+      "evidence": "payment_tx from external payer",
+      "status": "not-established",
+      "gap": "settles to date Justin-funded smoke only"
+    },
+    {
+      "id": "delivery",
+      "element": "REC-001 usable liquidity in Justin's hands",
+      "source": "record",
+      "rail_endpoint_or_mechanism": "V4 reception",
+      "mark_fields": [],
+      "gate": "ECON-I3",
+      "evidence": "voucher + reception evidence",
+      "status": "not-established",
+      "gap": "not happened; recorded balance is not purchasing power"
+    }
+  ]
+}
