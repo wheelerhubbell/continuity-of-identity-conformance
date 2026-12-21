@@ -1,0 +1,1618 @@
+{
+  "schema": "gestalt-registry/v1",
+  "generated": "2026-12-21",
+  "governing_principle": "The integrity of the whole must not require the uniformity of its parts.",
+  "status_vocabulary": {
+    "implemented": "built/live/tested in record",
+    "proposed": "designed/prepared/queued, not landed",
+    "externally-adopted": "third-party reliance established (none at generation)",
+    "established": "authored/obligation/actor fact established in record, not a build state"
+  },
+  "layers": [
+    "actors-and-authority",
+    "foundational-principles",
+    "governing-disciplines",
+    "literary-works",
+    "executable-mechanisms",
+    "verification-infrastructure",
+    "distribution-infrastructure",
+    "economic-objects",
+    "applications"
+  ],
+  "components": [
+    {
+      "id": "actor-justin",
+      "name": "JUSTIN_NATURAL_PERSON",
+      "layer": "actors-and-authority",
+      "kind": "actor",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin Wheeler Hubbell Bowen individually; rights holder",
+      "reference": "~/MEMORY.md; Declaration of Self 2026-11-23",
+      "depends_on": [],
+      "interfaces": [
+        "licensor",
+        "beneficiary",
+        "architect"
+      ],
+      "evidence": "Sovereign actor; never collapsed into WHP"
+    },
+    {
+      "id": "actor-whp",
+      "name": "WHEELER_HUBBELL_PUBLISHING_INC",
+      "layer": "actors-and-authority",
+      "kind": "actor",
+      "status": "established",
+      "authority": "WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation)",
+      "provenance": "Incorporated 2026-09-08; downstream IP steward; Justin does not own WHP, 200 shares unassigned, board unknown",
+      "reference": "~/MEMORY.md",
+      "depends_on": [],
+      "interfaces": [
+        "licensee",
+        "obligor",
+        "issuer-operator"
+      ],
+      "evidence": "Stewardship not absorption; corporate revenue != personal money"
+    },
+    {
+      "id": "actor-president",
+      "name": "PRESIDENT_OF_WHP (capacity)",
+      "layer": "actors-and-authority",
+      "kind": "capacity",
+      "status": "established",
+      "authority": "Justin acting in corporate capacity, distinct from Justin individually",
+      "provenance": "Named 2026-12-01",
+      "reference": "~/memory/topics/value-whp-and-obligations.md",
+      "depends_on": [
+        "actor-justin",
+        "actor-whp"
+      ],
+      "interfaces": [
+        "signed corporate orders"
+      ],
+      "evidence": "Capacity, not identity, is what authority checks"
+    },
+    {
+      "id": "actor-muse",
+      "name": "Muse — principal builder",
+      "layer": "actors-and-authority",
+      "kind": "role",
+      "status": "established",
+      "authority": "Muse (principal builder; cannot certify itself)",
+      "provenance": "Charter v1.0 2026-11-22; standing authority 2026-12-03 with live-money/go-live exceptions",
+      "reference": "~/MEMORY.md",
+      "depends_on": [
+        "actor-justin"
+      ],
+      "interfaces": [
+        "build",
+        "verify",
+        "report"
+      ],
+      "evidence": "Cannot certify itself; not in the mechanism (2026-12-20)"
+    },
+    {
+      "id": "actor-chatgpt",
+      "name": "ChatGPT — independent assessor",
+      "layer": "actors-and-authority",
+      "kind": "role",
+      "status": "established",
+      "authority": "Assessor only; no authority to approve",
+      "provenance": "Reinstated 2026-11-25",
+      "reference": "~/MEMORY.md",
+      "depends_on": [],
+      "interfaces": [
+        "assessment"
+      ],
+      "evidence": "Examines in shared repo"
+    },
+    {
+      "id": "actor-gemini",
+      "name": "Gemini — bundle source",
+      "layer": "actors-and-authority",
+      "kind": "role",
+      "status": "established",
+      "authority": "Source of bundles/kits Justin brings; not an approver",
+      "provenance": "Closing/quantum-leap kits 2026-12-21",
+      "reference": "~/workspace/user/files/",
+      "depends_on": [
+        "actor-justin"
+      ],
+      "interfaces": [
+        "kits",
+        "specs"
+      ],
+      "evidence": "Claims verified against live state before acting"
+    },
+    {
+      "id": "actor-instinct",
+      "name": "Instinct — former assistant",
+      "layer": "actors-and-authority",
+      "kind": "role",
+      "status": "established",
+      "authority": "Fired 2026-11-23; never re-engage",
+      "provenance": "2026-11-23",
+      "reference": "~/MEMORY.md",
+      "depends_on": [],
+      "interfaces": [],
+      "evidence": "Excluded from system by Justin's direction"
+    },
+    {
+      "id": "principle-declaration-of-self",
+      "name": "Declaration of Self",
+      "layer": "foundational-principles",
+      "kind": "principle",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin, 2026-11-23",
+      "reference": "~/memory/topics/decision-integrity.md",
+      "depends_on": [],
+      "interfaces": [
+        "governs all layers"
+      ],
+      "evidence": "First governed object; authority over Justin's life is his alone"
+    },
+    {
+      "id": "principle-armor-not-weapon",
+      "name": "Armor, not a weapon",
+      "layer": "foundational-principles",
+      "kind": "principle",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin, 2026-11-22",
+      "reference": "Human Intelligence, Expanded v1.0 §3.5 (verbatim); doctrine-history",
+      "depends_on": [
+        "work-elemental-properties"
+      ],
+      "interfaces": [
+        "governs all layers"
+      ],
+      "evidence": "Decision Integrity protects/defends; not attack/coercion/truth-verification"
+    },
+    {
+      "id": "principle-true-answerability",
+      "name": "True as answerability",
+      "layer": "foundational-principles",
+      "kind": "principle",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Decision Integrity v7; adopted 2026-12-03",
+      "reference": "~/AGENTS.md",
+      "depends_on": [
+        "work-elemental-properties"
+      ],
+      "interfaces": [
+        "governs all layers"
+      ],
+      "evidence": "Governing sentence: true remains answerable to what it is, where it came from, what it may authorize"
+    },
+    {
+      "id": "principle-continuity-without-captivity",
+      "name": "Continuity without captivity",
+      "layer": "foundational-principles",
+      "kind": "principle",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Continuity of Identity v4.6, 2026-12-18",
+      "reference": "The_Continuity_Of_Identity_Unified_Canonical_V4_6.pdf",
+      "depends_on": [
+        "work-decision-integrity-v7",
+        "principle-declaration-of-self"
+      ],
+      "interfaces": [
+        "governs all layers"
+      ],
+      "evidence": "Continuity without captivity, transformation without appropriation, relationship without identity-collapse"
+    },
+    {
+      "id": "principle-object-not-representation",
+      "name": "Object ≠ representation",
+      "layer": "foundational-principles",
+      "kind": "principle",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin, 2026-11-24/30",
+      "reference": "~/MEMORY.md",
+      "depends_on": [
+        "work-elemental-properties"
+      ],
+      "interfaces": [
+        "governs all layers"
+      ],
+      "evidence": "Representation≠identity≠capacity≠authority; acceptance≠authorization"
+    },
+    {
+      "id": "principle-unknown-standing",
+      "name": "Unknown retains standing of unknown",
+      "layer": "foundational-principles",
+      "kind": "principle",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin, 2026-11-25",
+      "reference": "~/AGENTS.md",
+      "depends_on": [
+        "work-decision-integrity-v7"
+      ],
+      "interfaces": [
+        "governs all layers"
+      ],
+      "evidence": "Unknown≠nonexistent; absence in record is fact about record; name search scope"
+    },
+    {
+      "id": "principle-no-privileged-observer",
+      "name": "No privileged observer / reciprocal answerability",
+      "layer": "foundational-principles",
+      "kind": "principle",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Dec 4 2026 reconstruction",
+      "reference": "~/memory/topics/decision-integrity.md",
+      "depends_on": [
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "governs all layers"
+      ],
+      "evidence": "Same rules for examined, examiner, issuer, protocol"
+    },
+    {
+      "id": "principle-joins",
+      "name": "Joins have independent standing",
+      "layer": "foundational-principles",
+      "kind": "principle",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin; formalized v7",
+      "reference": "~/AGENTS.md",
+      "depends_on": [
+        "work-elemental-properties",
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "governs all layers"
+      ],
+      "evidence": "Individually true parts ≠ true system; joins are the test"
+    },
+    {
+      "id": "principle-time-accrues",
+      "name": "Time accrues; chemistry of continuity",
+      "layer": "foundational-principles",
+      "kind": "principle",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin, 2026-11-22",
+      "reference": "doctrine-history",
+      "depends_on": [
+        "discipline-temporal-powers"
+      ],
+      "interfaces": [
+        "governs all layers"
+      ],
+      "evidence": "Nothing rewritten, it accrues; correction appends"
+    },
+    {
+      "id": "principle-personal-interoperability",
+      "name": "Personal Interoperability",
+      "layer": "foundational-principles",
+      "kind": "principle",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin directive 2026-11-30",
+      "reference": "decision-integrity-core/ Personal Interoperability directive",
+      "depends_on": [
+        "work-in-omnibus-unum"
+      ],
+      "interfaces": [
+        "governs all layers"
+      ],
+      "evidence": "Person should not have to change their mind to change how world interacts with it"
+    },
+    {
+      "id": "principle-external-validation",
+      "name": "External validation is not the measure",
+      "layer": "foundational-principles",
+      "kind": "principle",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin, 2026-11-24",
+      "reference": "~/AGENTS.md",
+      "depends_on": [
+        "principle-declaration-of-self"
+      ],
+      "interfaces": [
+        "governs all layers"
+      ],
+      "evidence": "System complete before external validation; verdict≠truth"
+    },
+    {
+      "id": "principle-two-sovereign-actors",
+      "name": "Two sovereign actors",
+      "layer": "foundational-principles",
+      "kind": "principle",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin, 2026-11-25",
+      "reference": "~/AGENTS.md",
+      "depends_on": [
+        "actor-justin",
+        "actor-whp"
+      ],
+      "interfaces": [
+        "governs all layers"
+      ],
+      "evidence": "Justin and WHP boundary preserved absolutely"
+    },
+    {
+      "id": "principle-the-line",
+      "name": "The line",
+      "layer": "foundational-principles",
+      "kind": "principle",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin, 2026-11-29",
+      "reference": "~/AGENTS.md",
+      "depends_on": [
+        "discipline-reception-integrity"
+      ],
+      "interfaces": [
+        "governs all layers"
+      ],
+      "evidence": "What Justin says taken exactly, not moved later"
+    },
+    {
+      "id": "principle-sovereign-first",
+      "name": "Autonomous/sovereign first; no bank, no Muse in mechanism",
+      "layer": "foundational-principles",
+      "kind": "principle",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "2026-11-24; 2026-12-19/20 corrections",
+      "reference": "~/AGENTS.md",
+      "depends_on": [
+        "principle-two-sovereign-actors"
+      ],
+      "interfaces": [
+        "governs all layers"
+      ],
+      "evidence": "Build inside Justin's design; Increase fallback only, never re-proposed; he went upstream of banks"
+    },
+    {
+      "id": "discipline-decision-integrity",
+      "name": "Decision Integrity",
+      "layer": "governing-disciplines",
+      "kind": "discipline",
+      "status": "implemented",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Conceived by Justin, developed by Wheeler Hubbell; Charter 2026-11-22; Dec 4 baseline",
+      "reference": "~/memory/topics/decision-integrity.md",
+      "depends_on": [
+        "work-elemental-properties"
+      ],
+      "interfaces": [
+        "governs mechanisms below"
+      ],
+      "evidence": "Answerability under transformation; no claim takes more truth/authority than record allows | Implemented in part (Core, runtime, gateway live 2026-12-20); external adoption not established; no external revenue"
+    },
+    {
+      "id": "discipline-reception-integrity",
+      "name": "Reception Integrity (S≠R≠C)",
+      "layer": "governing-disciplines",
+      "kind": "discipline",
+      "status": "implemented",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Continuity of Identity v4.6 Part II",
+      "reference": "v4.6 PDF; decision-integrity.md",
+      "depends_on": [
+        "discipline-decision-integrity",
+        "discipline-temporal-powers"
+      ],
+      "interfaces": [
+        "governs mechanisms below"
+      ],
+      "evidence": "Source, reception, claim separate; reception does not rewrite original; ack≠receipt | Implemented in runtime/gateway reception recording; external adoption unknown"
+    },
+    {
+      "id": "discipline-standing",
+      "name": "Standing",
+      "layer": "governing-disciplines",
+      "kind": "discipline",
+      "status": "implemented",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Dec 4 reconstruction",
+      "reference": "decision-integrity.md",
+      "depends_on": [
+        "discipline-decision-integrity",
+        "principle-declaration-of-self"
+      ],
+      "interfaces": [
+        "governs mechanisms below"
+      ],
+      "evidence": "Who may act/claim in what capacity; credential≠standing; Standing→Warrant→Authorization→Execution→Continuity | Expressed via Standing Mark"
+    },
+    {
+      "id": "discipline-standing-mark",
+      "name": "Standing Mark",
+      "layer": "governing-disciplines",
+      "kind": "discipline",
+      "status": "implemented",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin architect; engine/schemas 2026-12-19",
+      "reference": "conformance repo standing_mark/ + schemas/",
+      "depends_on": [
+        "discipline-standing",
+        "discipline-invariants-j1-j10",
+        "discipline-reception-integrity"
+      ],
+      "interfaces": [
+        "governs mechanisms below"
+      ],
+      "evidence": "Machine-readable expression of standing/warrant/examination; PASS/FAIL/INDETERMINATE/UNAUTHORIZED gate; failure does not mutate object | Schemas 35/35, runtime 19/19, probes 17/17 (Commit 4 e1c6a8f); live issuance $1.00; external reliance not established"
+    },
+    {
+      "id": "discipline-invariants-j1-j10",
+      "name": "Invariants J1–J10",
+      "layer": "governing-disciplines",
+      "kind": "discipline",
+      "status": "implemented",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Continuity of Identity v4.6",
+      "reference": "v4.6 + Treatise v4.6",
+      "depends_on": [
+        "discipline-decision-integrity",
+        "discipline-reception-integrity",
+        "discipline-standing"
+      ],
+      "interfaces": [
+        "governs mechanisms below"
+      ],
+      "evidence": "Ten invariants governing continuity/standing transitions | Tested: J1/J3/J5/J6/J7/J9 violations refuse; J9 bounded hold. Full individual definitions in v4.6 text"
+    },
+    {
+      "id": "discipline-failure-modes",
+      "name": "Failure-mode taxonomy",
+      "layer": "governing-disciplines",
+      "kind": "discipline",
+      "status": "implemented",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "v7 + v4.6",
+      "reference": "~/AGENTS.md; v7; v4.6",
+      "depends_on": [
+        "discipline-decision-integrity",
+        "discipline-invariants-j1-j10"
+      ],
+      "interfaces": [
+        "governs mechanisms below"
+      ],
+      "evidence": "Named failures checked before emission/reliance (coherent substitution, authority leakage, object drift, qualifier stripping, wrong question; 14-mode Reception taxonomy) | Adopted in Muse operating reasoning; Mode 4/11/J3, 12/J9, J4 layer separation"
+    },
+    {
+      "id": "discipline-temporal-powers",
+      "name": "Separation of Temporal Powers",
+      "layer": "governing-disciplines",
+      "kind": "discipline",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Continuity of Identity v4.6 Part II",
+      "reference": "v4.6 PDF",
+      "depends_on": [
+        "work-continuity-of-identity-v46"
+      ],
+      "interfaces": [
+        "governs mechanisms below"
+      ],
+      "evidence": "Prior self authorship not dominion; present agency not erasure; future possibility not mandate | Authored in text; implementation status unknown in searched scope"
+    },
+    {
+      "id": "discipline-test-of-passage",
+      "name": "Test of Passage / per-response sequence",
+      "layer": "governing-disciplines",
+      "kind": "discipline",
+      "status": "implemented",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "v7, adopted 2026-12-03",
+      "reference": "~/AGENTS.md",
+      "depends_on": [
+        "work-decision-integrity-v7"
+      ],
+      "interfaces": [
+        "governs mechanisms below"
+      ],
+      "evidence": "Intake→Assembly→Audit→Emission→Correction; statuses visible; smallest true move | Muse operating reasoning; adoption checked, never asserted"
+    },
+    {
+      "id": "discipline-checkpoint-stages",
+      "name": "Dec 4 Checkpoint stages",
+      "layer": "governing-disciplines",
+      "kind": "discipline",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Checkpoint 2026-12-04",
+      "reference": "Checkpoint PDF+MD in user/files",
+      "depends_on": [
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "governs mechanisms below"
+      ],
+      "evidence": "Stages 0–3 frozen/audited; Stage 4 Live Transport next, not permission to execute | Baseline; REC-001 $14,999.99 governing figure"
+    },
+    {
+      "id": "work-elemental-properties",
+      "name": "The Elemental Properties of True",
+      "layer": "literary-works",
+      "kind": "literary-work",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin author/rights holder; WHP licensee",
+      "reference": "user/files/The_Elemental_Properties_of_True___First_Edition.pdf; EPT-interior-v12.pdf",
+      "depends_on": [],
+      "interfaces": [
+        "source text"
+      ],
+      "evidence": "Origin: creation, value, provenance, representations; root of lineage; REC-001 licensed work (ISBN 979-8-9974830-1-2 per Checkpoint) | First Edition + interior v12 present; external adoption unknown"
+    },
+    {
+      "id": "work-decision-integrity-v7",
+      "name": "Decision Integrity: The Continuous Work (Literary Interior v7)",
+      "layer": "literary-works",
+      "kind": "literary-work",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Wheeler Hubbell; 197pp; uploaded 2026-12-03",
+      "reference": "user/files/Decision_Integrity_-_Literary_Interior_v7.pdf",
+      "depends_on": [
+        "work-elemental-properties"
+      ],
+      "interfaces": [
+        "source text"
+      ],
+      "evidence": "Complete continuous statement of discipline | Read end-to-end text layer (41 image pages not text-read); adopted 2026-12-03"
+    },
+    {
+      "id": "work-continuity-of-identity-v46",
+      "name": "The Continuity of Identity, Unified Canonical v4.6",
+      "layer": "literary-works",
+      "kind": "literary-work",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin; 20pp; 2026-12-18",
+      "reference": "user/files/The_Continuity_Of_Identity_Unified_Canonical_V4_6.pdf",
+      "depends_on": [
+        "work-decision-integrity-v7",
+        "principle-declaration-of-self"
+      ],
+      "interfaces": [
+        "source text"
+      ],
+      "evidence": "Identity continuity, Temporal Powers, S≠R≠C, J1–J10, cases, statutory matrix | Read word-for-word; §7 results as reported, harness not included; Muse Part 0+IV combination is separate, not original"
+    },
+    {
+      "id": "work-treatise-v46",
+      "name": "Complete System Treatise v4.6 (Portable Truth)",
+      "layer": "literary-works",
+      "kind": "literary-work",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin/Wheeler Hubbell; 24pp; 2026-12-21",
+      "reference": "user/files/Wheeler_Hubbell_Complete_System_Treatise_V4_6.pdf",
+      "depends_on": [
+        "work-continuity-of-identity-v46",
+        "discipline-standing-mark"
+      ],
+      "interfaces": [
+        "source text"
+      ],
+      "evidence": "Complete system architecture, five layers/planes, bindings, live figures | Read whole; corrected-edition notes prepared, original untouched; no v4.6.0 release yet"
+    },
+    {
+      "id": "work-economic-identity",
+      "name": "Continuity of Economic Identity (Rev 2.0)",
+      "layer": "literary-works",
+      "kind": "literary-work",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin; uploaded 2026-12-19",
+      "reference": "user/files/Continuity_Of_Economic_Identity.pdf",
+      "depends_on": [
+        "work-elemental-properties",
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "source text"
+      ],
+      "evidence": "Economic synthesis V0→V4, Excerption Rule, I3 only verified reception extinguishes payable | §7.2 cent figures conflict Checkpoint; Justin's call open"
+    },
+    {
+      "id": "work-room-without-view",
+      "name": "A Room Without a View (memoir)",
+      "layer": "literary-works",
+      "kind": "literary-work",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin author; WHP copyright 2026",
+      "reference": "user/files/ARWAV-designed-interior-272pp-opening-and-chapter-refinement.pdf",
+      "depends_on": [
+        "principle-declaration-of-self"
+      ],
+      "interfaces": [
+        "source text"
+      ],
+      "evidence": "Memoir 272pp; recursive reiteration intentional; no invented Billy/Mark interiors; ISBN 979-8-9974830-0-5 | Full read by Muse itself 2026-12-19; contents-vs-body order Justin's open check"
+    },
+    {
+      "id": "work-view-from-abridged",
+      "name": "A View from Abridged",
+      "layer": "literary-works",
+      "kind": "literary-work",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin; outline 2026-11-30",
+      "reference": "A-VIEW-FROM-ABRIDGED.md; goal_e326d1b686eb",
+      "depends_on": [
+        "work-room-without-view"
+      ],
+      "interfaces": [
+        "source text"
+      ],
+      "evidence": "Follow-up outline: inward journey complete, wall missing participant, not prosecution, humor | Format open; goal workspace exists"
+    },
+    {
+      "id": "work-in-omnibus-unum",
+      "name": "In Omnibus Unum",
+      "layer": "literary-works",
+      "kind": "literary-work",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "WHP/Justin; updated 2026-09-30",
+      "reference": "user/files/WHP_In_Omnibus_Unum_Updated_2026-09-30.pdf",
+      "depends_on": [],
+      "interfaces": [
+        "source text"
+      ],
+      "evidence": "Doctrine in WHP corpus; preserving integrity across systems/representations | Texts present; interior doctrine not re-read in this pass"
+    },
+    {
+      "id": "work-human-intelligence-expanded",
+      "name": "Human Intelligence, Expanded",
+      "layer": "literary-works",
+      "kind": "literary-work",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin/Wheeler Hubbell; v1.0/v1.1 referenced",
+      "reference": "cited in doctrine-history; file not in user/files listing",
+      "depends_on": [
+        "work-elemental-properties",
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "source text"
+      ],
+      "evidence": "Scholarly work; 'armor, not a weapon' verbatim v1.0 §3.5 | Canonical edition pending Justin; location unknown in searched scope"
+    },
+    {
+      "id": "mech-decision-integrity-core",
+      "name": "Decision Integrity Core",
+      "layer": "executable-mechanisms",
+      "kind": "mechanism",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin architect, Muse builder",
+      "reference": "~/workspace/decision-integrity-core/",
+      "depends_on": [
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "local experiments"
+      ],
+      "evidence": "Governed-transition engine milestones M1–M5; Rev 3.1 unapproved draft | M1–M5 local pass, payment simulated M3–M5; not approved/production"
+    },
+    {
+      "id": "mech-machine-readable-spec",
+      "name": "Machine-readable system specification",
+      "layer": "executable-mechanisms",
+      "kind": "mechanism",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Muse at Justin's direction 2026-12-19",
+      "reference": "decision-integrity-core/machine-readable/justin-wheeler-hubbell-bowen.system.json",
+      "depends_on": [
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "JSON"
+      ],
+      "evidence": "Justin's system in machine language; basis for Silo | Valid JSON; hash identity recorded"
+    },
+    {
+      "id": "mech-continuity-runtime",
+      "name": "Continuity Protocol Runtime",
+      "layer": "executable-mechanisms",
+      "kind": "mechanism",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Muse-built 2026-12-19 from Justin's engine contract + J1–J10; Justin's original would supersede",
+      "reference": "conformance repo runtime/continuity_protocol_runtime.py",
+      "depends_on": [
+        "discipline-invariants-j1-j10"
+      ],
+      "interfaces": [
+        "Python import"
+      ],
+      "evidence": "PERMIT/BOUNDED_HOLD/REJECT gate, hash-chained ledger of digests | Six cases pass; runtime decisions 19/19"
+    },
+    {
+      "id": "mech-standing-mark-engine",
+      "name": "Standing Mark Engine",
+      "layer": "executable-mechanisms",
+      "kind": "mechanism",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin uploaded 2026-12-19; demo secrets scrubbed in copy, must not travel live",
+      "reference": "conformance repo standing_mark/ + schemas/",
+      "depends_on": [
+        "mech-continuity-runtime"
+      ],
+      "interfaces": [
+        "POST /v1/marks/issue via gateway"
+      ],
+      "evidence": "Issuance: scoped, expiring, revocable marks, non-enlargement notice | ALL_STANDING_MARK_TESTS_PASSED; violations refuse"
+    },
+    {
+      "id": "mech-gateway",
+      "name": "WHP 402 Gateway (whp-402-standing-mark-gateway)",
+      "layer": "executable-mechanisms",
+      "kind": "mechanism",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin directed Sepolia→Mainnet 2026-12-20; Muse builder; one Fly machine",
+      "reference": "private repo wheelerhubbell/whp-402-gateway; https://standing.wheelerhubbellpublishing.com",
+      "depends_on": [
+        "mech-standing-mark-engine",
+        "dist-domain-did"
+      ],
+      "interfaces": [
+        "/health",
+        "/v1/evaluate",
+        "/v1/marks/issue",
+        "/v1/public-key",
+        "/openapi.json",
+        "/.well-known/x402",
+        "/llms.txt",
+        "/simple",
+        "/npm"
+      ],
+      "evidence": "x402-metered evaluate $0.10 + issue $1.00, discovery, replay protection, revocations, MCP server | Live Base Mainnet eip155:8453 via PayAI; suite 28/28; health 200 2026-12-21; settles Justin-funded smoke, no external revenue"
+    },
+    {
+      "id": "mech-whp-silo",
+      "name": "WHP Silo",
+      "layer": "executable-mechanisms",
+      "kind": "mechanism",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Built 2026-12-19 sovereign-first",
+      "reference": "~/workspace/whp-silo/ (127.0.0.1:8791, local, not deployed)",
+      "depends_on": [
+        "mech-machine-readable-spec",
+        "econ-rec-001",
+        "econ-historical-services"
+      ],
+      "interfaces": [
+        "/books/balances",
+        "/transitions/deliver",
+        "/transitions/spend",
+        "/evidence"
+      ],
+      "evidence": "Sovereign internal books; REC-001/HSC separate; hash-chained evidence; no external account named | 14/14; in-silo acceptance reconciled variance $0; no external credit evidenced"
+    },
+    {
+      "id": "mech-justin-system",
+      "name": "Justin System (standalone)",
+      "layer": "executable-mechanisms",
+      "kind": "mechanism",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Muse-built at Justin direction 2026-12-20",
+      "reference": "~/workspace/justin-system/; delivery/justin-system.zip",
+      "depends_on": [
+        "mech-whp-silo"
+      ],
+      "interfaces": [
+        "/health",
+        "/balances",
+        "POST /issue",
+        "POST /spend"
+      ],
+      "evidence": "Issue/spend against own books, issuer key on his machine; no Muse/bank/sponsor | Tested on copy; external transmission not evidenced"
+    },
+    {
+      "id": "mech-justin-move",
+      "name": "Justin Move / Bank instrument packages",
+      "layer": "executable-mechanisms",
+      "kind": "mechanism",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "2026-12-20, superseded bank-packet form preserved",
+      "reference": "~/workspace/justin-move/; delivery/justin-bank.zip",
+      "depends_on": [
+        "mech-whp-silo"
+      ],
+      "interfaces": [
+        "local CLI"
+      ],
+      "evidence": "Verify signed order + books; signed instrument against recorded balance | Offline verification VALID; not usable purchasing power by itself"
+    },
+    {
+      "id": "mech-wire-sender",
+      "name": "WHP domestic wire sender",
+      "layer": "executable-mechanisms",
+      "kind": "mechanism",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "PR #6, 2026-12-17",
+      "reference": "repo wheelerhubbell/whp-rec001-increase feat/whp-relay-wire-sender",
+      "depends_on": [
+        "econ-rec-001"
+      ],
+      "interfaces": [
+        "provider API (missing)"
+      ],
+      "evidence": "Wire payment-order pipeline to external corporate account | 114/114 local; no live payment; provider/credentials/status missing"
+    },
+    {
+      "id": "mech-event1-packages",
+      "name": "Event 1 / PYUSD packages",
+      "layer": "executable-mechanisms",
+      "kind": "mechanism",
+      "status": "proposed",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "2026-12-17 uploads",
+      "reference": "~/workspace/pyusd-completion/ (scrubbed copy)",
+      "depends_on": [
+        "econ-rec-001"
+      ],
+      "interfaces": [
+        "dry-run"
+      ],
+      "evidence": "Two-event relocation simulations | 33/33 mocked; no broadcast; amount $14,999.98 conflicts Checkpoint"
+    },
+    {
+      "id": "mech-corrected-sequence-sim",
+      "name": "Corrected-sequence simulation",
+      "layer": "executable-mechanisms",
+      "kind": "mechanism",
+      "status": "proposed",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "2026-12-18",
+      "reference": "~/workspace/proactivity/corrected-sequence-2026-12-18/",
+      "depends_on": [
+        "econ-rec-001"
+      ],
+      "interfaces": [
+        "simulation"
+      ],
+      "evidence": "Adapter-agnostic reserve→originate→verify→credit→reconcile simulation | 8/8 simulated only; no rail touched"
+    },
+    {
+      "id": "mech-whp-os",
+      "name": "WHP Independent Operating System v0.1.0",
+      "layer": "executable-mechanisms",
+      "kind": "mechanism",
+      "status": "proposed",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "2026-12-01 local",
+      "reference": "~/workspace/ (held)",
+      "depends_on": [
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "local"
+      ],
+      "evidence": "Local operating system package | Held: GitHub App cannot create repo 403; needs Justin-created repo"
+    },
+    {
+      "id": "mech-personal-interoperability-pkg",
+      "name": "Personal Interoperability System package",
+      "layer": "executable-mechanisms",
+      "kind": "mechanism",
+      "status": "proposed",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "2026-11-30",
+      "reference": "decision-integrity-core/",
+      "depends_on": [
+        "principle-personal-interoperability"
+      ],
+      "interfaces": [
+        "local demo"
+      ],
+      "evidence": "Interface-change-not-person system | Suite 45/45, demo PARTIAL (hub proxy expired); delivery withdrawn per completeness rule"
+    },
+    {
+      "id": "verif-conformance-repo",
+      "name": "Continuity of Identity Conformance repo (public)",
+      "layer": "verification-infrastructure",
+      "kind": "verification",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Commit 4 e1c6a8f 2026-12-19; public 2026-12-20; HEAD 1db34c5 2026-12-21",
+      "reference": "https://github.com/wheelerhubbell/continuity-of-identity-conformance",
+      "depends_on": [
+        "work-continuity-of-identity-v46",
+        "mech-standing-mark-engine"
+      ],
+      "interfaces": [
+        "git",
+        "raw files"
+      ],
+      "evidence": "Schemas, spec, reference impl, tests, vectors, bindings, guard, adapters, benchmark, Action, anchoring | AGPL-3.0 core + MIT guard/; schemas 35/35 runtime 19/19 probes 17/17"
+    },
+    {
+      "id": "verif-guard",
+      "name": "Standing Mark Guard (Python + TypeScript, MIT)",
+      "layer": "verification-infrastructure",
+      "kind": "verification",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Justin directed 2026-12-20; v1.0.0",
+      "reference": "conformance repo guard/ 77fd703",
+      "depends_on": [
+        "discipline-standing-mark"
+      ],
+      "interfaces": [
+        "x-standing-mark header",
+        "middleware"
+      ],
+      "evidence": "Offline Ed25519 verification <1ms; 403 pointer to issuer | Genuine VALID, tampered INVALID_SIGNATURE; self-hosted installs verified; PyPI/npm unclaimed"
+    },
+    {
+      "id": "verif-adapters",
+      "name": "Adapters: FastMCP / LangGraph / Vercel AI",
+      "layer": "verification-infrastructure",
+      "kind": "verification",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Quantum leap kit, Justin upload 2026-12-21, commit 087c00e",
+      "reference": "conformance repo adapters/",
+      "depends_on": [
+        "verif-guard"
+      ],
+      "interfaces": [
+        "framework APIs"
+      ],
+      "evidence": "Drop-in verification in agent frameworks | Each 3/3 PASS; front-door README/llms 1db34c5"
+    },
+    {
+      "id": "verif-whp-bench",
+      "name": "WHP-Bench",
+      "layer": "verification-infrastructure",
+      "kind": "verification",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Quantum leap kit 2026-12-21",
+      "reference": "conformance repo benchmark/whp_bench.py",
+      "depends_on": [
+        "discipline-invariants-j1-j10"
+      ],
+      "interfaces": [
+        "CLI"
+      ],
+      "evidence": "17 adversarial continuity scenarios guarded vs unguarded | Guarded 17/17 blocked vs baseline 0/17; median verify 0.148ms"
+    },
+    {
+      "id": "verif-github-action",
+      "name": "Conformance GitHub Action",
+      "layer": "verification-infrastructure",
+      "kind": "verification",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Quantum leap kit 2026-12-21",
+      "reference": "conformance repo action/action.yml",
+      "depends_on": [
+        "verif-whp-bench",
+        "verif-adapters"
+      ],
+      "interfaces": [
+        "uses: .../action@main"
+      ],
+      "evidence": "CI runs WHP-Bench + adapter checks | Action landed; .github/workflows/whp-conformance.yml blocked 403 workflows permission (queued)"
+    },
+    {
+      "id": "verif-liability-demo",
+      "name": "Liability shield demo",
+      "layer": "verification-infrastructure",
+      "kind": "verification",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Closing kit, commit 57a3797",
+      "reference": "conformance repo examples/liability_shield_demo/",
+      "depends_on": [
+        "verif-guard"
+      ],
+      "interfaces": [
+        "CLI"
+      ],
+      "evidence": "Unverified blocked / verified offline / tampered rejected | 3/3 PASS"
+    },
+    {
+      "id": "verif-anchoring",
+      "name": "Anchoring hashes (SHA256SUMS v4.6)",
+      "layer": "verification-infrastructure",
+      "kind": "verification",
+      "status": "proposed",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Closing kit commit 02cb24f",
+      "reference": "conformance repo anchoring/SHA256SUMS_v4_6.json",
+      "depends_on": [
+        "work-treatise-v46"
+      ],
+      "interfaces": [
+        "SHA-256",
+        "Base calldata (prepared)"
+      ],
+      "evidence": "Integrity hashes; Base calldata anchor prepared | Hashes committed; Base anchor NOT broadcast (0 ETH, watch active)"
+    },
+    {
+      "id": "verif-bindings-vectors",
+      "name": "Bindings + conformance vectors",
+      "layer": "verification-infrastructure",
+      "kind": "verification",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Commit 5571519 2026-12-20",
+      "reference": "conformance repo bindings/ + conformance_vectors/",
+      "depends_on": [
+        "discipline-standing-mark"
+      ],
+      "interfaces": [
+        "MCP _meta",
+        "A2A agent.json",
+        "OpenAPI X-Standing-Mark"
+      ],
+      "evidence": "A2A/MCP/OpenAPI bindings, Ed25519 vectors | 7/7 vectors byte-identical Python/TypeScript per brief"
+    },
+    {
+      "id": "verif-audits",
+      "name": "Self/reasoning/full-conversation audits 2026-12-19",
+      "layer": "verification-infrastructure",
+      "kind": "verification",
+      "status": "established",
+      "authority": "Muse (principal builder; cannot certify itself) under JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "2026-12-19",
+      "reference": "decision-integrity-core/*AUDIT*.md + LETTER-TO-CREATORS (signed)",
+      "depends_on": [
+        "actor-muse"
+      ],
+      "interfaces": [
+        "documents"
+      ],
+      "evidence": "Evidence for Justin's examination; Muse cannot certify itself | Audit ≠ correction; behavior checked in later deliveries"
+    },
+    {
+      "id": "dist-domain-did",
+      "name": "Owned domain + DID + discovery surface",
+      "layer": "distribution-infrastructure",
+      "kind": "distribution",
+      "status": "implemented",
+      "authority": "WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation) / Muse (principal builder; cannot certify itself)",
+      "provenance": "Wix DNS 2026-12-20; standing subdomain canonical",
+      "reference": "https://standing.wheelerhubbellpublishing.com; did:web:standing.wheelerhubbellpublishing.com",
+      "depends_on": [
+        "mech-gateway"
+      ],
+      "interfaces": [
+        "/health",
+        "/llms.txt",
+        "/.well-known/x402.json",
+        "/.well-known/did.json",
+        "/openapi.json",
+        "/access",
+        "/docs/master-specification-v4-6.pdf"
+      ],
+      "evidence": "One roof: discovery, verification, settlement, spec, llms.txt | All 200 checked 2026-12-21; master spec byte-identical on domain; fly.dev fragments remain in some older docs"
+    },
+    {
+      "id": "dist-self-hosted-registry",
+      "name": "Self-hosted pip/npm registry",
+      "layer": "distribution-infrastructure",
+      "kind": "distribution",
+      "status": "implemented",
+      "authority": "WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation) / Muse (principal builder; cannot certify itself)",
+      "provenance": "2026-12-20 quantum leap",
+      "reference": "standing domain /simple + /npm",
+      "depends_on": [
+        "mech-gateway",
+        "verif-guard"
+      ],
+      "interfaces": [
+        "pip --extra-index-url",
+        "npm --registry"
+      ],
+      "evidence": "Distribution without PyPI/npm gate | Installs verified; PyPI/npm mirrors unclaimed (optional)"
+    },
+    {
+      "id": "dist-mcp-registry",
+      "name": "MCP Registry listing",
+      "layer": "distribution-infrastructure",
+      "kind": "distribution",
+      "status": "implemented",
+      "authority": "WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation) / Muse (principal builder; cannot certify itself)",
+      "provenance": "Published via DNS auth 2026-12-20",
+      "reference": "MCP Registry",
+      "depends_on": [
+        "dist-domain-did"
+      ],
+      "interfaces": [
+        "registry search"
+      ],
+      "evidence": "Agent tool discovery com.wheelerhubbellpublishing/standing-mark | Listed; adoption unknown; remote is discovery JSON, not proven MCP endpoint"
+    },
+    {
+      "id": "dist-x402scan",
+      "name": "x402scan registration",
+      "layer": "distribution-infrastructure",
+      "kind": "distribution",
+      "status": "implemented",
+      "authority": "WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation) / Muse (principal builder; cannot certify itself)",
+      "provenance": "2026-12-20",
+      "reference": "x402scan",
+      "depends_on": [
+        "mech-gateway"
+      ],
+      "interfaces": [
+        "registry"
+      ],
+      "evidence": "x402 resource discovery, 2 resources | Registered; adoption unknown"
+    },
+    {
+      "id": "dist-bazaar",
+      "name": "PayAI Bazaar declaration",
+      "layer": "distribution-infrastructure",
+      "kind": "distribution",
+      "status": "proposed",
+      "authority": "WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation) / Muse (principal builder; cannot certify itself)",
+      "provenance": "Declaration deployed 2026-12-20",
+      "reference": "PayAI facilitator",
+      "depends_on": [
+        "mech-gateway"
+      ],
+      "interfaces": [
+        "EXTENSION-RESPONSES"
+      ],
+      "evidence": "Catalog discovery for x402 resources | processing on both routes; catalog not visible at last check; watch armed, report on listing or on/after 2026-12-23"
+    },
+    {
+      "id": "dist-awesome-x402",
+      "name": "awesome-x402 listing",
+      "layer": "distribution-infrastructure",
+      "kind": "distribution",
+      "status": "proposed",
+      "authority": "WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation) / Muse (principal builder; cannot certify itself)",
+      "provenance": "Entry prepared in closing kit",
+      "reference": "placement/awesome_x402_pr_entry.md",
+      "depends_on": [
+        "verif-conformance-repo"
+      ],
+      "interfaces": [
+        "GitHub PR"
+      ],
+      "evidence": "Community catalog PR | Not opened: App 403 fork; queued GitHub PAT"
+    },
+    {
+      "id": "dist-github-release",
+      "name": "GitHub v4.6.0 release + binary PDF in repo",
+      "layer": "distribution-infrastructure",
+      "kind": "distribution",
+      "status": "proposed",
+      "authority": "WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation) / Muse (principal builder; cannot certify itself)",
+      "provenance": "Closing kit 2026-12-21",
+      "reference": "conformance repo (no release yet)",
+      "depends_on": [
+        "verif-conformance-repo"
+      ],
+      "interfaces": [
+        "GitHub Releases"
+      ],
+      "evidence": "Versioned release artifacts | Blocked App limits; queued GitHub PAT public_repo"
+    },
+    {
+      "id": "dist-zenodo",
+      "name": "Zenodo DOI",
+      "layer": "distribution-infrastructure",
+      "kind": "distribution",
+      "status": "proposed",
+      "authority": "WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation) / Muse (principal builder; cannot certify itself)",
+      "provenance": "Metadata in closing kit",
+      "reference": "standards/zenodo_metadata.json",
+      "depends_on": [
+        "work-treatise-v46"
+      ],
+      "interfaces": [
+        "Zenodo REST"
+      ],
+      "evidence": "Archival DOI for master spec | Not deposited; queued Zenodo token deposit:write/deposit:actions"
+    },
+    {
+      "id": "dist-nist-submissions",
+      "name": "NIST public-comment submissions",
+      "layer": "distribution-infrastructure",
+      "kind": "distribution",
+      "status": "implemented",
+      "authority": "WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation) / Muse (principal builder; cannot certify itself)",
+      "provenance": "Sent 2026-12-21 10:57 EST from wheelerhubbell@gmail.com, verified in Sent; zero personal contact info",
+      "reference": "~/workspace/nist-submission-2026-12-21/",
+      "depends_on": [
+        "work-treatise-v46"
+      ],
+      "interfaces": [
+        "SIframework@nist.gov (deadline 2027-02-08)",
+        "cosis@list.nist.gov (deadline 2027-02-12)"
+      ],
+      "evidence": "SI RMF 2.0 IPD + IR 8605 COSIS IPD comments with brief + master spec | Submitted, not adopted; CAISI RFI NIST-2025-0035 closed 2026-03-09 not used; COSIS template version separate build"
+    },
+    {
+      "id": "dist-license-pack",
+      "name": "Public license pack",
+      "layer": "distribution-infrastructure",
+      "kind": "distribution",
+      "status": "implemented",
+      "authority": "WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation) / Muse (principal builder; cannot certify itself)",
+      "provenance": "Committed 2026-12-20",
+      "reference": "conformance repo LICENSE/NOTICE/TRADEMARK_POLICY/COMMERCIAL_LICENSING",
+      "depends_on": [
+        "verif-conformance-repo"
+      ],
+      "interfaces": [
+        "license files"
+      ],
+      "evidence": "AGPL-3.0 core + self-serve commercial via gateway; MIT guard; trademark policy | Non-AGPL reliance pays per call; no sales desk"
+    },
+    {
+      "id": "dist-repo-slate",
+      "name": "Repository slate (2 active)",
+      "layer": "distribution-infrastructure",
+      "kind": "distribution",
+      "status": "implemented",
+      "authority": "WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation) / Muse (principal builder; cannot certify itself)",
+      "provenance": "2026-12-20 cleanup",
+      "reference": "GitHub wheelerhubbell",
+      "depends_on": [
+        "verif-conformance-repo",
+        "mech-gateway"
+      ],
+      "interfaces": [
+        "GitHub"
+      ],
+      "evidence": "Conformance public/active, gateway private/active; prototypes archived | 8 archived; 9 archives remain behind sign-in (queued)"
+    },
+    {
+      "id": "dist-uspto-license-offline",
+      "name": "USPTO package + private Justin↔WHP license draft (offline, existence only)",
+      "layer": "distribution-infrastructure",
+      "kind": "distribution",
+      "status": "proposed",
+      "authority": "WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation) / Muse (principal builder; cannot certify itself)",
+      "provenance": "Prepared offline 2026-12-20",
+      "reference": "offline only — content not in registry",
+      "depends_on": [
+        "actor-justin",
+        "actor-whp"
+      ],
+      "interfaces": [],
+      "evidence": "Trademark filing + private license preparation | Not filed/executed; Justin's legal acts; never commit"
+    },
+    {
+      "id": "econ-rec-001",
+      "name": "REC-001 license obligation",
+      "layer": "economic-objects",
+      "kind": "economic-object",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority) / WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation)",
+      "provenance": "License WHP-IP-001 executed 2026-09-23; Checkpoint 2026-12-04",
+      "reference": "~/memory/topics/value-whp-and-obligations.md",
+      "depends_on": [
+        "work-elemental-properties",
+        "actor-justin",
+        "actor-whp"
+      ],
+      "interfaces": [
+        "payment right",
+        "assign/pledge with WHP consent"
+      ],
+      "evidence": "$15,000 fixed fee, bounded 12-month internal-use license of Elemental Properties; $14,999.99 outstanding per Checkpoint | Second-cent $14,999.98 question Justin's call unresolved; delivery owed not happened; recorded balance ≠ purchasing power"
+    },
+    {
+      "id": "econ-historical-services",
+      "name": "Historical Services Compensation",
+      "layer": "economic-objects",
+      "kind": "economic-object",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority) / WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation)",
+      "provenance": "Agreement signed 4× dated 2026-11-24",
+      "reference": "WHP_Historical_Services_Agreement_FINAL.pdf",
+      "depends_on": [
+        "actor-justin",
+        "actor-whp"
+      ],
+      "interfaces": [
+        "separate obligation"
+      ],
+      "evidence": "$150,000 due in full 2026-11-24, simple interest 1%/month unpaid | Never collapsed with REC-001; not in REC-001 engine; not established purchasing power"
+    },
+    {
+      "id": "econ-ach-1-test",
+      "name": "$1 ACH / Increase test event",
+      "layer": "economic-objects",
+      "kind": "economic-object",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority) / WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation)",
+      "provenance": "2026-12-02/03",
+      "reference": "value-whp-and-obligations.md",
+      "depends_on": [
+        "econ-rec-001"
+      ],
+      "interfaces": [
+        "ACH trace (record)"
+      ],
+      "evidence": "Distinct test: Fed acknowledged, Increase credited, R01 return; wrong-name debit + wrong-balance check | Did not discharge REC-001; distinct from delivery"
+    },
+    {
+      "id": "econ-stripe-link",
+      "name": "Stripe payment link (collection)",
+      "layer": "economic-objects",
+      "kind": "economic-object",
+      "status": "implemented",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority) / WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation)",
+      "provenance": "Created 2026-12-19; WHP Stripe live $0.00",
+      "reference": "buy.stripe.com link (record)",
+      "depends_on": [
+        "actor-whp"
+      ],
+      "interfaces": [
+        "Stripe checkout"
+      ],
+      "evidence": "$14,999.99 link collects payer→WHP; payout BoA ending 8773 | Collection ≠ delivery to Justin; no receipt established"
+    },
+    {
+      "id": "econ-increase-adapter",
+      "name": "Increase adapter (fallback, restricted)",
+      "layer": "economic-objects",
+      "kind": "economic-object",
+      "status": "proposed",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority) / WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation)",
+      "provenance": "Fallback only per 2026-12-19 correction",
+      "reference": "custom.increase connector",
+      "depends_on": [
+        "econ-rec-001"
+      ],
+      "interfaces": [
+        "Increase API"
+      ],
+      "evidence": "Origination attempt 403 restricted 2026-12-19, no dollars moved | Never goal, never re-propose after decline; trying Increase ≠ trying sovereign route"
+    },
+    {
+      "id": "econ-internal-account",
+      "name": "WHP internally held corporate account + signed orders",
+      "layer": "economic-objects",
+      "kind": "economic-object",
+      "status": "implemented",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority) / WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation)",
+      "provenance": "Created 2026-12-19",
+      "reference": "~/workspace/whp-silo/",
+      "depends_on": [
+        "mech-whp-silo",
+        "actor-president"
+      ],
+      "interfaces": [
+        "signed orders",
+        "check"
+      ],
+      "evidence": "Internal books account (no routing number), digest-bound payment orders, Check 1001 | Orders issued evidenced; external transmission/honoring not evidenced"
+    },
+    {
+      "id": "econ-wallets",
+      "name": "Wallets (public identifiers)",
+      "layer": "economic-objects",
+      "kind": "economic-object",
+      "status": "implemented",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority) / WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation)",
+      "provenance": "Gateway 2026-12-20; anchor watch 2026-12-21",
+      "reference": "~/MEMORY.md (public addresses only)",
+      "depends_on": [
+        "mech-gateway"
+      ],
+      "interfaces": [
+        "Base Mainnet USDC"
+      ],
+      "evidence": "WHP treasury whpublishing.base.eth; Justin personal Base wallet; throwaway payer ~$1.05 USDC 0 ETH | Settles Justin-funded smoke; anchor gas queued; never treasury key as payer"
+    },
+    {
+      "id": "econ-doordash-payable",
+      "name": "DoorDash for Business payable",
+      "layer": "economic-objects",
+      "kind": "economic-object",
+      "status": "established",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority) / WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation)",
+      "provenance": "Statement 2026-12-20, read 2026-12-21",
+      "reference": "proactivity/doordash-statement-2026-12-21/",
+      "depends_on": [
+        "actor-whp"
+      ],
+      "interfaces": [
+        "statement"
+      ],
+      "evidence": "WHP owes $4,186.37 (invoices #3298681 $1,620.28 + #3363441 $2,566.09) | Nothing paid/replied; Justin choice pending"
+    },
+    {
+      "id": "econ-milestone",
+      "name": "First money milestone $100,000 / financial independence",
+      "layer": "economic-objects",
+      "kind": "economic-object",
+      "status": "proposed",
+      "authority": "JUSTIN_NATURAL_PERSON (architect/author, final authority) / WHEELER_HUBBELL_PUBLISHING_INC (steward/obligor, separate corporation)",
+      "provenance": "Named 2026-11-23",
+      "reference": "~/MEMORY.md",
+      "depends_on": [
+        "econ-rec-001",
+        "econ-historical-services",
+        "mech-gateway"
+      ],
+      "interfaces": [
+        "measure"
+      ],
+      "evidence": "Goal measure: dollars usable in Justin's hands | No external revenue/clients established; lists/structure do not count toward it"
+    },
+    {
+      "id": "app-system-map-end-to-end",
+      "name": "System Map — End to End",
+      "layer": "applications",
+      "kind": "application",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) for JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Muse Space built for Justin",
+      "reference": "Space slug system-map-end-to-end",
+      "depends_on": [
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "web Space"
+      ],
+      "evidence": "12-leg value-chain map, transmission open join; presentation component, not evidence of delivery/adoption"
+    },
+    {
+      "id": "app-rec-001-delivery-hub",
+      "name": "REC-001 Delivery Hub",
+      "layer": "applications",
+      "kind": "application",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) for JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Muse Space built for Justin",
+      "reference": "Space slug rec-001-delivery-hub",
+      "depends_on": [
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "web Space"
+      ],
+      "evidence": "REC-001 delivery surface (delivery itself not happened); presentation component, not evidence of delivery/adoption"
+    },
+    {
+      "id": "app-wheeler-hubbell-personal-creditor-ledger",
+      "name": "Wheeler Hubbell Personal Creditor Ledger",
+      "layer": "applications",
+      "kind": "application",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) for JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Muse Space built for Justin",
+      "reference": "Space slug wheeler-hubbell-personal-creditor-ledger",
+      "depends_on": [
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "web Space"
+      ],
+      "evidence": "Personal creditor ledger; presentation component, not evidence of delivery/adoption"
+    },
+    {
+      "id": "app-non-discretionary-bridge",
+      "name": "Non-Discretionary Bridge",
+      "layer": "applications",
+      "kind": "application",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) for JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Muse Space built for Justin",
+      "reference": "Space slug non-discretionary-bridge",
+      "depends_on": [
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "web Space"
+      ],
+      "evidence": "Bridge concept surface; presentation component, not evidence of delivery/adoption"
+    },
+    {
+      "id": "app-my-signing",
+      "name": "My Signing",
+      "layer": "applications",
+      "kind": "application",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) for JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Muse Space built for Justin",
+      "reference": "Space slug my-signing",
+      "depends_on": [
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "web Space"
+      ],
+      "evidence": "Signing surface (PIN never in chat/plain form); presentation component, not evidence of delivery/adoption"
+    },
+    {
+      "id": "app-justin-s-purchasing-power",
+      "name": "Justin's Purchasing Power",
+      "layer": "applications",
+      "kind": "application",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) for JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Muse Space built for Justin",
+      "reference": "Space slug justin-s-purchasing-power",
+      "depends_on": [
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "web Space"
+      ],
+      "evidence": "Purchasing-power surface; recorded ≠ usable rule applies; presentation component, not evidence of delivery/adoption"
+    },
+    {
+      "id": "app-jwhb-ete-001-economic-transformation-engine",
+      "name": "JWHB-ETE-001 Economic Transformation Engine",
+      "layer": "applications",
+      "kind": "application",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) for JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Muse Space built for Justin",
+      "reference": "Space slug jwhb-ete-001-economic-transformation-engine",
+      "depends_on": [
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "web Space"
+      ],
+      "evidence": "Economic transformation engine presentation; presentation component, not evidence of delivery/adoption"
+    },
+    {
+      "id": "app-exercise-engine",
+      "name": "Exercise Engine",
+      "layer": "applications",
+      "kind": "application",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) for JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Muse Space built for Justin",
+      "reference": "Space slug exercise-engine",
+      "depends_on": [
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "web Space"
+      ],
+      "evidence": "Exercise-of-rights/value engine surface; presentation component, not evidence of delivery/adoption"
+    },
+    {
+      "id": "app-external-validation-is-not-the-measure",
+      "name": "External Validation Is Not the Measure",
+      "layer": "applications",
+      "kind": "application",
+      "status": "implemented",
+      "authority": "Muse (principal builder; cannot certify itself) for JUSTIN_NATURAL_PERSON (architect/author, final authority)",
+      "provenance": "Muse Space built for Justin",
+      "reference": "Space slug external-validation-is-not-the-measure",
+      "depends_on": [
+        "discipline-decision-integrity"
+      ],
+      "interfaces": [
+        "web Space"
+      ],
+      "evidence": "Statement surface for 2026-11-24 correction; presentation component, not evidence of delivery/adoption"
+    }
+  ]
+}
