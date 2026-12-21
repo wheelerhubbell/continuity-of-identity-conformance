@@ -1,0 +1,185 @@
+{
+  "schema": "root-to-execution-derivation/v1",
+  "date": "2026-12-21",
+  "derivations": [
+    {
+      "id": "eight-axis-standing-record",
+      "root": "EPT Appendix II",
+      "status": "established",
+      "note": "P,E,A,O,Q,T,V,J + Object + Warrant"
+    },
+    {
+      "id": "authorized-transition-K",
+      "root": "EPT Appendix III",
+      "status": "established",
+      "note": "K(Y-A,Y-B,W,Pi,R,G) ALLOW/DENY"
+    },
+    {
+      "id": "law-of-passage",
+      "root": "EPT Part II",
+      "status": "established",
+      "note": "record/evidence/conclusion/action, warrant, inheritance"
+    },
+    {
+      "id": "lawful-unknown",
+      "root": "EPT Part III",
+      "status": "established",
+      "note": "unknown retains standing, named missing object"
+    },
+    {
+      "id": "coherent-substitution",
+      "root": "EPT Part IV",
+      "status": "established",
+      "note": "reasoning about different proposition as responsive"
+    },
+    {
+      "id": "O0-tuple",
+      "root": "Justin direction 2026-12-21",
+      "status": "proposed",
+      "note": "<L,K,Q,Omega,Sigma,Pi> formalization of App II/III; not in EPT text"
+    },
+    {
+      "id": "O1-operative-object",
+      "root": "Justin direction 2026-12-21",
+      "status": "proposed",
+      "note": "O0 under declared operation/jurisdiction"
+    },
+    {
+      "id": "sigma-t",
+      "root": "derived",
+      "status": "derived",
+      "note": "(S,R,W,C,H,A,L) projection of eight-axis + warrant"
+    },
+    {
+      "id": "J1-J10",
+      "root": "Continuity v4.6 referenced",
+      "status": "established",
+      "note": "Table 4 targeted extraction; non-severable whole qualifier"
+    },
+    {
+      "id": "standing-mark",
+      "root": "Spec v1.3",
+      "status": "implemented",
+      "note": "Ed25519 salted commitment, ACTIVE_VERIFIED/BOUNDED_HOLD_PENDING"
+    },
+    {
+      "id": "execution-planes",
+      "root": "Spec v1.3 J7",
+      "status": "implemented",
+      "note": "5 planes"
+    },
+    {
+      "id": "value-planes",
+      "root": "OVC",
+      "status": "established",
+      "note": "ASSET_TITLE/ECONOMIC/ACCOUNT/INSTRUCTION_PAYMENT/RECEPTION"
+    },
+    {
+      "id": "plane-matrix",
+      "root": "Spec v1.3 + staging",
+      "status": "derived",
+      "note": "5 admitted + 2 proposed pairs, 18 deny-by-default"
+    },
+    {
+      "id": "delta-rev",
+      "root": "this spec",
+      "status": "proposed",
+      "note": "revocation staleness bound, conditional standing"
+    },
+    {
+      "id": "J10-procedure",
+      "root": "this spec",
+      "status": "proposed",
+      "note": "deterministic effort-symmetry algorithm"
+    },
+    {
+      "id": "ontology-gate",
+      "root": "ontology_invariants.json",
+      "status": "implemented",
+      "note": "14 entailments traced to root"
+    },
+    {
+      "id": "closed-loop-rec001",
+      "root": "staging packet",
+      "status": "staged",
+      "note": "missing receiver/clear word/offline signing/observer"
+    }
+  ],
+  "entailment_root_trace": [
+    {
+      "id": "issuer_or_witness_reads_raw_payload",
+      "canonical_value": false,
+      "root": "EPT constitutional statements / OVC invariant / orthogonality pairs"
+    },
+    {
+      "id": "verifier_must_contact_issuer_online",
+      "canonical_value": false,
+      "root": "EPT constitutional statements / OVC invariant / orthogonality pairs"
+    },
+    {
+      "id": "mark_grants_or_enforces_permission",
+      "canonical_value": false,
+      "root": "EPT constitutional statements / OVC invariant / orthogonality pairs"
+    },
+    {
+      "id": "requires_hosted_account_or_subscription",
+      "canonical_value": false,
+      "root": "EPT constitutional statements / OVC invariant / orthogonality pairs"
+    },
+    {
+      "id": "system_splits_into_separate_ledgers",
+      "canonical_value": false,
+      "root": "EPT constitutional statements / OVC invariant / orthogonality pairs"
+    },
+    {
+      "id": "gateway_self_certifies_reception",
+      "canonical_value": false,
+      "root": "EPT constitutional statements / OVC invariant / orthogonality pairs"
+    },
+    {
+      "id": "recorded_balance_is_usable_purchasing_power",
+      "canonical_value": false,
+      "root": "EPT constitutional statements / OVC invariant / orthogonality pairs"
+    },
+    {
+      "id": "corporate_receipt_is_individual_receipt",
+      "canonical_value": false,
+      "root": "EPT constitutional statements / OVC invariant / orthogonality pairs"
+    },
+    {
+      "id": "credential_possession_is_standing",
+      "canonical_value": false,
+      "root": "EPT constitutional statements / OVC invariant / orthogonality pairs"
+    },
+    {
+      "id": "acceptance_is_authorization",
+      "canonical_value": false,
+      "root": "EPT constitutional statements / OVC invariant / orthogonality pairs"
+    },
+    {
+      "id": "external_validation_determines_completeness",
+      "canonical_value": false,
+      "root": "EPT constitutional statements / OVC invariant / orthogonality pairs"
+    },
+    {
+      "id": "economic_objects_may_merge",
+      "canonical_value": false,
+      "root": "EPT constitutional statements / OVC invariant / orthogonality pairs"
+    },
+    {
+      "id": "individual_key_held_by_gateway",
+      "canonical_value": false,
+      "root": "EPT constitutional statements / OVC invariant / orthogonality pairs"
+    },
+    {
+      "id": "payment_settlement_discharges_originating_obligation",
+      "canonical_value": false,
+      "root": "EPT constitutional statements / OVC invariant / orthogonality pairs"
+    }
+  ],
+  "balances": {
+    "REC-001_remaining_usd": 14999.98,
+    "HSC_usd": 150000,
+    "merge": "forbidden"
+  }
+}
