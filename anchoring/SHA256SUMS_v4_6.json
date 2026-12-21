@@ -1,0 +1,49 @@
+{
+  "publisher": "Wheeler Hubbell Publishing",
+  "specification": "Continuity of Identity Version 4.6",
+  "generated_at_utc": "2026-12-20T11:26:28Z",
+  "root_sha256": "2f5d4a6f8673a7dd5c78eff8e1ebdbb3e1e955ae8b3ebc92cbdc62992e368001",
+  "base_mainnet_calldata_hex": "0x5748502d434f492d56342e363a32663564346136663836373361376464356337386566663865316562646262336531653935356165386233656263393263626463363239393265333638303031",
+  "artifacts": [
+    {
+      "artifact": "canonical/the_continuity_of_identity_v4_6.json",
+      "sha256": "f5b036eeadff8f71ff41a47d084f9c385a2a13f9b3edb76869fc75f7096f188b"
+    },
+    {
+      "artifact": "canonical/continuity_protocol_schema_v4_6.json",
+      "sha256": "81bb33bc26366bdd1db18e9d1023476471962b220a27a9549ea6fe444b83dcd6"
+    },
+    {
+      "artifact": "canonical/standing_mark_schema_v1.json",
+      "sha256": "b8fdbf8f9af9152ee4ad6f3ce02187f665b337c8572edb6be11bbff1b7fa2d04"
+    },
+    {
+      "artifact": "canonical/continuity_protocol_runtime.py",
+      "sha256": "cfe2c1c21d2f83885db1b9cd70718f517394185fd6f6c88952de47fa20335092"
+    },
+    {
+      "artifact": "canonical/standing_mark_engine.py",
+      "sha256": "72b93e68adb86626a4871edba3395d185fa924e2df8ccfeefdaf1f7146d23c3b"
+    },
+    {
+      "artifact": "bindings/a2a_agent_card_extension_v1.json",
+      "sha256": "3085adcd6d88614de92c30f95029130d8df4166a0d7d10342403b01f50df8d21"
+    },
+    {
+      "artifact": "bindings/mcp_standing_mark_binding_v1.json",
+      "sha256": "e13a15b5e3b7ff99905aefd739366fa34f474cc0541568333e7fa2e00ddddf0e"
+    },
+    {
+      "artifact": "bindings/openapi_standing_mark_security_v1.yaml",
+      "sha256": "2253796e5c48a5a301284196ca0dbaeb899c1ba23ce93b8a027a269e5c8f42fd"
+    },
+    {
+      "artifact": "conformance_vectors/standing_mark_vectors_v4_6.json",
+      "sha256": "94740652109ca4210e4cf06cbc6ff3b981bb36ec04ef83a4e6a9c1a3115262d8"
+    },
+    {
+      "artifact": "discovery/llms.txt",
+      "sha256": "b2b139ee3ab1ab143bb20442c8e0e0f62661839ed986134d1d323ff3a45cdeca"
+    }
+  ]
+}
