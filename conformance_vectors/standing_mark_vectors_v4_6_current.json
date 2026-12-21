@@ -1,0 +1,477 @@
+{
+  "vector_set": "standing_mark_vectors_v4_6_current",
+  "standing_mark_version": "1.0",
+  "foundation_protocol_version": "4.6",
+  "generated_at": "2026-12-21T18:20:00Z",
+  "supersedes": "conformance_vectors/standing_mark_vectors_v4_6.json (frozen append-only at conformance_vectors/legacy/standing_mark_vectors_v4_6.legacy.json; old ACTIVE_CLEARED/schema_version format)",
+  "canonicalization": "UTF-8 JSON with sorted object keys, no whitespace (separators ',' and ':'), ensure_ascii=False, excluding the top-level 'signature' field.",
+  "signature_algorithm": "Ed25519 (RFC 8032), hex-encoded with 'ed25519:' prefix.",
+  "verify_order": [
+    "signature",
+    "revocation",
+    "hold",
+    "window",
+    "scope/plane"
+  ],
+  "mark_schema": "schemas/standing_mark_schema_v1.json",
+  "test_key_notice": "TEST VECTOR KEY ONLY. test_issuer_public_key_hex below is a clearly-labeled conformance test key generated for this vector set. It is not the production issuer key, confers no standing, and must never be trusted for real marks.",
+  "test_issuer_public_key_hex": "ba166edc3b6c97a4e1e021400d9a7c011df3a6c73fccad4d08f5d83c224f8829",
+  "vectors": [
+    {
+      "vector_id": "VEC-C01-VALID-ACTIVE-VERIFIED",
+      "description": "Valid ACTIVE_VERIFIED Standing Mark within T_win matching scope and plane.",
+      "mark": {
+        "standing_mark_version": "1.0",
+        "foundation_protocol_version": "4.6",
+        "mark_id": "SM-V46-CURRENT-001",
+        "status": "ACTIVE_VERIFIED",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "encounter_id": "ENC-V46-CURRENT-VECTORS",
+        "authorized_scope": "vendor_invoice",
+        "authorized_plane": "payment_instruction",
+        "issued_at": "2026-12-21T00:00:00Z",
+        "expires_at": "2026-12-21T01:00:00Z",
+        "supersedes_mark_id": null,
+        "decision_integrity": {
+          "verdict": "INTEGRITY_VERIFIED",
+          "invariants_verified": [
+            "J1",
+            "J2",
+            "J3",
+            "J4",
+            "J5",
+            "J6",
+            "J7",
+            "J8",
+            "J9",
+            "J10"
+          ],
+          "authority_and_scope_ok": true,
+          "provenance_and_layer_ok": true,
+          "temporal_and_hold_ok": true,
+          "plane_and_repair_ok": true
+        },
+        "commitments": {
+          "source_digests": [
+            "5a7318ff18ae4f33bdecaa99388e99dd60aa0d9960989d9460ea491ea4d21782"
+          ],
+          "warrant_ids": [
+            "WARRANT-V46-CURRENT-001"
+          ],
+          "ledger_entry_hash": "f02075c6966ef92be34ac2fd30b9e7d0ae0da908f71f14d9cfd75baa608cd190"
+        },
+        "hold_terms": null,
+        "non_enlargement_notice": "Scoped verification attestation only (J1, J3); does not confer authorship over personhood or validity outside authorized_scope and expires_at.",
+        "signature": "ed25519:04fda2ae0134663ad1328fc4116b5d68ef5df65d6fe24d220487f5ba1691beb3d60081a6661a14a661a84c9acc26a8c14dbb2aa5ccdf13ccdadbe6665c5c0d09"
+      },
+      "expected_scope": "vendor_invoice",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-21T00:15:00Z",
+      "accept_pending_hold": false,
+      "expected_valid": true,
+      "expected_code": "VALID"
+    },
+    {
+      "vector_id": "VEC-C02-TAMPERED-SIGNATURE",
+      "description": "Genuine signature reused after mutating authorized_scope must fail Ed25519 verification.",
+      "mark": {
+        "standing_mark_version": "1.0",
+        "foundation_protocol_version": "4.6",
+        "mark_id": "SM-V46-CURRENT-001",
+        "status": "ACTIVE_VERIFIED",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "encounter_id": "ENC-V46-CURRENT-VECTORS",
+        "authorized_scope": "admin_root",
+        "authorized_plane": "payment_instruction",
+        "issued_at": "2026-12-21T00:00:00Z",
+        "expires_at": "2026-12-21T01:00:00Z",
+        "supersedes_mark_id": null,
+        "decision_integrity": {
+          "verdict": "INTEGRITY_VERIFIED",
+          "invariants_verified": [
+            "J1",
+            "J2",
+            "J3",
+            "J4",
+            "J5",
+            "J6",
+            "J7",
+            "J8",
+            "J9",
+            "J10"
+          ],
+          "authority_and_scope_ok": true,
+          "provenance_and_layer_ok": true,
+          "temporal_and_hold_ok": true,
+          "plane_and_repair_ok": true
+        },
+        "commitments": {
+          "source_digests": [
+            "5a7318ff18ae4f33bdecaa99388e99dd60aa0d9960989d9460ea491ea4d21782"
+          ],
+          "warrant_ids": [
+            "WARRANT-V46-CURRENT-001"
+          ],
+          "ledger_entry_hash": "f02075c6966ef92be34ac2fd30b9e7d0ae0da908f71f14d9cfd75baa608cd190"
+        },
+        "hold_terms": null,
+        "non_enlargement_notice": "Scoped verification attestation only (J1, J3); does not confer authorship over personhood or validity outside authorized_scope and expires_at.",
+        "signature": "ed25519:04fda2ae0134663ad1328fc4116b5d68ef5df65d6fe24d220487f5ba1691beb3d60081a6661a14a661a84c9acc26a8c14dbb2aa5ccdf13ccdadbe6665c5c0d09"
+      },
+      "expected_scope": "admin_root",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-21T00:15:00Z",
+      "accept_pending_hold": false,
+      "expected_valid": false,
+      "expected_code": "INVALID_SIGNATURE"
+    },
+    {
+      "vector_id": "VEC-C03-SCOPE-MISMATCH",
+      "description": "Genuine mark presented against a different authorized_scope must be rejected.",
+      "mark": {
+        "standing_mark_version": "1.0",
+        "foundation_protocol_version": "4.6",
+        "mark_id": "SM-V46-CURRENT-001",
+        "status": "ACTIVE_VERIFIED",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "encounter_id": "ENC-V46-CURRENT-VECTORS",
+        "authorized_scope": "vendor_invoice",
+        "authorized_plane": "payment_instruction",
+        "issued_at": "2026-12-21T00:00:00Z",
+        "expires_at": "2026-12-21T01:00:00Z",
+        "supersedes_mark_id": null,
+        "decision_integrity": {
+          "verdict": "INTEGRITY_VERIFIED",
+          "invariants_verified": [
+            "J1",
+            "J2",
+            "J3",
+            "J4",
+            "J5",
+            "J6",
+            "J7",
+            "J8",
+            "J9",
+            "J10"
+          ],
+          "authority_and_scope_ok": true,
+          "provenance_and_layer_ok": true,
+          "temporal_and_hold_ok": true,
+          "plane_and_repair_ok": true
+        },
+        "commitments": {
+          "source_digests": [
+            "5a7318ff18ae4f33bdecaa99388e99dd60aa0d9960989d9460ea491ea4d21782"
+          ],
+          "warrant_ids": [
+            "WARRANT-V46-CURRENT-001"
+          ],
+          "ledger_entry_hash": "f02075c6966ef92be34ac2fd30b9e7d0ae0da908f71f14d9cfd75baa608cd190"
+        },
+        "hold_terms": null,
+        "non_enlargement_notice": "Scoped verification attestation only (J1, J3); does not confer authorship over personhood or validity outside authorized_scope and expires_at.",
+        "signature": "ed25519:04fda2ae0134663ad1328fc4116b5d68ef5df65d6fe24d220487f5ba1691beb3d60081a6661a14a661a84c9acc26a8c14dbb2aa5ccdf13ccdadbe6665c5c0d09"
+      },
+      "expected_scope": "wire_transfer",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-21T00:15:00Z",
+      "accept_pending_hold": false,
+      "expected_valid": false,
+      "expected_code": "SCOPE_OR_PLANE_MISMATCH"
+    },
+    {
+      "vector_id": "VEC-C04-EXPIRED-PAST-T-WIN",
+      "description": "Genuine mark evaluated after expires_at (T_win) must be rejected.",
+      "mark": {
+        "standing_mark_version": "1.0",
+        "foundation_protocol_version": "4.6",
+        "mark_id": "SM-V46-CURRENT-001",
+        "status": "ACTIVE_VERIFIED",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "encounter_id": "ENC-V46-CURRENT-VECTORS",
+        "authorized_scope": "vendor_invoice",
+        "authorized_plane": "payment_instruction",
+        "issued_at": "2026-12-21T00:00:00Z",
+        "expires_at": "2026-12-21T01:00:00Z",
+        "supersedes_mark_id": null,
+        "decision_integrity": {
+          "verdict": "INTEGRITY_VERIFIED",
+          "invariants_verified": [
+            "J1",
+            "J2",
+            "J3",
+            "J4",
+            "J5",
+            "J6",
+            "J7",
+            "J8",
+            "J9",
+            "J10"
+          ],
+          "authority_and_scope_ok": true,
+          "provenance_and_layer_ok": true,
+          "temporal_and_hold_ok": true,
+          "plane_and_repair_ok": true
+        },
+        "commitments": {
+          "source_digests": [
+            "5a7318ff18ae4f33bdecaa99388e99dd60aa0d9960989d9460ea491ea4d21782"
+          ],
+          "warrant_ids": [
+            "WARRANT-V46-CURRENT-001"
+          ],
+          "ledger_entry_hash": "f02075c6966ef92be34ac2fd30b9e7d0ae0da908f71f14d9cfd75baa608cd190"
+        },
+        "hold_terms": null,
+        "non_enlargement_notice": "Scoped verification attestation only (J1, J3); does not confer authorship over personhood or validity outside authorized_scope and expires_at.",
+        "signature": "ed25519:04fda2ae0134663ad1328fc4116b5d68ef5df65d6fe24d220487f5ba1691beb3d60081a6661a14a661a84c9acc26a8c14dbb2aa5ccdf13ccdadbe6665c5c0d09"
+      },
+      "expected_scope": "vendor_invoice",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-21T01:00:01Z",
+      "accept_pending_hold": false,
+      "expected_valid": false,
+      "expected_code": "EXPIRED_PAST_T_WIN"
+    },
+    {
+      "vector_id": "VEC-C05-PENDING-HOLD-REJECTED-BY-DEFAULT",
+      "description": "BOUNDED_HOLD_PENDING mark rejected when accept_pending_hold is false.",
+      "mark": {
+        "standing_mark_version": "1.0",
+        "foundation_protocol_version": "4.6",
+        "mark_id": "SM-V46-CURRENT-002",
+        "status": "BOUNDED_HOLD_PENDING",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "encounter_id": "ENC-V46-CURRENT-VECTORS",
+        "authorized_scope": "vendor_invoice",
+        "authorized_plane": "payment_instruction",
+        "issued_at": "2026-12-21T00:00:00Z",
+        "expires_at": "2026-12-21T01:00:00Z",
+        "supersedes_mark_id": null,
+        "decision_integrity": {
+          "verdict": "INTEGRITY_HELD_AWAITING_AUTHORITY",
+          "invariants_verified": [
+            "J1",
+            "J2",
+            "J3",
+            "J4",
+            "J5",
+            "J6",
+            "J7",
+            "J8",
+            "J9",
+            "J10"
+          ],
+          "authority_and_scope_ok": true,
+          "provenance_and_layer_ok": true,
+          "temporal_and_hold_ok": true,
+          "plane_and_repair_ok": true
+        },
+        "commitments": {
+          "source_digests": [
+            "5a7318ff18ae4f33bdecaa99388e99dd60aa0d9960989d9460ea491ea4d21782"
+          ],
+          "warrant_ids": [
+            "WARRANT-V46-CURRENT-001"
+          ],
+          "ledger_entry_hash": "f02075c6966ef92be34ac2fd30b9e7d0ae0da908f71f14d9cfd75baa608cd190"
+        },
+        "hold_terms": {
+          "hold_id": "HOLD-V46-CURRENT-001",
+          "missing_warrant_plain_language": "Test vector: bounded hold awaiting authority.",
+          "t_sla_expires_at": "2026-12-21T00:30:00Z",
+          "collateral_propagation_frozen": true,
+          "on_expiry_action": "auto_release"
+        },
+        "non_enlargement_notice": "Scoped verification attestation only (J1, J3); does not confer authorship over personhood or validity outside authorized_scope and expires_at.",
+        "signature": "ed25519:0b569659fb8e1075ef2a33e91d974afba70c2484b4687b2e630418cf485904fd94103ce87ab229811efd139a3fce98821c38ebbf634f84c476d6caa091b4370f"
+      },
+      "expected_scope": "vendor_invoice",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-21T00:15:00Z",
+      "accept_pending_hold": false,
+      "expected_valid": false,
+      "expected_code": "HOLD_PENDING_NOT_CLEARED"
+    },
+    {
+      "vector_id": "VEC-C06-PENDING-HOLD-ACCEPTED-WITHIN-TSLA",
+      "description": "BOUNDED_HOLD_PENDING mark accepted within T_SLA when accept_pending_hold is true.",
+      "mark": {
+        "standing_mark_version": "1.0",
+        "foundation_protocol_version": "4.6",
+        "mark_id": "SM-V46-CURRENT-002",
+        "status": "BOUNDED_HOLD_PENDING",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "encounter_id": "ENC-V46-CURRENT-VECTORS",
+        "authorized_scope": "vendor_invoice",
+        "authorized_plane": "payment_instruction",
+        "issued_at": "2026-12-21T00:00:00Z",
+        "expires_at": "2026-12-21T01:00:00Z",
+        "supersedes_mark_id": null,
+        "decision_integrity": {
+          "verdict": "INTEGRITY_HELD_AWAITING_AUTHORITY",
+          "invariants_verified": [
+            "J1",
+            "J2",
+            "J3",
+            "J4",
+            "J5",
+            "J6",
+            "J7",
+            "J8",
+            "J9",
+            "J10"
+          ],
+          "authority_and_scope_ok": true,
+          "provenance_and_layer_ok": true,
+          "temporal_and_hold_ok": true,
+          "plane_and_repair_ok": true
+        },
+        "commitments": {
+          "source_digests": [
+            "5a7318ff18ae4f33bdecaa99388e99dd60aa0d9960989d9460ea491ea4d21782"
+          ],
+          "warrant_ids": [
+            "WARRANT-V46-CURRENT-001"
+          ],
+          "ledger_entry_hash": "f02075c6966ef92be34ac2fd30b9e7d0ae0da908f71f14d9cfd75baa608cd190"
+        },
+        "hold_terms": {
+          "hold_id": "HOLD-V46-CURRENT-001",
+          "missing_warrant_plain_language": "Test vector: bounded hold awaiting authority.",
+          "t_sla_expires_at": "2026-12-21T00:30:00Z",
+          "collateral_propagation_frozen": true,
+          "on_expiry_action": "auto_release"
+        },
+        "non_enlargement_notice": "Scoped verification attestation only (J1, J3); does not confer authorship over personhood or validity outside authorized_scope and expires_at.",
+        "signature": "ed25519:0b569659fb8e1075ef2a33e91d974afba70c2484b4687b2e630418cf485904fd94103ce87ab229811efd139a3fce98821c38ebbf634f84c476d6caa091b4370f"
+      },
+      "expected_scope": "vendor_invoice",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-21T00:15:00Z",
+      "accept_pending_hold": true,
+      "expected_valid": true,
+      "expected_code": "VALID_PENDING_HOLD"
+    },
+    {
+      "vector_id": "VEC-C07-PENDING-HOLD-EXPIRED-TSLA",
+      "description": "BOUNDED_HOLD_PENDING mark evaluated at/after T_SLA must be rejected even when accept_pending_hold is true.",
+      "mark": {
+        "standing_mark_version": "1.0",
+        "foundation_protocol_version": "4.6",
+        "mark_id": "SM-V46-CURRENT-002",
+        "status": "BOUNDED_HOLD_PENDING",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "encounter_id": "ENC-V46-CURRENT-VECTORS",
+        "authorized_scope": "vendor_invoice",
+        "authorized_plane": "payment_instruction",
+        "issued_at": "2026-12-21T00:00:00Z",
+        "expires_at": "2026-12-21T01:00:00Z",
+        "supersedes_mark_id": null,
+        "decision_integrity": {
+          "verdict": "INTEGRITY_HELD_AWAITING_AUTHORITY",
+          "invariants_verified": [
+            "J1",
+            "J2",
+            "J3",
+            "J4",
+            "J5",
+            "J6",
+            "J7",
+            "J8",
+            "J9",
+            "J10"
+          ],
+          "authority_and_scope_ok": true,
+          "provenance_and_layer_ok": true,
+          "temporal_and_hold_ok": true,
+          "plane_and_repair_ok": true
+        },
+        "commitments": {
+          "source_digests": [
+            "5a7318ff18ae4f33bdecaa99388e99dd60aa0d9960989d9460ea491ea4d21782"
+          ],
+          "warrant_ids": [
+            "WARRANT-V46-CURRENT-001"
+          ],
+          "ledger_entry_hash": "f02075c6966ef92be34ac2fd30b9e7d0ae0da908f71f14d9cfd75baa608cd190"
+        },
+        "hold_terms": {
+          "hold_id": "HOLD-V46-CURRENT-001",
+          "missing_warrant_plain_language": "Test vector: bounded hold awaiting authority.",
+          "t_sla_expires_at": "2026-12-21T00:30:00Z",
+          "collateral_propagation_frozen": true,
+          "on_expiry_action": "auto_release"
+        },
+        "non_enlargement_notice": "Scoped verification attestation only (J1, J3); does not confer authorship over personhood or validity outside authorized_scope and expires_at.",
+        "signature": "ed25519:0b569659fb8e1075ef2a33e91d974afba70c2484b4687b2e630418cf485904fd94103ce87ab229811efd139a3fce98821c38ebbf634f84c476d6caa091b4370f"
+      },
+      "expected_scope": "vendor_invoice",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-21T00:30:00Z",
+      "accept_pending_hold": true,
+      "expected_valid": false,
+      "expected_code": "HOLD_T_SLA_EXPIRED"
+    },
+    {
+      "vector_id": "VEC-C08-REVOKED",
+      "description": "Genuine ACTIVE_VERIFIED mark whose mark_id is present in the revocation registry (revocation_record) must be rejected; revocation is checked after signature, before hold/window/scope.",
+      "mark": {
+        "standing_mark_version": "1.0",
+        "foundation_protocol_version": "4.6",
+        "mark_id": "SM-V46-CURRENT-003",
+        "status": "ACTIVE_VERIFIED",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "encounter_id": "ENC-V46-CURRENT-VECTORS",
+        "authorized_scope": "vendor_invoice",
+        "authorized_plane": "payment_instruction",
+        "issued_at": "2026-12-21T00:00:00Z",
+        "expires_at": "2026-12-21T01:00:00Z",
+        "supersedes_mark_id": null,
+        "decision_integrity": {
+          "verdict": "INTEGRITY_VERIFIED",
+          "invariants_verified": [
+            "J1",
+            "J2",
+            "J3",
+            "J4",
+            "J5",
+            "J6",
+            "J7",
+            "J8",
+            "J9",
+            "J10"
+          ],
+          "authority_and_scope_ok": true,
+          "provenance_and_layer_ok": true,
+          "temporal_and_hold_ok": true,
+          "plane_and_repair_ok": true
+        },
+        "commitments": {
+          "source_digests": [
+            "5a7318ff18ae4f33bdecaa99388e99dd60aa0d9960989d9460ea491ea4d21782"
+          ],
+          "warrant_ids": [
+            "WARRANT-V46-CURRENT-001"
+          ],
+          "ledger_entry_hash": "f02075c6966ef92be34ac2fd30b9e7d0ae0da908f71f14d9cfd75baa608cd190"
+        },
+        "hold_terms": null,
+        "non_enlargement_notice": "Scoped verification attestation only (J1, J3); does not confer authorship over personhood or validity outside authorized_scope and expires_at.",
+        "signature": "ed25519:31c192f0cea6c6ae9eb45e80d9fa2f0b6efd936d58b6aa454475073b587d1d68d61f481e804e0a616e4f90f4762cd52734d4a4507359f86c9742d6402d04690a"
+      },
+      "expected_scope": "vendor_invoice",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-21T00:15:00Z",
+      "accept_pending_hold": false,
+      "expected_valid": false,
+      "expected_code": "REVOKED_OR_SUPERSEDED",
+      "revocation_record": {
+        "mark_id": "SM-V46-CURRENT-003",
+        "reason": "Test vector: revoked/superseded in revocation registry.",
+        "revoked_at": "2026-12-21T00:10:00Z",
+        "superseded_by": "SM-V46-CURRENT-001"
+      }
+    }
+  ]
+}

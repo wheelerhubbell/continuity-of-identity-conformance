@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "canonical_production_constants": {
     "production_host": "standing.wheelerhubbellpublishing.com",
     "x402_manifest_url": "https://standing.wheelerhubbellpublishing.com/.well-known/x402.json",
@@ -25,7 +25,7 @@
     },
     "canonical_mark_statuses": [
       "ACTIVE_VERIFIED",
-      "BOUNDED_HOLD"
+      "BOUNDED_HOLD_PENDING"
     ],
     "verify_steps": 5,
     "verify_latency_target": "< 1 ms offline Ed25519"

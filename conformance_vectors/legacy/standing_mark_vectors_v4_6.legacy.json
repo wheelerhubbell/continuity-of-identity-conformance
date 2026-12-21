@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0.0",
+  "conformance_version": "4.6",
+  "canonicalization": "UTF-8 JSON with sorted object keys, no whitespace (separators ',' and ':'), excluding the top-level 'signature' field.",
+  "signature_algorithm": "Ed25519 (RFC 8032), hex-encoded with 'ed25519:' prefix.",
+  "test_issuer_public_key_hex": "0f44fa5fed4adb853cdbff8b644aafacdd0a250f05bb6e073dcd5f05aad0c3ea",
+  "vectors": [
+    {
+      "vector_id": "VEC-01-VALID-CLEARED",
+      "description": "Valid ACTIVE_CLEARED Standing Mark within T_win matching scope and plane.",
+      "mark": {
+        "schema_version": "1.0.0",
+        "mark_id": "SM-V46-VEC-001",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "status": "ACTIVE_CLEARED",
+        "authorized_scope": "vendor_invoice",
+        "authorized_plane": "payment_instruction",
+        "entity_commitment": "sha256:89b470f7a5ef1356c856b526288c9b6350a918fc8d22e864691ebe0a2259116d",
+        "issued_at": "2026-12-20T00:00:00Z",
+        "expires_at": "2026-12-20T01:00:00Z",
+        "conformance_version": "4.6",
+        "signature": "ed25519:b0e8b67a23e457a0d3d7d391e78b0ede3d8b6e9efab328d4f3c1babbdb13327824afb172507319deb0e55ab519f13506e63a04bbf88fae0857210967e59fad05"
+      },
+      "expected_scope": "vendor_invoice",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-20T00:15:00Z",
+      "accept_pending_hold": false,
+      "expected_valid": true,
+      "expected_code": "VALID"
+    },
+    {
+      "vector_id": "VEC-02-TAMPERED-SIGNATURE",
+      "description": "Valid signature reused after mutating authorized_scope must fail Ed25519 verification.",
+      "mark": {
+        "schema_version": "1.0.0",
+        "mark_id": "SM-V46-VEC-001",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "status": "ACTIVE_CLEARED",
+        "authorized_scope": "admin_root",
+        "authorized_plane": "payment_instruction",
+        "entity_commitment": "sha256:89b470f7a5ef1356c856b526288c9b6350a918fc8d22e864691ebe0a2259116d",
+        "issued_at": "2026-12-20T00:00:00Z",
+        "expires_at": "2026-12-20T01:00:00Z",
+        "conformance_version": "4.6",
+        "signature": "ed25519:b0e8b67a23e457a0d3d7d391e78b0ede3d8b6e9efab328d4f3c1babbdb13327824afb172507319deb0e55ab519f13506e63a04bbf88fae0857210967e59fad05"
+      },
+      "expected_scope": "admin_root",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-20T00:15:00Z",
+      "accept_pending_hold": false,
+      "expected_valid": false,
+      "expected_code": "INVALID_SIGNATURE"
+    },
+    {
+      "vector_id": "VEC-03-SCOPE-MISMATCH",
+      "description": "Genuine mark presented against a different authorized_scope must be rejected.",
+      "mark": {
+        "schema_version": "1.0.0",
+        "mark_id": "SM-V46-VEC-001",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "status": "ACTIVE_CLEARED",
+        "authorized_scope": "vendor_invoice",
+        "authorized_plane": "payment_instruction",
+        "entity_commitment": "sha256:89b470f7a5ef1356c856b526288c9b6350a918fc8d22e864691ebe0a2259116d",
+        "issued_at": "2026-12-20T00:00:00Z",
+        "expires_at": "2026-12-20T01:00:00Z",
+        "conformance_version": "4.6",
+        "signature": "ed25519:b0e8b67a23e457a0d3d7d391e78b0ede3d8b6e9efab328d4f3c1babbdb13327824afb172507319deb0e55ab519f13506e63a04bbf88fae0857210967e59fad05"
+      },
+      "expected_scope": "wire_transfer",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-20T00:15:00Z",
+      "accept_pending_hold": false,
+      "expected_valid": false,
+      "expected_code": "SCOPE_OR_PLANE_MISMATCH"
+    },
+    {
+      "vector_id": "VEC-04-EXPIRED-PAST-T-WIN",
+      "description": "Genuine mark evaluated after expires_at (T_win) must be rejected.",
+      "mark": {
+        "schema_version": "1.0.0",
+        "mark_id": "SM-V46-VEC-001",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "status": "ACTIVE_CLEARED",
+        "authorized_scope": "vendor_invoice",
+        "authorized_plane": "payment_instruction",
+        "entity_commitment": "sha256:89b470f7a5ef1356c856b526288c9b6350a918fc8d22e864691ebe0a2259116d",
+        "issued_at": "2026-12-20T00:00:00Z",
+        "expires_at": "2026-12-20T01:00:00Z",
+        "conformance_version": "4.6",
+        "signature": "ed25519:b0e8b67a23e457a0d3d7d391e78b0ede3d8b6e9efab328d4f3c1babbdb13327824afb172507319deb0e55ab519f13506e63a04bbf88fae0857210967e59fad05"
+      },
+      "expected_scope": "vendor_invoice",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-20T01:00:01Z",
+      "accept_pending_hold": false,
+      "expected_valid": false,
+      "expected_code": "EXPIRED_PAST_T_WIN"
+    },
+    {
+      "vector_id": "VEC-05-PENDING-HOLD-REJECTED-BY-DEFAULT",
+      "description": "BOUNDED_HOLD_PENDING mark rejected when accept_pending_hold is false.",
+      "mark": {
+        "schema_version": "1.0.0",
+        "mark_id": "SM-V46-VEC-005",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "status": "BOUNDED_HOLD_PENDING",
+        "authorized_scope": "vendor_invoice",
+        "authorized_plane": "payment_instruction",
+        "entity_commitment": "sha256:89b470f7a5ef1356c856b526288c9b6350a918fc8d22e864691ebe0a2259116d",
+        "issued_at": "2026-12-20T00:00:00Z",
+        "expires_at": "2026-12-20T01:00:00Z",
+        "conformance_version": "4.6",
+        "hold_terms": {
+          "hold_id": "HOLD-V46-001",
+          "t_sla_expires_at": "2026-12-20T00:30:00Z"
+        },
+        "signature": "ed25519:6164efad492dc78e57e79f93afb6466af0eb2f8bcd2192d2d3fd0edb18211b5aa49fca42ff09bc824605a99555e3707d0153919d1683aecd53bcf7b85a98790e"
+      },
+      "expected_scope": "vendor_invoice",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-20T00:15:00Z",
+      "accept_pending_hold": false,
+      "expected_valid": false,
+      "expected_code": "HOLD_PENDING_NOT_CLEARED"
+    },
+    {
+      "vector_id": "VEC-06-PENDING-HOLD-ACCEPTED-WITHIN-TSLA",
+      "description": "BOUNDED_HOLD_PENDING mark accepted within T_SLA when accept_pending_hold is true.",
+      "mark": {
+        "schema_version": "1.0.0",
+        "mark_id": "SM-V46-VEC-005",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "status": "BOUNDED_HOLD_PENDING",
+        "authorized_scope": "vendor_invoice",
+        "authorized_plane": "payment_instruction",
+        "entity_commitment": "sha256:89b470f7a5ef1356c856b526288c9b6350a918fc8d22e864691ebe0a2259116d",
+        "issued_at": "2026-12-20T00:00:00Z",
+        "expires_at": "2026-12-20T01:00:00Z",
+        "conformance_version": "4.6",
+        "hold_terms": {
+          "hold_id": "HOLD-V46-001",
+          "t_sla_expires_at": "2026-12-20T00:30:00Z"
+        },
+        "signature": "ed25519:6164efad492dc78e57e79f93afb6466af0eb2f8bcd2192d2d3fd0edb18211b5aa49fca42ff09bc824605a99555e3707d0153919d1683aecd53bcf7b85a98790e"
+      },
+      "expected_scope": "vendor_invoice",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-20T00:15:00Z",
+      "accept_pending_hold": true,
+      "expected_valid": true,
+      "expected_code": "VALID_PENDING_HOLD"
+    },
+    {
+      "vector_id": "VEC-07-PENDING-HOLD-EXPIRED-TSLA",
+      "description": "BOUNDED_HOLD_PENDING mark evaluated at or past t_sla_expires_at must be rejected even if accept_pending_hold is true.",
+      "mark": {
+        "schema_version": "1.0.0",
+        "mark_id": "SM-V46-VEC-005",
+        "issuer_id": "whp-conformance-test-vector-authority",
+        "status": "BOUNDED_HOLD_PENDING",
+        "authorized_scope": "vendor_invoice",
+        "authorized_plane": "payment_instruction",
+        "entity_commitment": "sha256:89b470f7a5ef1356c856b526288c9b6350a918fc8d22e864691ebe0a2259116d",
+        "issued_at": "2026-12-20T00:00:00Z",
+        "expires_at": "2026-12-20T01:00:00Z",
+        "conformance_version": "4.6",
+        "hold_terms": {
+          "hold_id": "HOLD-V46-001",
+          "t_sla_expires_at": "2026-12-20T00:30:00Z"
+        },
+        "signature": "ed25519:6164efad492dc78e57e79f93afb6466af0eb2f8bcd2192d2d3fd0edb18211b5aa49fca42ff09bc824605a99555e3707d0153919d1683aecd53bcf7b85a98790e"
+      },
+      "expected_scope": "vendor_invoice",
+      "expected_plane": "payment_instruction",
+      "evaluated_at": "2026-12-20T00:30:00Z",
+      "accept_pending_hold": true,
+      "expected_valid": false,
+      "expected_code": "HOLD_T_SLA_EXPIRED"
+    }
+  ]
+}
