@@ -1,3 +1,17 @@
+# Continuity of Identity (Version 4.6) — Wheeler Hubbell Publishing
+
+> *Making reasoning interoperable without making intelligence uniform. Different minds. Different models. Different disciplines. Different institutions. One foundational principle: the integrity of reasoning must survive transformation.*
+>
+> *The host may disappear. The identity, its history, its provenance, and its capacity for continuity must remain.*
+
+**The Portable Truth** is that what must travel across domains, institutions, and computational systems is not merely a conclusion, but the integrity of the reasoning that produced it. **Decision Integrity** operates as foundational infrastructure beneath domain knowledge and competing intelligence platforms; **Continuity of Identity (Version 4.6)** is the governing protocol; and the **Standing Mark** is the deterministic Ed25519 proof mechanism that lets any human institution or autonomous system examine standing offline in under one millisecond—without exposing private underlying records.
+
+- **Canonical Conformance Suite:** 35 JSON schemas, 19 deterministic runtime decisions, 17 attack probes, MCP/A2A/OpenAPI bindings, and 7 cross-language Ed25519 test vectors (`AGPL-3.0` core + self-serve HTTP 402 commercial access; `guard/` is `MIT`).
+- **Offline Guards (Self-Hosted):**
+  - Python: `pip install --extra-index-url https://standing.wheelerhubbellpublishing.com/simple whp-standing-mark`
+  - TypeScript / Node.js: `npm install --registry=https://standing.wheelerhubbellpublishing.com/npm @whp/standing-mark`
+- **Live Autonomous Issuer (Base Mainnet `eip155:8453`):** `https://standing.wheelerhubbellpublishing.com/.well-known/x402.json` · `did:web:standing.wheelerhubbellpublishing.com`
+
 # The Continuity of Identity — Operational Conformance Reference (V4.6)
 
 One package that turns the Unified Canonical Edition V4.6 into something a machine can check. It contains:
