@@ -45,9 +45,9 @@ When `standing_mark` is missing, tampered, expired, or mismatched on scope/plane
         "protocol": "x402",
         "x402Version": 2,
         "network": "eip155:8453",
-        "discovery_url": "https://whp-402-standing-mark-gateway.fly.dev/.well-known/x402.json",
-        "issue_endpoint": "https://whp-402-standing-mark-gateway.fly.dev/v1/marks/issue",
-        "public_key_url": "https://whp-402-standing-mark-gateway.fly.dev/v1/public-key"
+        "discovery_url": "https://standing.wheelerhubbellpublishing.com/.well-known/x402.json",
+        "issue_endpoint": "https://standing.wheelerhubbellpublishing.com/v1/marks/issue",
+        "public_key_url": "https://standing.wheelerhubbellpublishing.com/v1/public-key"
       }
     }
   }

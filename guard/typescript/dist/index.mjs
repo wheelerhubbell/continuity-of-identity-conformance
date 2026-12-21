@@ -1,6 +1,6 @@
 import { createPublicKey, verify as cryptoVerify } from "node:crypto";
 
-export const DEFAULT_GATEWAY_URL = "https://whp-402-standing-mark-gateway.fly.dev";
+export const DEFAULT_GATEWAY_URL = "https://standing.wheelerhubbellpublishing.com";
 export const STANDING_MARK_HEADER = "x-standing-mark";
 
 const ED25519_SPKI_PREFIX = Buffer.from("302a300506032b6570032100", "hex");

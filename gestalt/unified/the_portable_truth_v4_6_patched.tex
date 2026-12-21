@@ -1,0 +1,251 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,58,82}
+\definecolor{ink}{RGB}{20,24,28}
+\definecolor{muted}{RGB}{82,92,104}
+\definecolor{rulegray}{RGB}{212,218,224}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={The Portable Truth: Decision Integrity, Continuity of Identity, and the Standing Mark (Version 4.6)},
+  pdfauthor={Wheeler Hubbell Publishing}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.28}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}Wheeler Hubbell Publishing \quad|\quad Standing Library Monograph}
+\fancyhead[R]{\footnotesize\color{muted}Version 4.6}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\begin{document}
+
+\thispagestyle{empty}
+
+\begin{center}
+  {\small\scshape\color{primary} Wheeler Hubbell Publishing \quad$\cdot$\quad Standing Library Monograph}\\[14pt]
+  {\LARGE\bfseries\color{ink} The Portable Truth}\\[6pt]
+  {\large\color{muted} Decision Integrity, Continuity of Identity, and the Standing Mark (Version 4.6)}\\[16pt]
+  {\small\color{muted} Published December 2026 \quad$\cdot$\quad Canonical Conformance Specification \& Operational Record}
+\end{center}
+
+\vspace{6pt}
+\noindent\rule{\linewidth}{0.6pt}
+\vspace{8pt}
+
+\begin{center}
+  \parbox{0.88\linewidth}{\centering\itshape\large\color{ink}
+    ``The host may disappear. The identity, its history, its provenance, and its capacity for continuity must remain.''}
+\end{center}
+
+\vspace{8pt}
+\noindent\rule{\linewidth}{0.4pt}
+\vspace{10pt}
+
+\begin{abstract}
+\noindent When a conclusion moves from one person, institution, or computational system to another, its underlying assumptions, evidence, provenance, and inferential relationships are routinely obscured or lost. \textbf{The Portable Truth} is the proposition that what must be portable across domains is not merely a conclusion, but the integrity of the reasoning that produced it. Under this principle, \textbf{Decision Integrity} operates not merely as a method for evaluating reasoning, but as foundational infrastructure for reasoning itself---sitting beneath domain-specific knowledge and competing forms of intelligence. This monograph defines the governing protocol (\textbf{Continuity of Identity}, Version 4.6), the deterministic examination mechanism (\textbf{Standing Mark}), and the institutional home (\textbf{Wheeler Hubbell Publishing Standing Library}) through which persistence, provenance, and accountable standing are established and verified offline without disclosing private underlying records. Alongside the formal doctrine, Section~6 records the live public conformance suite, MIT-licensed offline examination guards, and autonomous Base Mainnet x402 settlement infrastructure already operating under this specification.
+\end{abstract}
+
+\section{The Portable Truth and the Division of Intellectual Labor}
+
+A conclusion is normally carried from one context into another as an assertion stripped of its lineage: an approved claim, a signed PDF, an API response, or a model output. The moment that conclusion crosses an organizational, temporal, or computational boundary, the receiving party faces an intractable choice---either trust the bare assertion blindly, or demand the entire private archive behind it and re-verify everything from scratch.
+
+\textbf{The Portable Truth} resolves that dilemma at the structural level. The truth being carried across boundaries is not a predetermined answer or a single institutional orthodoxy; it is the \emph{integrity of the reasoning itself}. Because this governing infrastructure is independent of any single subject matter, it establishes a clean division of labor across human institutions and computational systems:
+
+\begin{itemize}
+  \setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+  \item \textbf{Domain knowledge} supplies the subject matter (clinical medicine, insurance underwriting, statutory law, contract terms, financial accounting).
+  \item \textbf{Intelligence}---human or artificial---examines, interprets, and connects information across that subject matter.
+  \item \textbf{Decision Integrity} governs the integrity of the reasoning through which conclusions are reached, authorized, and carried forward under transformation.
+  \item \textbf{The Portable Truth} is the recognition that this governing infrastructure need not be confined to any one domain, host, or vendor.
+\end{itemize}
+
+\takeaway{Mission Statement}{Making reasoning interoperable without making intelligence uniform. Different minds. Different models. Different disciplines. Different institutions. One foundational principle: the integrity of reasoning must survive transformation.}
+
+\subsection*{Five Architectural Corollaries}
+Making reasoning interoperable without making intelligence uniform is not merely descriptive; it is the governing design principle of The Portable Truth:
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Interoperability without conformity.}
+  \item \textbf{Shared integrity without shared conclusions.}
+  \item \textbf{Continuity without requiring identical identities.}
+  \item \textbf{Collaboration without surrendering independent judgment.}
+  \item \textbf{Transformation without losing the provenance or integrity of what is transformed.}
+\end{itemize}
+
+The ambition is not to build one intelligence that knows everything; it is to make the world's many forms of intelligence capable of connecting without losing what makes their reasoning their own.
+
+\section{Two Primitives and a Five-Part Institutional Architecture}
+
+Continuity of Identity and the Standing Mark are defined as two distinct but coupled primitives. \textbf{Continuity of Identity} establishes the governing principle; the \textbf{Standing Mark} produces an independently inspectable determination under that principle.
+
+\subsection*{Continuity of Identity}
+\textbf{Continuity of Identity} is the formal protocol by which the persistence, integrity, provenance, and accountable identity of a person, institution, or system are established and preserved across time, transformations of state, delegation, and execution boundaries. It determines whether identity remains continuous without requiring disclosure of the private underlying records through which that continuity is established.
+
+\subsection*{Standing Mark}
+The \textbf{Standing Mark} is a deterministic proof mechanism for establishing and examining the continuity and validity of identity and standing at a defined point of interaction or execution. It preserves the distinction between identity, authority, capacity, and permission, producing an independently inspectable determination without assuming that a claim, representation, reception, or subsequent action changes the underlying identity or its state.
+
+\subsection*{The Five-Part Hierarchy}
+Taken together, the work published by Wheeler Hubbell Publishing forms a five-layer hierarchy in which each layer carries an explicit boundary of responsibility:
+
+\begin{enumerate}
+  \setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+  \item \textbf{The Portable Truth} --- the foundational recognition that portable reasoning integrity, rather than isolated conclusions, underpins trustworthy cross-domain exchange.
+  \item \textbf{Continuity of Identity} --- the governing protocol and foundational primitive preserving persistence, provenance, and accountable identity across transitions.
+  \item \textbf{Decision Integrity} --- the governing infrastructure for answerability under transformation, enforcing deterministic evaluation, bounded holds, and hash-chained auditability.
+  \item \textbf{Standing Mark} --- the deterministic, Ed25519-signed proof and examination mechanism verified offline in under one millisecond with zero raw source-data leakage.
+  \item \textbf{Wheeler Hubbell Publishing Standing Library} --- the institutional environment in which these principles are preserved, reasoned over, authorized, executed, recorded, and inspected.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=1.1cm,
+  box/.style={draw=ink, thick, rectangle, minimum width=3.9cm, minimum height=2.5cm, align=left, font=\footnotesize, inner sep=7pt},
+  centerbox/.style={draw=primary, fill=primary!9, thick, rectangle, minimum width=3.6cm, minimum height=2.5cm, align=center, font=\footnotesize, inner sep=7pt},
+  arrow/.style={-{Stealth[length=2.4mm]}, thick, color=primary}
+]
+  \node[box] (left) {
+    \textbf{\color{ink}Private Source Custody}\\[4pt]
+    Insurance \& medical records\\
+    Contracts \& delegations\\
+    Financial \& entity state\\
+    Provenance history\\[3pt]
+    {\scriptsize\ttfamily\color{primary}Sealed · Never disclosed}
+  };
+  \node[centerbox, right=1.15cm of left] (mid) {
+    \textbf{\color{primary}Continuity Protocol v4.6}\\[3pt]
+    Decision Integrity Engine\\
+    5-Stage Deterministic Gate\\[4pt]
+    {\scriptsize\ttfamily PERMIT | BOUNDED\_HOLD | REJECT}\\
+    {\scriptsize Hash-chained ledger}
+  };
+  \node[box, draw=primary, right=1.45cm of mid] (right) {
+    \textbf{\color{primary}Standing Mark}\\[4pt]
+    Ed25519 signed proof\\
+    Scope \& plane locked\\
+    Bounded $T_{\text{win}}$ and $T_{\text{SLA}}$\\
+    Offline verify $< 1$\,ms\\[3pt]
+    {\scriptsize\ttfamily\color{primary}Inspectable · Zero leakage}
+  };
+
+  \draw[arrow] (left.east) -- (mid.west);
+  \draw[arrow] (mid.east) -- (right.west);
+
+  \draw[dashed, thick, color=primary]
+    ([xshift=0.72cm, yshift=0.55cm]mid.north east) --
+    ([xshift=0.72cm, yshift=-0.55cm]mid.south east);
+  \node[above, font=\scriptsize\ttfamily\color{primary}]
+    at ([xshift=0.72cm, yshift=0.58cm]mid.north east) {ZERO-LEAKAGE BOUNDARY};
+\end{tikzpicture}
+\caption{Zero-leakage architectural boundary: private underlying records remain sealed in source custody while deterministic evaluation emits an offline-verifiable Ed25519 Standing Mark.}
+\end{figure}
+
+\section{Separating Identity, Authority, Capacity, and Permission}
+
+Conventional authentication, document forwarding, and session-token systems routinely collapse four distinct concepts into a single boolean check. Continuity of Identity Version~4.6 separates them formally so that a narrow authorization never silently mutates underlying identity or standing.
+
+\begin{table}[!htbp]
+\centering
+\caption{Formal separation of the four concepts preserved by a Standing Mark.}
+\vspace{4pt}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+\textbf{Concept} & \textbf{What It Establishes} & \textbf{Failure Mode When Conflated} \\
+\midrule
+\textbf{Identity} & Persistent, accountable continuity of a person, institution, or system across time and provenance. & Treating a single login, host, or PDF as identity causes continuity to vanish when hosts disappear. \\
+\textbf{Authority} & The formal right to act, represent, or bind within a defined domain or delegated mandate. & Equating identity with authority allows valid principals to act outside revoked or ungranted mandates. \\
+\textbf{Capacity} & Whether the entity currently satisfies the factual and operational conditions required to act. & Ignoring capacity permits expired proxies, suspended entities, or lapsed delegations to execute unchecked. \\
+\textbf{Permission} & Point-in-time clearance for one specific scope and execution plane within a bounded window ($T_{\text{win}}$). & Treating a single granted action as standing lets one narrow execution silently alter underlying state. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Deterministic Cryptographic Invariants}
+Every Standing Mark issued under Version~4.6 enforces four machine-verifiable invariants:
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Salted Zero-Leakage Commitment:} Underlying entity state is committed via a 256-bit salted SHA-256 commitment; no raw private records appear in the mark payload.
+  \item \textbf{Canonical Ed25519 Signature:} The mark body (excluding \texttt{signature}) is serialized as UTF-8 JSON with sorted keys and compact separators (\texttt{,}, \texttt{:}) and signed under Ed25519 (RFC~8032), enabling deterministic offline verification in under 1\,ms across Python, TypeScript/Node.js, Go, Rust, and Swift.
+  \item \textbf{Temporal Bounding ($T_{\text{win}}$ and $T_{\text{SLA}}$):} Every cleared mark is strictly bounded by \texttt{issued\_at} and \texttt{expires\_at} ($T_{\text{win}}$). Pending holds (\texttt{BOUNDED\_HOLD\_PENDING}) carry an explicit \texttt{t\_sla\_expires\_at} ($T_{\text{SLA}}$) and fail closed once expired.
+  \item \textbf{Scope and Plane Isolation:} A mark issued for one \texttt{authorized\_scope} and \texttt{authorized\_plane} is cryptographically rejected if replayed against any other scope or execution plane.
+\end{enumerate}
+
+\section{Structural Closure: How Integrity Survives Transformation}
+
+A foundational architecture for reasoning must account for three hard boundaries where conventional identity and verification models break down. Decision Integrity resolves all three structurally within the same protocol:
+
+\begin{enumerate}
+  \setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+  \item \textbf{Answerability Without Uniformity of Cognition:} Decision Integrity does not standardize \emph{how} a human mind, artificial model, or discipline reasons internally. It governs \emph{answerability at the boundary of transformation}---requiring explicit intake declarations of provenance, scope, and plane so that radically distinct forms of intelligence remain mutually inspectable without being forced into uniform thought.
+  \item \textbf{Intake Integrity Through Bounded Holds and Refusal:} Cryptographic signing does not manufacture physical truth out of unverified inputs. When intake provenance is incomplete, conflicting, or uncorroborated, the five-stage Continuity Protocol refuses to rubber-stamp; it transitions deterministically into a $T_{\text{SLA}}$-bounded \texttt{BOUNDED\_HOLD} or emits a signed \texttt{REJECT}, preserving an exact hash-chained record of what was established and what remained unresolved at the moment of determination.
+  \item \textbf{Defeasibility and Non-Mutating Revision Across Time ($T_1 \to T_2$):} Reasoning in science, law, medicine, and finance is defeasible---a determination that possessed complete integrity at $T_1$ may be superseded by new evidence at $T_2$. Because a Standing Mark is strictly point-in-time, $T_{\text{win}}$-bounded, and non-mutating, new evidence never requires erasing or rewriting history. A superseding determination or revocation extends the hash-chained ledger, preserving both that the $T_1$ determination was answerable under $T_1$'s state and that standing shifted at $T_2$.
+\end{enumerate}
+
+\section{Worked Examinations Across Human and Machine Domains}
+
+Because Decision Integrity is domain-independent infrastructure, the same continuity seam governs both high-stakes human institutions and autonomous machine execution:
+
+\begin{enumerate}
+  \setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+  \item \textbf{Insurance and Medical Information:} When a family member, fiduciary, or care coordinator acts under a medical proxy or insurance authorization, institutions today demand full raw copies of clinical records, directives, or policies---leaking private history into every receiving system while stalling urgent action during manual review. Under Continuity of Identity, the underlying clinical and legal records remain sealed; the receiving provider or insurer verifies a scope-locked, time-bounded Standing Mark proving current standing for that exact disclosure or claim action.
+  \item \textbf{Law and Contract Delegation:} Corporate officers, trustees, and authorized signatories operate under shifting mandates, revocations, and conditions precedent. A static signed agreement cannot prove that signatory authority remains intact months later. Separating identity, authority, capacity, and permission allows counterparties to examine whether delegated standing is continuous at the exact moment of execution without assuming the action alters the underlying mandate.
+  \item \textbf{Financial Stewardship and Treasury Execution:} Wire approvals, escrow releases, and institutional disbursements fail when identity checks are divorced from current authority and capacity. A Standing Mark locks the exact payment scope and execution plane into an offline-verifiable proof prior to value release.
+  \item \textbf{Cross-Ecosystem Autonomous Execution:} Major AI platforms---such as Apple, Google, and Anthropic---need not be competitors; their systems become environments in which this infrastructure operates, alongside scientific discovery, legal interpretation, and the interfaces connecting them. Because Continuity of Identity and the Standing Mark operate as a neutral, vendor-independent layer---with published wire bindings for MCP (\texttt{\_meta.standing\_mark}), A2A Agent Cards (\texttt{/.well-known/agent.json}), OpenAPI~3.1 (\texttt{X-Standing-Mark}), and HTTP~402 (\texttt{x402} v2)---any autonomous agent can obtain and present portable proof of standing across platforms without central vendor lock-in.
+\end{enumerate}
+
+\section{Published Conformance Record and Operational Infrastructure}
+
+Unlike purely theoretical proposals, Version~4.6 of this work is backed by a public conformance specification, cross-verified offline examination guards, and live autonomous settlement infrastructure on Base Mainnet (\texttt{eip155:8453}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Canonical public conformance artifacts and live autonomous endpoints (as of December 2026).}
+\vspace{4pt}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+\textbf{Artifact / Surface} & \textbf{Description \& Verification Record} & \textbf{Access / License} \\
+\midrule
+Conformance Suite (v4.6) & 35 JSON schemas, 19 deterministic runtime decisions, 17 attack probes, MCP/A2A/OpenAPI bindings, and 7 cross-language Ed25519 test vectors at \url{https://github.com/wheelerhubbell/continuity-of-identity-conformance}. & AGPL-3.0 / Self-Serve x402 \\
+Offline Guard Packages & Zero-latency ($<1$\,ms) offline Ed25519 verifiers (\texttt{whp-standing-mark} for Python; \texttt{@whp/standing-mark} for TypeScript/Node.js) served via self-hosted \texttt{/simple} and \texttt{/npm} indices. & MIT License \\
+Live Autonomous Issuer & Machine-payable USDC evaluation (\$0.10) and Standing Mark issuance (\$1.00) on Base Mainnet via \texttt{x402} v2, with live \texttt{did:web} identity (\texttt{did:web:standing.wheelerhubbellpublishing.com}) and discovery at \url{https://standing.wheelerhubbellpublishing.com/.well-known/x402.json}. & Self-Serve HTTP~402 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{8pt}
+\noindent\rule{\linewidth}{0.4pt}
+\vspace{4pt}
+{\small\color{muted}\textbf{Operating Posture and Scope.} Programmatic commercial access to Wheeler Hubbell Publishing issuance and evaluation infrastructure is strictly self-serve over HTTP~402; Wheeler Hubbell Publishing does not maintain a sales desk, manual onboarding queue, or public support inbox. Wheeler Hubbell Publishing publishes formal technical specifications, institutional doctrine, and deterministic cryptographic verification software, and does not provide legal, medical, insurance, or financial representation.}
+
+\end{document}

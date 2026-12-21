@@ -6,13 +6,13 @@
     "header": "X-Standing-Mark",
     "verification": "offline-ed25519",
     "conformance_version": "4.6",
-    "public_key_url": "https://whp-402-standing-mark-gateway.fly.dev/v1/public-key",
+    "public_key_url": "https://standing.wheelerhubbellpublishing.com/v1/public-key",
     "mint_via_x402": {
       "protocol": "x402",
       "x402Version": 2,
       "network": "eip155:8453",
-      "discovery_url": "https://whp-402-standing-mark-gateway.fly.dev/.well-known/x402.json",
-      "issue_endpoint": "https://whp-402-standing-mark-gateway.fly.dev/v1/marks/issue"
+      "discovery_url": "https://standing.wheelerhubbellpublishing.com/.well-known/x402.json",
+      "issue_endpoint": "https://standing.wheelerhubbellpublishing.com/v1/marks/issue"
     }
   }
 }

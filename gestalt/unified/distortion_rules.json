@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0.0",
+  "canonical_production_constants": {
+    "production_host": "standing.wheelerhubbellpublishing.com",
+    "x402_manifest_url": "https://standing.wheelerhubbellpublishing.com/.well-known/x402.json",
+    "x402_version": 2,
+    "payment_header": "PAYMENT-SIGNATURE",
+    "network": "eip155:8453",
+    "asset_usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "pay_to_corporate": "0x1050eDDD8282623B0C263eD6bDBd42370BBC28D3",
+    "endpoints": {
+      "evaluate": {
+        "path": "/v1/evaluate",
+        "atomic_units": "100000",
+        "usd": "0.10"
+      },
+      "issue_mark": {
+        "path": "/v1/marks/issue",
+        "atomic_units": "1000000",
+        "usd": "1.00"
+      },
+      "public_key": {
+        "path": "/v1/public-key"
+      }
+    },
+    "canonical_mark_statuses": [
+      "ACTIVE_VERIFIED",
+      "BOUNDED_HOLD"
+    ],
+    "verify_steps": 5,
+    "verify_latency_target": "< 1 ms offline Ed25519"
+  },
+  "prohibited_patterns": [
+    {
+      "pattern": "vending machine",
+      "class": "category_compression",
+      "replacement": "autonomous HTTP 402 M2M gateway"
+    },
+    {
+      "pattern": "cash register",
+      "class": "category_compression",
+      "replacement": "HTTP 402 M2M settlement plane"
+    },
+    {
+      "pattern": "\\bnotary\\b",
+      "class": "category_compression",
+      "replacement": "offline-verifiable cryptographic commitment issuer"
+    },
+    {
+      "pattern": "\\bbouncer\\b",
+      "class": "category_compression",
+      "replacement": "deterministic conformance evaluator"
+    },
+    {
+      "pattern": "\\bwristband\\b",
+      "class": "category_compression",
+      "replacement": "offline-verifiable Ed25519 Standing Mark"
+    },
+    {
+      "pattern": "\\bflashlight\\b",
+      "class": "category_compression",
+      "replacement": "offline Ed25519 signature verifier"
+    },
+    {
+      "pattern": "\\btollbooth\\b",
+      "class": "category_compression",
+      "replacement": "HTTP 402 M2M settlement plane"
+    },
+    {
+      "pattern": "permission stamp",
+      "class": "category_compression",
+      "replacement": "Standing Mark attestation (strictly separate from Permission)"
+    },
+    {
+      "pattern": "safety check",
+      "class": "category_compression",
+      "replacement": "deterministic conformance evaluation"
+    },
+    {
+      "pattern": "\\bB2C SaaS\\b",
+      "class": "category_compression",
+      "replacement": "consumer subscription software"
+    },
+    {
+      "pattern": "\\bSaaS\\b",
+      "class": "category_compression",
+      "replacement": "institutional protocol infrastructure"
+    },
+    {
+      "pattern": "API verification middleware",
+      "class": "category_compression",
+      "replacement": "host-independent conformance and Standing Mark protocol"
+    },
+    {
+      "pattern": "developer rail",
+      "class": "category_compression",
+      "replacement": "A2A/M2M execution and settlement protocol"
+    },
+    {
+      "pattern": "Trojan horse",
+      "class": "category_compression",
+      "replacement": "standards-body conformance pathway"
+    },
+    {
+      "pattern": "silent salesperson",
+      "class": "category_compression",
+      "replacement": "public machine-readable discovery manifest"
+    },
+    {
+      "pattern": "empty alley",
+      "class": "category_compression",
+      "replacement": "pre-adoption public discovery endpoint"
+    },
+    {
+      "pattern": "Monopoly Money",
+      "class": "category_compression",
+      "replacement": "Base Sepolia testnet USDC"
+    },
+    {
+      "pattern": "\\bWing A\\b",
+      "class": "architectural_fragmentation",
+      "replacement": "Execution Plane"
+    },
+    {
+      "pattern": "\\bWing B\\b",
+      "class": "architectural_fragmentation",
+      "replacement": "Value-Lineage Plane"
+    },
+    {
+      "pattern": "\\btwo rooms\\b",
+      "class": "architectural_fragmentation",
+      "replacement": "two orthogonal planes of one unified system"
+    },
+    {
+      "pattern": "fly\\.dev",
+      "class": "pre_patch_spec_drift",
+      "replacement": "standing.wheelerhubbellpublishing.com"
+    },
+    {
+      "pattern": "\\bACTIVE_CLEARED\\b",
+      "class": "pre_patch_spec_drift",
+      "replacement": "ACTIVE_VERIFIED"
+    }
+  ]
+}

@@ -20,7 +20,7 @@ from typing import Any, Callable
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
-DEFAULT_GATEWAY_URL = "https://whp-402-standing-mark-gateway.fly.dev"
+DEFAULT_GATEWAY_URL = "https://standing.wheelerhubbellpublishing.com"
 STANDING_MARK_HEADER = "X-Standing-Mark"
 
 

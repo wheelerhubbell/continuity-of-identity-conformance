@@ -11,7 +11,7 @@ components:
       name: X-Standing-Mark
       description: >-
         Ed25519-signed Continuity of Identity v4.6 Standing Mark (raw JSON or base64-encoded JSON).
-        Verified offline in <1 ms against the issuer public key at https://whp-402-standing-mark-gateway.fly.dev/v1/public-key.
+        Verified offline in <1 ms against the issuer public key at https://standing.wheelerhubbellpublishing.com/v1/public-key.
   responses:
     StandingMarkRequired:
       description: Missing, invalid, expired, or scope-mismatched Standing Mark. Directs autonomous clients to self-serve x402 issuance.
@@ -64,12 +64,12 @@ components:
                   discovery_url:
                     type: string
                     format: uri
-                    example: "https://whp-402-standing-mark-gateway.fly.dev/.well-known/x402.json"
+                    example: "https://standing.wheelerhubbellpublishing.com/.well-known/x402.json"
                   issue_endpoint:
                     type: string
                     format: uri
-                    example: "https://whp-402-standing-mark-gateway.fly.dev/v1/marks/issue"
+                    example: "https://standing.wheelerhubbellpublishing.com/v1/marks/issue"
                   public_key_url:
                     type: string
                     format: uri
-                    example: "https://whp-402-standing-mark-gateway.fly.dev/v1/public-key"
+                    example: "https://standing.wheelerhubbellpublishing.com/v1/public-key"

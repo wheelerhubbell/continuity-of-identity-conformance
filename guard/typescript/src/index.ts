@@ -5,7 +5,7 @@
 
 import { createPublicKey, verify as cryptoVerify } from "node:crypto";
 
-export const DEFAULT_GATEWAY_URL = "https://whp-402-standing-mark-gateway.fly.dev";
+export const DEFAULT_GATEWAY_URL = "https://standing.wheelerhubbellpublishing.com";
 export const STANDING_MARK_HEADER = "x-standing-mark";
 
 // ASN.1 SPKI DER prefix for raw 32-byte Ed25519 public keys (RFC 8410)
