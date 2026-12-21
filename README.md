@@ -11,6 +11,9 @@
   - Python: `pip install --extra-index-url https://standing.wheelerhubbellpublishing.com/simple whp-standing-mark`
   - TypeScript / Node.js: `npm install --registry=https://standing.wheelerhubbellpublishing.com/npm @whp/standing-mark`
 - **Live Autonomous Issuer (Base Mainnet `eip155:8453`):** `https://standing.wheelerhubbellpublishing.com/.well-known/x402.json` · `did:web:standing.wheelerhubbellpublishing.com`
+- **Drop-in Adapters (MIT):** [FastMCP](adapters/fastmcp/) · [LangGraph](adapters/langgraph/) · [Vercel AI SDK](adapters/vercel_ai/) — offline Ed25519 Standing Mark verification in your own stack, <1 ms, zero network calls. Verify: `python3 adapters/test_all_adapters.py` (3/3).
+- **WHP-Bench:** [17-scenario adversarial continuity benchmark](benchmark/) — unguarded 0/17 blocked vs. Standing Mark guarded 17/17 blocked. Run: `python3 benchmark/whp_bench.py`.
+- **GitHub Action:** [`action/`](action/) — `uses: wheelerhubbell/continuity-of-identity-conformance/action@main` runs WHP-Bench and adapter checks in CI.
 
 # The Continuity of Identity — Operational Conformance Reference (V4.6)
 
@@ -99,7 +102,7 @@ A one-page architecture overview is in [`docs/continuity_system_gestalt_v4_6.htm
 Hosted Continuity Protocol V4.6 gate evaluation and Ed25519 Standing Mark
 issuance, pay-per-call in USDC on Base Mainnet (`eip155:8453`):
 
-- Gateway: https://whp-402-standing-mark-gateway.fly.dev
+- Gateway: https://standing.wheelerhubbellpublishing.com
 - Discovery: `GET /.well-known/x402.json` · `GET /.well-known/agent.json` · `GET /v1/pricing`
 - Paid: `POST /v1/evaluate` ($0.10) · `POST /v1/marks/issue` ($1.00)
 - Free: `GET /v1/public-key` (offline verification) · mark status checks
