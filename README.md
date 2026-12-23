@@ -1,3 +1,5 @@
+> **Canonical repository:** https://github.com/wheelerhubbellpublishinginc/continuity-of-identity — Wheeler Hubbell Publishing Inc. This repository is retained as history; the canonical system, drop-in, and machine-readable contracts live there and at https://standing.wheelerhubbellpublishing.com.
+
 # Continuity of Identity (Version 4.6) — Wheeler Hubbell Publishing
 
 > *Making reasoning interoperable without making intelligence uniform. Different minds. Different models. Different disciplines. Different institutions. One foundational principle: the integrity of reasoning must survive transformation.*
